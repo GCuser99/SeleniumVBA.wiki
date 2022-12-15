@@ -1,5 +1,7 @@
 Welcome to the SeleniumVBA wiki!
 
+### ClassFactory
+dgfdhfdhfd
 | Class  | Method/Property |Description|
 | ------------- | ------------- |------------- |
 |ClassFactory|New_WebCookie|Instantiates a WebCookie object|
@@ -11,6 +13,10 @@ Welcome to the SeleniumVBA wiki!
 |ClassFactory|New_WebKeyboard|Instantiates a WebKeyboard object - this is optional as this object is predeclared|
 |ClassFactory|New_WebPrintSettings|Instantiates a WebPrintSettings object|
 |ClassFactory|New_WebShadowRoot|Instantiates a WebShadowRoot object|
+### WebActionChain
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebActionChain|Clear|Clears the focused element's text field|
 |WebActionChain|Click|Clicks an element|
 |WebActionChain|ClickAndHold|Holds down the left mouse button on an element|
@@ -32,6 +38,10 @@ Welcome to the SeleniumVBA wiki!
 |WebActionChain|SendKeys|Sends key sequence to current focused element (see Keyboard class for special keys support)|
 |WebActionChain|ShiftKey|Sends a Shift-[Key] sequence to focused element|
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
+### WebCapabilities
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebCapabilities|AddArguments|Adds a list of option arguments|
 |WebCapabilities|AddExcludeSwitches|Adds a list of option excludeSwitches|
 |WebCapabilities|AddExtensions|Adds a list of option extensions|
@@ -57,6 +67,10 @@ Welcome to the SeleniumVBA wiki!
 |WebCapabilities|SetUnhandledPromptBehavior|Sets the unhandledPromptBehavior capability|
 |WebCapabilities|SetUserAgent|Sets the user agent string|
 |WebCapabilities|ToJson|Returns Json string for qc|
+### WebCookie
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebCookie|Domain|Specifies name of the domain to associate the cookie with. The default value is the current domain|
 |WebCookie|ExpiryDate|Gets or sets the expiration date and time (Date format) for the cookie|
 |WebCookie|ExpiryUnix|Gets or sets the expiration date and time (Unix format) for the cookie|
@@ -67,6 +81,10 @@ Welcome to the SeleniumVBA wiki!
 |WebCookie|Secure|Indicates whether the cookie can only be sent to the server over a secure HTTPS connection. The default value is false|
 |WebCookie|ToDictionary|Returns the cookie as a Dictionary object|
 |WebCookie|Value|Gets or sets the value of the cookie|
+### WebCookies
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebCookies|Add|Adds a cookie to the collection|
 |WebCookies|Count|Returns the number of cookies in the collection|
 |WebCookies|Exists|Returns True if cookie object is already in the collection, False otherwise|
@@ -75,6 +93,10 @@ Welcome to the SeleniumVBA wiki!
 |WebCookies|Remove|Removes a cookie corresponding to the given index or cookie object|
 |WebCookies|SaveToFile|Saves the cookie collection to a file path|
 |WebCookies|Size|Returns the number of cookies in the collection|
+### WebDriver
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebDriver|AcceptAlert|Accepts the active alert|
 |WebDriver|ActionChain|Creates an initialized action chain object|
 |WebDriver|Clear|Clears the text field of the element|
@@ -220,6 +242,10 @@ Welcome to the SeleniumVBA wiki!
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
 |WebDriver|WaitUntilReady|Waits until element is interactable|
+### WebDriverManager
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebDriverManager|AlignChromeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
 |WebDriverManager|AlignEdgeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
 |WebDriverManager|AlignFirefoxDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
@@ -234,6 +260,10 @@ Welcome to the SeleniumVBA wiki!
 |WebDriverManager|GetLatestDriverVersion|Returns the latest Driver version|
 |WebDriverManager|GetSeleniumBasicFolderPath|Returns the folder path to Florent Breheret's SeleniumBasic application, assuming that it is installed|
 |WebDriverManager|GetUserTempFolderPath|Returns the folder path to the Temp folder path in local AppData|
+### WebElement
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebElement|Clear|Clears the text field of this element|
 |WebElement|Click|Clicks this element|
 |WebElement|DeSelectAll|Deselects all dropdown option elements|
@@ -298,6 +328,10 @@ Welcome to the SeleniumVBA wiki!
 |WebElement|UnHighlight|Unhighlights this element|
 |WebElement|UploadFile|Uploads the contents of a file to this element|
 |WebElement|WaitUntilReady|Waits until this element is interactable|
+### WebElements
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebElements|Add|Adds an element to the collection|
 |WebElements|Count|Returns the number of elements in the collection|
 |WebElements|Exists|Returns True if element object is already in the collection, False otherwise|
@@ -306,6 +340,10 @@ Welcome to the SeleniumVBA wiki!
 |WebElements|Remove|Removes an element corresponding to the given index or element object|
 |WebElements|Size|Returns the number of elements in the collection|
 |WebElements|UnHighlight|Unhighlights this element collection|
+### WebKeyboard
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebKeyboard|AddKey|Returns the Add (ue025) key|
 |WebKeyboard|AltKey|Returns the Alt (ue00a) key|
 |WebKeyboard|BackspaceKey|Returns the Backspace (ue003) key|
@@ -362,6 +400,10 @@ Welcome to the SeleniumVBA wiki!
 |WebKeyboard|SubtractKey|Returns the Subtract (ue027) key|
 |WebKeyboard|TabKey|Returns the Tab (ue004) key|
 |WebKeyboard|UpKey|Returns the Up (ue013) key|
+### WebPrintSettings
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebPrintSettings|Background|Sets or gets the background property|
 |WebPrintSettings|MarginBottom|Sets or gets the bottom margin|
 |WebPrintSettings|MarginLeft|Sets or gets the left margin|
@@ -375,5 +417,9 @@ Welcome to the SeleniumVBA wiki!
 |WebPrintSettings|PrintScale|Sets or gets the print scale (fractional)|
 |WebPrintSettings|ShrinkToFit|Sets or gets the shrink-to-fit property|
 |WebPrintSettings|Units|Sets or gets the measurement units in centimeters or inches|
+### WebShadowRoot
+dgfdhfdhfd
+| Class  | Method/Property |Description|
+| ------------- | ------------- |------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
