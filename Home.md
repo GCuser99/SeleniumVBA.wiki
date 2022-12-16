@@ -9,8 +9,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 5. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
 6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
 7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
-
-[Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+8. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ### Driver and Browser Version Alignment
 ### Object Instantiation
