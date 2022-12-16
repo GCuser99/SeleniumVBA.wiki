@@ -12,9 +12,15 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 8. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ### Driver and Browser Version Alignment
+under construction
 ### Object Instantiation
+under construction
 ### Webpage Navigation
+under construction
 ### Element Selection Methods
+under construction
 ### Capabilities
+under construction
 ### Data Capture
+under construction
 ### Authentication
