@@ -129,7 +129,17 @@ Set cookies = driver.CreateCookies
 |WebCookies|Size|Returns the number of cookies in the collection|
 ***
 ### WebDriver
-This class is used to control/automate a browser application. SeleniumVBA supports Chrome, MS Edge, Firefox, and IE emmulation mode.
+This class provides the main mechanism to control/automate a browser application. SeleniumVBA supports Chrome, MS Edge, Firefox, and IE emmulation mode. Example usage: 
+```vba
+    Dim driver As  New WebDriver
+    driver.StartEdge 'starts a driver
+    driver.OpenBrowser 'opens a browser for navigation
+    driver.NavigateTo "https://www.wikipedia.org/"
+    driver.Wait 1000
+    'do some more things
+    driver.CloseBrowser
+    driver.Shutdown
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -280,7 +290,7 @@ This class is used to control/automate a browser application. SeleniumVBA suppor
 |WebDriver|WaitUntilReady|Waits until element is interactable|
 ***
 ### WebDriverManager
-This class is used to maintain Selenium driver/browser version alignment.
+This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. The version alignment is handled automatically, in the background. When the user starts the WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
