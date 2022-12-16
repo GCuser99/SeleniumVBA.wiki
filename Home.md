@@ -1,6 +1,6 @@
 Welcome to the SeleniumVBA wiki! This page is under construction....
 
-### Contents:
+### Contents
 
 1. [Driver and Browser Version Alignment](https://github.com/GCuser99/SeleniumVBA/wiki#driver-and-browser-version-alignment)
 2. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
