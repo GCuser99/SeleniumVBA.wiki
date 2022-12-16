@@ -358,6 +358,12 @@ An object for managing a collection of element objects
 |WebElements|Remove|Removes an element corresponding to the given index or element object|
 |WebElements|Size|Returns the number of elements in the collection|
 |WebElements|UnHighlight|Unhighlights this element collection|
+***
+### WebKeyboard
+An object to automate keyboard actions
+ 
+| Class  | Method/Property |Description|
+| ---------------- | ------------- | ------------- |
 |WebKeyboard|AddKey|Returns the Add (ue025) key|
 |WebKeyboard|AltKey|Returns the Alt (ue00a) key|
 |WebKeyboard|BackspaceKey|Returns the Backspace (ue003) key|
@@ -441,4 +447,3 @@ An object for exposing a shadow root object subtree
 | ---------------- | ------------- | ------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
-
