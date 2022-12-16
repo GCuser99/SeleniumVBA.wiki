@@ -2,7 +2,7 @@ Welcome to the SeleniumVBA wiki!
 
 ***
 ### ClassFactory
-Factory for object instantiation when referencing SeleniumVBA externally from another code project
+This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -17,7 +17,13 @@ Factory for object instantiation when referencing SeleniumVBA externally from an
 |ClassFactory|New_WebShadowRoot|Instantiates a WebShadowRoot object|
 ***
 ### WebActionChain
-An object to build and perform an action chain - must be instantiated using WebDriver's ActionChain method
+This class is used to emulate a human interaction sequence with the webpage. A WebActionChain object must be instantiated using WebDriver's ActionChain method. To execute the chain, use the Perform method. Example usage:
+```vba
+Dim actions as WebActionChain
+....
+actions.KeyDown(keys.ShiftKey).SendKeys("upper case").KeyUp(keys.ShiftKey)
+actions.MoveToElement(elem).Click().Perform
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -441,9 +447,13 @@ An object to manage print parameters for generating pdf's
 |WebPrintSettings|Units|Sets or gets the measurement units in centimeters or inches|
 ***
 ### WebShadowRoot
-An object for exposing a shadow root object subtree
+This class is used for exposing a shadow root DOM subtree that is rendered separately from a document's main DOM tree. Use the FindElement method to return the WebElement that hosts the target shadow root, and then use GetShadowRoot method to expose the shadow root's DOM subtree. Example usage:
+```vba
+Set element = driver.FindElement(By.ID, "shadow_host").GetShadowRoot.FindElement(By.ID, "shadow_content")
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
+
