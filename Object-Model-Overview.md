@@ -2,7 +2,11 @@ Welcome to the SeleniumVBA wiki!
 
 ***
 ### ClassFactory
-This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project.
+This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project. Example usage:
+```vba
+Dim driver As SeleniumVBA.WebDriver
+Set driver = SeleniumVBA.New_WebDriver
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -20,7 +24,8 @@ This class is used for object instantiation when referencing SeleniumVBA externa
 This class is used to emulate a human interaction sequence with the webpage. A WebActionChain object must be instantiated using WebDriver's ActionChain method. To execute the chain, use the Perform method. Example usage:
 ```vba
 Dim actions as WebActionChain
-....
+...
+Set actions = driver.ActionChain
 actions.KeyDown(keys.ShiftKey).SendKeys("upper case").KeyUp(keys.ShiftKey)
 actions.MoveToElement(elem).Click().Perform
 ```
@@ -50,7 +55,15 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
 ***
 ### WebCapabilities
-An object to manage Selenium Capabilities/Options  - must be instantiated using WebDriver's CreateCapabilities method
+This class is used to manage/set Selenium optional Capabilities.  A WebCapabilities object must instantiated using WebDriver's CreateCapabilities method, after "starting" the WebDriver. The modified WebCapabilities object is passed to the WebDriver's OpenBrowser method. Example usage: 
+```vba
+Dim caps as WebCapabilities
+...
+driver.StartEdge
+Set caps = driver.CreateCapabilities
+caps.RunIncognito = True
+driver.OpenBrowser caps
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -81,7 +94,7 @@ An object to manage Selenium Capabilities/Options  - must be instantiated using 
 |WebCapabilities|ToJson|Returns Json string for qc|
 ***
 ### WebCookie
-An object to manage a cookie
+This class is used to manage/modify a cookie object. Use in conjunction with the WebDriver object's GetCookie, SetCookie, DeleteCookie methods. 
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -97,7 +110,12 @@ An object to manage a cookie
 |WebCookie|Value|Gets or sets the value of the cookie|
 ***
 ### WebCookies
-An object to manage a collection of cookie objects - must be instantiated using WebDriver's CreateCookies method
+This class is used to manage a collection of cookie objects. It must be instantiated using WebDriver's CreateCookies method. Use in conjunction with the WebDriver object's SetCookies and DeleteAllCookies methods. Example usage: 
+```vba
+Dim cookies as WebCookies
+...
+Set cookies = driver.CreateCookies
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -111,7 +129,7 @@ An object to manage a collection of cookie objects - must be instantiated using 
 |WebCookies|Size|Returns the number of cookies in the collection|
 ***
 ### WebDriver
-An object to automate browser actions
+This class is used to control/automate a browser application. SeleniumVBA supports Chrome, MS Edge, Firefox, and IE emmulation mode.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -262,7 +280,7 @@ An object to automate browser actions
 |WebDriver|WaitUntilReady|Waits until element is interactable|
 ***
 ### WebDriverManager
-An object to automate Selenium driver/browser version alignment
+This class is used to maintain Selenium driver/browser version alignment.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -282,7 +300,7 @@ An object to automate Selenium driver/browser version alignment
 |WebDriverManager|GetUserTempFolderPath|Returns the folder path to the Temp folder path in local AppData|
 ***
 ### WebElement
-An object to manipulate element objects
+This class is used to manipulate element objects.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -352,7 +370,7 @@ An object to manipulate element objects
 |WebElement|WaitUntilReady|Waits until this element is interactable|
 ***
 ### WebElements
-An object for managing a collection of element objects
+This class is used for managing a collection of WebElement objects.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -366,7 +384,13 @@ An object for managing a collection of element objects
 |WebElements|UnHighlight|Unhighlights this element collection|
 ***
 ### WebKeyboard
-An object to automate keyboard actions
+This class is used to automate keyboard actions. Use in conjunction with the WebDriver object's SendKeys method, and with the WebActionChain object's methods.  Example usage: 
+```vba
+Dim keys as New WebKeyboard
+...
+keySeq = "This is COOKL!" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
+driver.FindElement(by.name, "q").SendKeys keySeq
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -428,7 +452,7 @@ An object to automate keyboard actions
 |WebKeyboard|UpKey|Returns the Up (ue013) key|
 ***
 ### WebPrintSettings
-An object to manage print parameters for generating pdf's
+This class is used to manage print parameters for generating pdf's.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -456,4 +480,3 @@ Set element = driver.FindElement(By.ID, "shadow_host").GetShadowRoot.FindElement
 | ---------------- | ------------- | ------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
-
