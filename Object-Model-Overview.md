@@ -163,7 +163,7 @@ An object to automate browser actions
 |WebDriver|GetChildElements|Returns the direct descendant child elements of the element|
 |WebDriver|GetCookie|Returns a cookie having the specified name|
 |WebDriver|GetCSSProperty|Gets the specified CSS property of the element|
-|WebDriver|GetCurrentFrameName|Returns tha name of the active frame|
+|WebDriver|GetCurrentFrameName|Returns the name of the active frame|
 |WebDriver|GetCurrentURL|Returns the current url string|
 |WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
@@ -260,9 +260,9 @@ An object to automate Selenium driver/browser version alignment
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|WebDriverManager|AlignChromeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
-|WebDriverManager|AlignEdgeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
-|WebDriverManager|AlignFirefoxDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
+|WebDriverManager|AlignChromeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then installs an updated driver if needed|
+|WebDriverManager|AlignEdgeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then installs an updated driver if needed|
+|WebDriverManager|AlignFirefoxDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then installs an updated driver if needed|
 |WebDriverManager|AlignIEDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
 |WebDriverManager|CheckCompatibilityLevel|Returns the compatibility level between a pair of version strings|
 |WebDriverManager|DefaultDriverFolder|Sets the default driver folder path|
@@ -435,9 +435,10 @@ An object to manage print parameters for generating pdf's
 |WebPrintSettings|Units|Sets or gets the measurement units in centimeters or inches|
 ***
 ### WebShadowRoot
-An object for exposing a shadow root object tree
+An object for exposing a shadow root object subtree
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
+
