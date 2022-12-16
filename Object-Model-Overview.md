@@ -1,4 +1,4 @@
-Welcome to the SeleniumVBA wiki!
+Below is an overview of the SeleniumVBA Object Model. See the [Wiki Home](https://github.com/GCuser99/SeleniumVBA/wiki) for usage topics.
 
 ***
 ### ClassFactory
@@ -137,8 +137,8 @@ This class provides the main mechanism to control/automate a browser application
     driver.NavigateTo "https://www.wikipedia.org/"
     driver.Wait 1000
     'do some more things
-    driver.CloseBrowser
-    driver.Shutdown
+    driver.CloseBrowser 'close the browser
+    driver.Shutdown 'quit the driver
 ```
  
 | Class  | Method/Property |Description|
@@ -290,7 +290,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|WaitUntilReady|Waits until element is interactable|
 ***
 ### WebDriverManager
-This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. The version alignment is handled automatically, in the background. When the user starts the WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
+This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. The version alignment is handled automatically, in the background. When the user starts the SeleniumVBA WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -310,7 +310,13 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 |WebDriverManager|GetUserTempFolderPath|Returns the folder path to the Temp folder path in local AppData|
 ***
 ### WebElement
-This class is used to manipulate element objects.
+This class provides a mechanism to represent webpage HTML elements as objects and perform various actions on the related elements. Example usage: 
+```vba
+Dim elem As  New WebElement
+…
+Set elem  = driver.FindElement (by.Name, "Jose")
+elem.Click()
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -462,7 +468,7 @@ driver.FindElement(by.name, "q").SendKeys keySeq
 |WebKeyboard|UpKey|Returns the Up (ue013) key|
 ***
 ### WebPrintSettings
-This class is used to manage print parameters for generating pdf's.
+This class is used to manage print settings for generating pdf files using PrintToPDF method of the WebDriver class.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
