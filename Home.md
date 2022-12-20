@@ -20,15 +20,15 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 SeleniumVBA can be used to automate the Google Chrome, MS Edge, and Firefox web browsers in MS Windows from MS Office applications.
 Three components are needed to use SeleniumVBA – the SeleniumVBA Add-in from this GitHub repository, at least one installed web browser, and the Selenium WebDriver(s) corresponding to the installed web browser(s).
 
-**SeleniumVBA Add-in**. To install SeleniumVBA, download [SeleniumVBA.xlam](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) Excel Add-in (or [SeleniumVBA.accdb](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) if using with MS Access) to a local file path. That is all that is required from the SeleniumVBA GitHub repository. The Add-in consists of the SeleniumVBA code base of class and standard modules, and a set of test* modules that the user can run to learn how to use SeleniumVBA through example.
+**SeleniumVBA Add-in**. To install SeleniumVBA, download [SeleniumVBA.xlam](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) Excel Add-in (or [SeleniumVBA.accdb](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) if using with MS Access) to a local file path. That is all that is required from the SeleniumVBA GitHub repository. The Add-in consists of the SeleniumVBA code base of class and standard modules, and a set of test* modules that you can run to learn how to use SeleniumVBA through example.
 
-**Web Browser(s)**. One or more of the web browser(s) that the user intends to automate must be installed and working on your Windows system.
+**Web Browser(s)**. One or more of the web browser(s) that you intend to automate must be installed and working on your Windows system.
 
 **Selenium WebDriver(s)**. The SeleniumVBA wrapper is an HTTP client of the Selenium WebDriver server. SeleniumVBA sends commands issued by the user programmatically to a local WebDriver server, which in turn controls the corresponding web browser.
 
 <img src="https://user-images.githubusercontent.com/26237126/208716782-ecab305e-50ed-4786-9bc4-efe07a564553.png" width=40% height=40%>
 
-As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each web browser that the user intends to automate, be installed on your system in a location known to SeleniumVBA. While not necessary (see Auto-Check-and-Install below), WebDrivers for each browser can be downloaded from the following sources:
+As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each web browser that you intend to automate, be installed on your system in a location known to SeleniumVBA. While not necessary (see Auto-Check-and-Install below), WebDrivers for each browser can be downloaded from the following sources:
 
 - [Firefox Gecko Driver](https://github.com/mozilla/geckodriver/releases)
 - [Google Chrome Driver](https://chromedriver.chromium.org/downloads)
@@ -37,15 +37,15 @@ As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each w
 
 **WebDriver-Browser Version Alignment**. It is important that a compatible version of the WebDriver be installed for any given browser version using compatibility rules published by each WebDriver supplier. For Chrome and Edge browsers for example, at least the first part of the version number must match between WebDriver and browser. Since the installed browser version changes frequently, so must the installed WebDriver change to stay aligned with the browser for automation to work properly.
 
-**Auto-Check-and-Install**. The installation of the Selenium WebDriver(s) can be performed manually by downloading from their respective sources above, or more conveniently, the user can let SeleniumVBA manage version alignment automatically, in the background, which is the default mode of operation out-of-the-box. 
+**Auto-Check-and-Install**. The installation of the Selenium WebDriver(s) can be performed manually by downloading from their respective sources above, or more conveniently, you can let SeleniumVBA manage version alignment automatically, in the background, which is the default mode of operation out-of-the-box. 
 
-To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the StartChrome, StartEdge, StartFirefox, or StartIE methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently the user's Download folder but that is easily configurable).
+To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the StartChrome, StartEdge, StartFirefox, or StartIE methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently your Windows Download folder but that is easily configurable).
 
-If the user wishes to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then the user can set the following flag in the SeleniumVBA WebDriver class from True to False:
+If you wish to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then you can set the following flag in the SeleniumVBA WebDriver class from True to False:
 ```vba
 Private Const CheckDriverBrowserVersionAlignment = False
 ```
-Also, the user can programmatically invoke WebDriver updates via the WebDriverManager class, as shown in the following code snippet.
+Also, you can programmatically invoke WebDriver updates via the WebDriverManager class, as shown in the following code snippet.
 ```vba
 Dim mngr As New WebDriverManager
 
