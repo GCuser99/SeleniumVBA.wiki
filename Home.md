@@ -24,7 +24,7 @@ Three components are needed to use SeleniumVBA – the SeleniumVBA Add-in from t
 
 **Web Browser(s)**. One or more of the web browser(s) that the user intends to automate must be installed and working on your Windows system.
 
-**Selenium WebDriver(s)**. The SeleniumVBA wrapper is an HTTP client of the Selenium WebDriver server. SeleniumVBA sends commands programmatically issued by the user to a local WebDriver server, which in turn controls the corresponding web browser.
+**Selenium WebDriver(s)**. The SeleniumVBA wrapper is an HTTP client of the Selenium WebDriver server. SeleniumVBA sends commands issued by the user programmatically to a local WebDriver server, which in turn controls the corresponding web browser.
 
 <img src="https://user-images.githubusercontent.com/26237126/208716782-ecab305e-50ed-4786-9bc4-efe07a564553.png" width=40% height=40%>
 
