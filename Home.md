@@ -11,7 +11,8 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 5. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
 6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
 7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
-8. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+8. [Working with ActionChains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-actionchains)
+9. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ***
 
@@ -85,3 +86,9 @@ under construction
 ***
 
 ### Authentication
+under construction
+
+***
+
+### Working with ActionChains
+under construction
