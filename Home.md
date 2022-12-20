@@ -27,7 +27,7 @@ Three components are needed to use SeleniumVBA – the SeleniumVBA Add-in from t
 
 <img src="https://user-images.githubusercontent.com/26237126/208716782-ecab305e-50ed-4786-9bc4-efe07a564553.png" width=40% height=40%>
 
-As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each web browser that the user intends to automate, be installed on your system in a location known to SeleniumVBA. While not necessary (see Auto-Check-and-Install), WebDrivers for each browser can be downloaded from the following sources:
+As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each web browser that the user intends to automate, be installed on your system in a location known to SeleniumVBA. While not necessary (see Auto-Check-and-Install below), WebDrivers for each browser can be downloaded from the following sources:
 
 - [Firefox Gecko Driver](https://github.com/mozilla/geckodriver/releases)
 - [Google Chrome Driver](https://chromedriver.chromium.org/downloads)
