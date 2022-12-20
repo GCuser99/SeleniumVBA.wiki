@@ -32,7 +32,7 @@ As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each w
 
 **WebDriver-Browser Version Alignment**. It is important that a compatible version of the WebDriver be installed for any given browser version using compatibility rules published by each WebDriver supplier. For Chrome and Edge browsers for example, at least the first part of the version number must match between WebDriver and browser. Since the installed browser version changes frequently, so must the installed WebDriver change to stay aligned with the browser for automation to work properly.
 
-**Auto-Check-and-Install**. The installation of the Selenium WebDriver(s) can be performed manually by downloading from their respective sources above, or alternatively, the user can let SeleniumVBA manage version alignment automatically, in the background, which is the default mode of operation out-of-the-box. 
+**Auto-Check-and-Install**. The installation of the Selenium WebDriver(s) can be performed manually by downloading from their respective sources above, or more conveniently, the user can let SeleniumVBA manage version alignment automatically, in the background, which is the default mode of operation out-of-the-box. 
 
 To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the StartChrome, StartEdge, StartFirefox, or StartIE methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently the user's Download folder but that is easily configurable).
 
