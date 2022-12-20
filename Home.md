@@ -17,7 +17,7 @@ Three components are needed to use SeleniumVBA – the SeleniumVBA Excel Add-in 
 
 [diagram here]
 
-**SeleniumVBA Add-in**. To install SeleniumVBA, download [SeleniumVBA.xlam](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) Excel Add-in (or SeleniumVBA.accdb if using with MS Access) to a local file path of your choice. That is all that is required from the SeleniumVBA GitHub repository. The Add-in consists of the SeleniumVBA code base consisting of class and standard modules, and a set of test* modules that the User can run to learn how to use SeleniumVBA through example.
+**SeleniumVBA Add-in**. To install SeleniumVBA, download [SeleniumVBA.xlam](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) Excel Add-in (or [SeleniumVBA.accdb](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) if using with MS Access) to a local file path of your choice. That is all that is required from the SeleniumVBA GitHub repository. The Add-in consists of the SeleniumVBA code base of class and standard modules, and a set of test* modules that the user can run to learn how to use SeleniumVBA through example.
 
 **Web Browser(s)**. One or more of the web browser(s) that the user intends to automate must be installed and working on your Windows system.
 
@@ -42,9 +42,11 @@ Private Const CheckDriverBrowserVersionAlignment = False
 Also, the user can programmatically invoke WebDriver updates via the WebDriverManager class, as shown in the following code snippet.
 ```vba
 Dim mngr As New WebDriverManager
+
 Debug.Print mngr.AlignEdgeDriverWithBrowser()
 Debug.Print mngr.AlignChromeDriverWithBrowser()
-Debug.Print mngr.AlignF****irefoxDriverWithBrowser()
+Debug.Print mngr.AlignFirefoxDriverWithBrowser()
+Debug.Print mngr.AlignIEDriverWithBrowser()
 ```
 ### Object Instantiation
 under construction
