@@ -21,7 +21,7 @@ Three components are needed to use SeleniumVBA – the SeleniumVBA Excel Add-in 
 
 **Web Browser(s)**. One or more of the web browser(s) that the user intends to automate must be installed and working on your Windows system.
 
-**Selenium WebDriver(s)**. The SeleniumVBA wrapper is an HTTP client of the Selenium WebDriver server. SeleniumVBA send commands programmatically issued by the user to a local WebDriver server, which in turn controls the corresponding web browser. As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each web browser that the user intends to automate, be installed on your system in a location known to SeleniumVBA. While not necessary (see Auto-Check-and-Install), WebDrivers for each browser can be downloaded from the following sources:
+**Selenium WebDriver(s)**. The SeleniumVBA wrapper is an HTTP client of the Selenium WebDriver server. SeleniumVBA sends commands programmatically issued by the user to a local WebDriver server, which in turn controls the corresponding web browser. As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each web browser that the user intends to automate, be installed on your system in a location known to SeleniumVBA. While not necessary (see Auto-Check-and-Install), WebDrivers for each browser can be downloaded from the following sources:
 
 https://github.com/mozilla/geckodriver/releases
 
