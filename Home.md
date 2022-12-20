@@ -1,5 +1,7 @@
 Welcome to the SeleniumVBA wiki! This page is under construction....
 
+***
+
 ### Contents
 
 1. [Getting Started](https://github.com/GCuser99/SeleniumVBA/wiki#getting-started)
@@ -10,6 +12,8 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
 7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
 8. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+
+***
 
 ### Getting Started
 SeleniumVBA can be used to automate the Google Chrome, MS Edge, and Firefox web browsers in MS Windows from MS Office applications.
@@ -49,14 +53,35 @@ Debug.Print mngr.AlignChromeDriverWithBrowser()
 Debug.Print mngr.AlignFirefoxDriverWithBrowser()
 Debug.Print mngr.AlignIEDriverWithBrowser()
 ```
+
+***
+
 ### Object Instantiation
 under construction
+
+***
+
 ### Webpage Navigation
 under construction
+
+***
+
 ### Element Selection Methods
 under construction
+
+***
+
 ### Capabilities
+
+***
+
 under construction
+
+***
+
 ### Data Capture
 under construction
+
+***
+
 ### Authentication
