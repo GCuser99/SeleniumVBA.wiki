@@ -5,15 +5,15 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 ### Contents
 
 1. [Getting Started](https://github.com/GCuser99/SeleniumVBA/wiki#getting-started)
-2. [General Session Flow - An example](https://github.com/GCuser99/SeleniumVBA/wiki#general-session-flow-an-example)
-2. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
-3. [Webpage Navigation](https://github.com/GCuser99/SeleniumVBA/wiki#webpage-navigation)
-4. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
-5. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
-6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
-7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
-8. [Working with ActionChains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-actionchains)
-9. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+2. [General Session Flow - An example](https://github.com/GCuser99/SeleniumVBA/wiki#general-session-flow---an-example)
+3. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
+4. [Webpage Navigation](https://github.com/GCuser99/SeleniumVBA/wiki#webpage-navigation)
+5. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
+6. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
+7. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
+8. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
+9. [Working with ActionChains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-actionchains)
+10. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ***
 
