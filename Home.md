@@ -68,7 +68,7 @@ The second method is to port the SeleniumVBA classes directly into your own code
 
 ***
 
-### General Session Flow - An example
+### Session Flow Basics - An example
 under construction
 
 ***
