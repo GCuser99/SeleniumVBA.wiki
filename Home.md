@@ -8,7 +8,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 2. [Session Flow Basics - An example](https://github.com/GCuser99/SeleniumVBA/wiki#session-flow-basics---an-example)
 3. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
 4. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
-5. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
+5. [Working with Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-capabilities)
 6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
 7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
 8. [Working with ActionChains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-actionchains)
@@ -133,7 +133,7 @@ under construction
 
 ***
 
-### Capabilities
+### Working with Capabilities
 
 ***
 
