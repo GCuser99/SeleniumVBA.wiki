@@ -7,13 +7,12 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 1. [Getting Started](https://github.com/GCuser99/SeleniumVBA/wiki#getting-started)
 2. [Session Flow Basics - An example](https://github.com/GCuser99/SeleniumVBA/wiki#session-flow-basics---an-example)
 3. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
-4. [Webpage Navigation](https://github.com/GCuser99/SeleniumVBA/wiki#webpage-navigation)
-5. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
-6. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
-7. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
-8. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
-9. [Working with ActionChains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-actionchains)
-10. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+4. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
+5. [Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#Capabilities)
+6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
+7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
+8. [Working with ActionChains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-actionchains)
+9. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ***
 
@@ -88,9 +87,9 @@ driver.Shutdown 'Step 6 - shuts the driver down
 ```
 Each basic flow step is briefly described below.
 
-**Step 1 - Driver Initialization.**
+**Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods StartChrome, StartEdge, StartFirefox, or StartIE depending on which browser will be automated.
 
-**Step 2 - Open Browser Session.**
+**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected Start* method. Only one browser session per initialized WebDriver is allowed. Multiple sessions can be accommodated by instantiating multiple WebDriver objects. The OpenBrowser method optionally takes a WebCapabilities object that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
 **Step 3 - Web Page Navigation.**
 
@@ -126,10 +125,6 @@ set caps = driver.CreateCapabilities
 set cookies = driver.CreateCookies   
 Set actions = driver.ActionChain
 ```
-***
-
-### Webpage Navigation
-under construction
 
 ***
 
