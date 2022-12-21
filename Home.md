@@ -68,8 +68,47 @@ The second method is to port the SeleniumVBA classes directly into your own code
 ***
 
 ### Object Instantiation
-under construction
+Object instantiation works differently depending on whether you reference SeleniumVBA externally from another code project, or you integrate the SeleniumVBA within your own code project. If using SeleniumVBA classes that reside within the same project, then the usual rules for VBA object instantiation apply:
+```vba
+Dim driver As WebDriver
+Set driver = New WebDriver
+```
+However, if referencing SeleniumVBA externally, the following syntax must be used:
+```vba
+Dim driver As SeleniumVBA.WebDriver
+Set driver = SeleniumVBA.New_WebDriver
+```
+There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include WebCapabilities, WebCookies, and WebActionChain classes. These must be initialized after the WebDriver Start* method has been called as in the code below:
+```vba
+Dim caps as WebCapabilities
+Dim cookies as WebCookies
+Dim actions as WebActionChain
+Dim elemSearch As WebElement
+Dim driver as New WebDriver
 
+driver.StartChrome
+
+set caps = driver.CreateCapabilities
+set cookies = driver.CreateCookies
+
+driver.OpenBrowser caps
+
+driver.NavigateTo "https://www.google.com/"
+driver.Wait 1000
+    
+Set elemSearch = driver.FindElement(by.name, "btnK")
+    
+Set actions = driver.ActionChain
+
+'build the chain and then execute with Perform method
+actions.KeyDown(keys.ShiftKey).SendKeys("upper case").KeyUp(keys.ShiftKey)
+actions.MoveToElement(elemSearch).Click().Perform
+
+driver.Wait 2000
+
+driver.CloseBrowser
+driver.ShutDown
+```
 ***
 
 ### Webpage Navigation
