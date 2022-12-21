@@ -69,7 +69,7 @@ The second method is to port the SeleniumVBA classes directly into your own code
 ***
 
 ### Session Flow Basics - An example
-The code below illustrates a basic flow for a SeleniumVBA session. Each flow step will be described below.
+The code below illustrates the 6-step basic flow for a SeleniumVBA session.
 ```vba
 Dim driver As New WebDriver
 Dim keys As New WebKeyboard
@@ -86,6 +86,19 @@ driver.Wait 1000
 driver.CloseBrowser 'Step 5 - close the browser session
 driver.Shutdown 'Step 6 - shuts the driver down
 ```
+Each basic flow step is briefly described below.
+
+**Step 1 - Driver Initialization.**
+
+**Step 2 - Open Browser Session.**
+
+**Step 3 - Web Page Navigation.**
+
+**Step 4 - Element Interaction.**
+
+**Step 5 - Close Browser Session.**
+
+**Step 6 - Driver Shutdown.**
 
 ***
 
