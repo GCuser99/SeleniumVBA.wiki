@@ -69,7 +69,23 @@ The second method is to port the SeleniumVBA classes directly into your own code
 ***
 
 ### Session Flow Basics - An example
-under construction
+
+```vba
+Dim driver As New WebDriver
+Dim keys As New WebKeyboard
+    
+driver.StartChrome 'initializes driver to work for Chrome
+driver.OpenBrowser 'opens a browser session
+    
+driver.NavigateTo "https://www.google.com/"
+driver.Wait 1000
+    
+driver.FindElement(by.name, "q").SendKeys "SeleniumVBA" & keys.ReturnKey
+driver.Wait 1000
+    
+driver.CloseBrowser 'closes browser session
+driver.Shutdown 'shuts the driver down
+```
 
 ***
 
