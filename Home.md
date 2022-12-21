@@ -89,7 +89,7 @@ Each basic flow step is briefly described below.
 
 **Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods StartChrome, StartEdge, StartFirefox, or StartIE depending on which browser will be automated.
 
-**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected Start* method. Only one browser session per initialized WebDriver is allowed. Multiple sessions can be accommodated by instantiating multiple WebDriver objects. The OpenBrowser method optionally takes a WebCapabilities object that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
+**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected Start* method. Only one browser session per initialized WebDriver is allowed. Multiple sessions can be actuated by instantiating multiple WebDriver objects. The OpenBrowser method optionally takes a WebCapabilities object that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
 **Step 3 - Web Page Navigation.**
 
