@@ -74,9 +74,9 @@ Dim driver As New WebDriver
 Dim keys As New WebKeyboard
     
 driver.StartChrome 'Step 1 - initializes driver to work for Chrome
-driver.OpenBrowser 'Step 2 - opens a browser session
+driver.OpenBrowser 'Step 2 - opens a "blank" browser session
     
-driver.NavigateTo "https://www.google.com/" 'Step 3 - navigate to a web page
+driver.NavigateTo "https://www.google.com/" 'Step 3 - navigates to a web page
 driver.Wait 1000
     
 driver.FindElement(by.name, "q").SendKeys "SeleniumVBA" & keys.ReturnKey 'Step 4 - find and manipulate web page elements
