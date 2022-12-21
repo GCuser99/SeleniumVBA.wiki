@@ -56,7 +56,7 @@ Debug.Print mngr.AlignIEDriverWithBrowser()
 ```
 **Integrating SeleniumVBA Into Your Projects**. SeleniumVBA can be integrated into your VBA code projects in two ways. 
 
-The easiest way is to reference the Add-in externally from your VBA code project. This might be of use if you want a convenient means of updating SeleniumVBA with newer versions of the Add-in file, which can easily be replaced each time a newer version is available. Follow these steps to reference the Add-in from your code project:
+The easiest method is to reference the Add-in externally from your VBA code project. This might be of use if you want a convenient means of updating SeleniumVBA with newer versions of the Add-in file, which can easily be replaced each time a newer version is available. Follow these steps to reference the Add-in from your code project:
 
 1. Open the VBA macro project that will reference and use the Add-in.
 2. In the Visual Basic for Applications window, select a code module, then click on Tools tab, References.
