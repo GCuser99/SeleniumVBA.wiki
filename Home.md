@@ -89,31 +89,13 @@ There are several SeleniumVBA classes that cannot be instantiated in the ways sh
 Dim caps as WebCapabilities
 Dim cookies as WebCookies
 Dim actions as WebActionChain
-Dim elemSearch As WebElement
 Dim driver as New WebDriver
 
 driver.StartChrome
 
 set caps = driver.CreateCapabilities
-set cookies = driver.CreateCookies
-
-driver.OpenBrowser caps
-
-driver.NavigateTo "https://www.google.com/"
-driver.Wait 1000
-    
-Set elemSearch = driver.FindElement(by.name, "btnK")
-    
+set cookies = driver.CreateCookies   
 Set actions = driver.ActionChain
-
-'build the chain and then execute with Perform method
-actions.KeyDown(keys.ShiftKey).SendKeys("upper case").KeyUp(keys.ShiftKey)
-actions.MoveToElement(elemSearch).Click().Perform
-
-driver.Wait 2000
-
-driver.CloseBrowser
-driver.ShutDown
 ```
 ***
 
