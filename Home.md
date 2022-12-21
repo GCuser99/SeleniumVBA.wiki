@@ -5,7 +5,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 ### Contents
 
 1. [Getting Started](https://github.com/GCuser99/SeleniumVBA/wiki#getting-started)
-2. [General Session Flow - An example](https://github.com/GCuser99/SeleniumVBA/wiki#general-session-flow---an-example)
+2. [Session Flow Basics - An example](https://github.com/GCuser99/SeleniumVBA/wiki#session-flow-basics---an-example)
 3. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
 4. [Webpage Navigation](https://github.com/GCuser99/SeleniumVBA/wiki#webpage-navigation)
 5. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
