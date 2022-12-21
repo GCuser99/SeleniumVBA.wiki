@@ -5,6 +5,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 ### Contents
 
 1. [Getting Started](https://github.com/GCuser99/SeleniumVBA/wiki#getting-started)
+2. [General Session Flow - An example](https://github.com/GCuser99/SeleniumVBA/wiki#general-session-flow-an-example)
 2. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
 3. [Webpage Navigation](https://github.com/GCuser99/SeleniumVBA/wiki#webpage-navigation)
 4. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
@@ -64,6 +65,11 @@ The easiest method is to reference the Add-in externally from your VBA code proj
 4. Save the Excel macro project.
 
 The second method is to port the SeleniumVBA classes directly into your own code. To accomplish this, do not try to copy-paste the SeleniumVBA modules into your project because there are hidden attributes that are important to proper function of SeleniumVBA that copy-paste will ignore. Instead, from inside your code project, import each of the SeleniumVBA source files from the [GitHub src directory](https://github.com/GCuser99/SeleniumVBA/tree/main/src). Once all of the modules have been imported, then make sure to set the list of the needed references found [here](https://github.com/GCuser99/SeleniumVBA/blob/main/src/references.png). Consider that this method has the disadvantage that you will have to re-import the source files each time a new version of SeleniumVBA available, should you want to use the newer version.
+
+***
+
+### General Session Flow - An example
+under construction
 
 ***
 
