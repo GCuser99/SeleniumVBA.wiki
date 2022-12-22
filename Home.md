@@ -198,4 +198,7 @@ Note: Use Keyboard class for advanced key press support.
 ***
 
 ### Navigating Shadow Roots
-under construction
+This class is used for exposing a shadow root DOM subtree that is rendered separately from a document's main DOM tree.
+```vba
+/html/body/settings-ui//div[2]/settings-main//settings-about-page//settings-section[1]/div[2]/div[2]/div[2]
+```
