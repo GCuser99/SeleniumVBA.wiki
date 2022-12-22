@@ -166,6 +166,8 @@ Chrome: https://chromedriver.chromium.org/capabilities
 
 Edge: https://docs.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options
 
+Firefox: https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions
+
 The WebCapabilities object should be instantiated using WebDriver.CreateCapabilities after the StartEdge, StartChrome, or StartFirefox methods, and passed to OpenBrowser method, as in following example...
 ```vba
 Dim caps as WebCapabilities, driver as new WebDriver
