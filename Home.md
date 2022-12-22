@@ -177,7 +177,23 @@ under construction
 ### Working with Action Chains
 An Action Chain allows you to automate low-level interactions with a web page such as mouse movements, mouse button actions, keypress, and context menu interactions. This is useful for doing more complex actions like hover over and drag and drop.
 
-Action Chains are implemented with the WebActionChain class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations.
+Action Chains are implemented with the WebActionChain class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
+
+Method 1:
+```vba
+Dim Actions As WebActionChain
+Set elememail = Driver.FindElement(by.name, "email")
+Set Actions = Driver.ActionChain
+Actions.MoveToElement(elememail).Click
+Actions.SendKeys("my@email.com").Perform
+```
+Method 2:
+```vba
+Set elememail = Driver.FindElement(by.name, "email")
+'Note that entire chain + perform must be on one line for Method 2 to work
+Driver.ActionChain.MoveToElement(elememail).Click.SendKeys("my@email.com").Perform
+```
+Use Keyboard class for advanced key press support.
 
 ***
 
