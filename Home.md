@@ -160,7 +160,26 @@ Note that absolute XPaths specify the location of all elements from the html doc
 
 ### Working with Capabilities
 
-under construction
+Selenium Capabilities describes a series of key/value pairs that can customize or configure a browser session. Due to the advanced nature of this topic, you are encouraged to review the following links for more information.
+
+Chrome: https://chromedriver.chromium.org/capabilities
+
+Edge: https://docs.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabilities-edge-options
+
+The WebCapabilities object should be instantiated using WebDriver.CreateCapabilities after the StartEdge, StartChrome, or StartFirefox methods, and passed to OpenBrowser method, as in following example...
+```vba
+Dim caps as WebCapabilities, driver as new WebDriver
+
+driver.StartEdge
+Set caps = driver.MakeCapabilities
+caps.RunInvisble
+driver.OpenBrowser caps
+```
+The OpenBrowser method of WebDriver class has optional input parameters that can be used to avoid directly instantiating the Capabilities object for a few of the most common capabilities:
+
+- invisible (Boolean): If set to True (default=False), adds the --headless argument to the default Capabilities object
+- incognito (Boolean): If set to True (default=False), adds the --Incognito argument to the default Capabilities object
+- capabilitiesFilePath (String): If specified, initializes the default Capabilities object with a previously saved json file (see: SaveToFile method of the WebCapabilities class, and example in test_Capabilities module)
 
 ***
 
