@@ -92,7 +92,7 @@ Each basic flow step is briefly described below.
 
 **Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected Start* method. Only one browser session per initialized WebDriver is allowed. Multiple sessions can be actuated by instantiating multiple WebDriver objects. The OpenBrowser method optionally takes a WebCapabilities object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
-**Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use the Wait method of the WebDriver class to make sure the web page has reached stasis before interacting with the page.
+**Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use the Wait method of the WebDriver class to make sure the web page has reached stasis before interacting with it.
 
 **Step 4 - Element Interaction.**
 
