@@ -179,7 +179,7 @@ An Action Chain allows you to automate low-level interactions with a web page su
 
 Action Chains are implemented with the WebActionChain class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
 
-Method 1:
+Method 1 - Using the WebActionChain Object:
 ```vba
 Dim Actions As WebActionChain
 Set elememail = Driver.FindElement(by.name, "email")
@@ -187,13 +187,13 @@ Set Actions = Driver.ActionChain
 Actions.MoveToElement(elememail).Click
 Actions.SendKeys("my@email.com").Perform
 ```
-Method 2:
+Method 2 - Using WebDriver Class's ActionChain Method:
 ```vba
 Set elememail = Driver.FindElement(by.name, "email")
 'Note that entire chain + perform must be on one line for Method 2 to work
 Driver.ActionChain.MoveToElement(elememail).Click.SendKeys("my@email.com").Perform
 ```
-Use Keyboard class for advanced key press support.
+Note: Use Keyboard class for advanced key press support.
 
 ***
 
