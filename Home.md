@@ -131,7 +131,22 @@ Set actions = driver.ActionChain
 ***
 
 ### Element Selection Methods
-under construction
+SeleniumVBA provides eight strategies to "find" or locate elements on a page for further interaction. Element location is performed via the FindElement and FindElements methods of the WebDriver class.
+```vba
+set elementFound = driver.FindElement(By.Name, "find me")
+set elementsFound = driver.FindElements(By.TagName, "div")
+```
+The locator object "By" has eight strategy properties. A brief description of each follows.
+```
+By.ID
+By.tagName
+By.className
+By.Name
+By.cssSelector
+By.XPath
+By.linkText
+By.PartialLinkText
+```
 
 ***
 
