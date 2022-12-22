@@ -184,8 +184,9 @@ Method 1 - Using the WebActionChain Object:
 Dim Actions As WebActionChain
 Set elememail = driver.FindElement(by.name, "email")
 Set Actions = driver.ActionChain
+'Note that a chain can consist of as many code lines, and as many actions per code line as needed
 Actions.MoveToElement(elememail).Click
-Actions.SendKeys("my@email.com").Perform
+Actions.SendKeys("my@email.com").Perform 'the chain must end in Perform to be executed
 ```
 Method 2 - Using WebDriver Class's ActionChain Method:
 ```vba
