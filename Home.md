@@ -137,16 +137,7 @@ set elementFound = driver.FindElement(By.Name, "find me")
 set elementsFound = driver.FindElements(By.TagName, "div")
 ```
 The locator object "By" has eight strategy properties. A brief description of each follows.
-```
-By.ID
-By.tagName
-By.className
-By.Name
-By.cssSelector
-By.XPath
-By.linkText
-By.PartialLinkText
-```
+
 **Locating by ID.** brief description
 
 **Locating by tagName.** brief description
