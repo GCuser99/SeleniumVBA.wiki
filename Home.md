@@ -79,8 +79,9 @@ driver.OpenBrowser 'Step 2 - opens a "blank" browser session
     
 driver.NavigateTo "https://www.google.com/" 'Step 3 - navigates to a web page
 driver.Wait 1000
-    
-driver.FindElement(by.name, "q").SendKeys "SeleniumVBA" & keys.ReturnKey 'Step 4 - find and manipulate web page elements
+
+'Step 4 - find and manipulate web page elements    
+driver.FindElement(by.name, "q").SendKeys "SeleniumVBA" & keys.ReturnKey
 driver.Wait 1000
     
 driver.CloseBrowser 'Step 5 - close the browser session
