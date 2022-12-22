@@ -182,16 +182,16 @@ Action Chains are implemented with the WebActionChain class, which stores user-s
 Method 1 - Using the WebActionChain Object:
 ```vba
 Dim Actions As WebActionChain
-Set elememail = Driver.FindElement(by.name, "email")
-Set Actions = Driver.ActionChain
+Set elememail = driver.FindElement(by.name, "email")
+Set Actions = driver.ActionChain
 Actions.MoveToElement(elememail).Click
 Actions.SendKeys("my@email.com").Perform
 ```
 Method 2 - Using WebDriver Class's ActionChain Method:
 ```vba
-Set elememail = Driver.FindElement(by.name, "email")
+Set elememail = driver.FindElement(by.name, "email")
 'Note that entire chain + perform must be on one line for Method 2 to work
-Driver.ActionChain.MoveToElement(elememail).Click.SendKeys("my@email.com").Perform
+driver.ActionChain.MoveToElement(elememail).Click.SendKeys("my@email.com").Perform
 ```
 Note: Use Keyboard class for advanced key press support.
 
