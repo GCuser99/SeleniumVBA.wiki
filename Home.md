@@ -94,11 +94,11 @@ Each basic flow step is briefly described below.
 
 **Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use the Wait method of the WebDriver class to make sure the web page has reached stasis before interacting with it.
 
-**Step 4 - Element Interaction.**
+**Step 4 - Element Interaction.** There are many methods available in SeleniumVBA that can be used to interact with the elements on the page. The interaction will usually start with one of the element(s) "Find*" methods to locate the element(s), followed by actions such as with the Click, SendKeys, GetText, GetAttribute, or ToArray methods.
 
-**Step 5 - Close Browser Session.**
+**Step 5 - Close Browser Session.** This ends the browser session that was started with the OpenBrowser method. Note that the driver is still running, and OpenBrowser can be invoked again if needed.
 
-**Step 6 - Driver Shutdown.**
+**Step 6 - Driver Shutdown.** This terminates the driver and performs cleanup.
 
 ***
 
