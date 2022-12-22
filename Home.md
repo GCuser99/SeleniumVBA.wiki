@@ -165,7 +165,7 @@ under construction
 ***
 
 ### Data Capture
-under construction
+under construction - review GetText, Downloading, ToArray, PageTo*, etc.
 
 ***
 
