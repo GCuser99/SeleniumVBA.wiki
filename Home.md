@@ -147,6 +147,21 @@ By.XPath
 By.linkText
 By.PartialLinkText
 ```
+**Locating by ID.** brief description
+
+**Locating by tagName.** brief description
+
+**Locating by className.** brief description
+
+**Locating by Name.** brief description
+
+**Locating by cssSelector.** brief description
+
+**Locating by XPath.** brief description
+
+**Locating by linkText.** brief description
+
+**Locating by partialLinkText.** brief description
 
 ***
 
