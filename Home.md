@@ -198,7 +198,14 @@ Note: Use Keyboard class for advanced key press support.
 ***
 
 ### Navigating Shadow Roots
-This class is used for exposing a shadow root DOM subtree that is rendered separately from a document's main DOM tree.
+A shadow root is a DOM subtree that is rendered separately from a document's main DOM tree. Unfortunately, the locator strategies above will not function in the usual way to "find" an element within one of these shadow root subtrees. To expose the shadow root's DOM subtree, use the FindElement method to return the WebElement that hosts the target shadow root, and then use GetShadowRoot method.
+
+Let's illustrate this with an example. Below we find the Chrome browser's version number on the Chrome Settings page. Examination of the full xpath to that element, you will see the shadow-root nodes indicated as "//" below:
 ```vba
 /html/body/settings-ui//div[2]/settings-main//settings-about-page//settings-section[1]/div[2]/div[2]/div[2]
+```
+There are three shadow-roots in the full Dom tree path that you will need to navigate around to get to that element. To traverse that path using SeleniumVBA we do something like this:
+```vba
+    Set element = driver.FindElement(By.TagName,"settings-ui").GetshadowRoot.FindElement(By.TagName,"settings-main").GetShadowRoot.FindElement(By.TagName,"settings-about-page").FindElement(By.ClassName,"Secondary")
+    Debug.Print  element.FindElement(By.Tag, "div").GetText
 ```
