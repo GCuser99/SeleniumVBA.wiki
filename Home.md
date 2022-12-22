@@ -138,19 +138,21 @@ set elementsFound = driver.FindElements(By.TagName, "div")
 ```
 The locator object "By" has eight strategy properties. A brief description of each follows.
 
-**Locating by ID.** brief description
+**Locating by ID.** Use this locator when the id attribute of an element is known.
 
-**Locating by tagName.** brief description
+**Locating by tagName.** Use this locator when you want to locate an element by tag name.
 
-**Locating by className.** brief description
+**Locating by className.** Use this locator when you want to locate an element by class name. 
 
-**Locating by Name.** brief description
+**Locating by Name.** Use this locator when the name attribute of an element is known.
 
-**Locating by cssSelector.** brief description
+**Locating by cssSelector.** Use this locator when you want to locate an element using the very powerful [CSS selector](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors) syntax. For example, this location strategy can be used to find an Element with a specific attribute value.
 
-**Locating by XPath.** brief description
+**Locating by XPath.** XPath is used for locating elements in the HTML document tree path. XPath supports the methods of locating by id or name attributes and extends them by allowing, for example, the location of the second table relative to a parent element. One of the advantages for using XPath is when an element that you want to locate does not have a name or id attribute. You can use XPath to either locate the element in absolute terms, or relative to an element that does have an id or name attribute. XPath locators can also be used to specify elements via attributes other than id and name.
 
-**Locating by linkText.** brief description
+Note that absolute XPaths specify the location of all elements from the html document root to the target element. If only a small change to a web page structure is made, then the absolute path will need to change. So using absolute paths is not a very robust location strategy. By finding a nearby element in the tree with an id or name attribute (ideally a parent element) you can locate your target element based on a path relative to the nearby element.
+
+**Locating by linkText.** Use this locator when you know the link text used within an anchor tag.
 
 **Locating by partialLinkText.** brief description
 
