@@ -160,8 +160,6 @@ Note that absolute XPaths specify the location of all elements from the html doc
 
 ### Working with Capabilities
 
-***
-
 under construction
 
 ***
