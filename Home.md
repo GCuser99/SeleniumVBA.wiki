@@ -150,11 +150,11 @@ The locator object "By" has eight strategy properties. A brief description of ea
 
 **Locating by XPath.** XPath is used for locating elements in the HTML document tree path. XPath supports the methods of locating by id or name attributes and extends them by allowing, for example, the location of the second table relative to a parent element. One of the advantages for using XPath is when an element that you want to locate does not have a name or id attribute. You can use XPath to either locate the element in absolute terms, or relative to an element that does have an id or name attribute. XPath locators can also be used to specify elements via attributes other than id and name.
 
-Note that absolute XPaths specify the location of all elements from the html document root to the target element. If only a small change to a web page structure is made, then the absolute path will need to change. So using absolute paths is not a very robust location strategy. By finding a nearby element in the tree with an id or name attribute (ideally a parent element) you can locate your target element based on a path relative to the nearby element.
+Note that absolute XPaths specify the location of all elements from the html document root to the target element. If only a small change to a web page structure is made, then the absolute path will need to change. Therefore, using absolute paths is not a very robust location strategy. By finding a nearby element in the tree with an id or name attribute (ideally a parent element) you can locate your target element based on a path relative to the nearby element.
 
-**Locating by linkText.** Use this locator when you know the link text used within an anchor tag.
+**Locating by linkText.** Use this locator when you know the link text used within an anchor tag. Note that this locator is case-sensitive.
 
-**Locating by partialLinkText.** brief description
+**Locating by partialLinkText.** Use this locator when you know any portion of the link text used within an anchor tag. Note that this locator is case-sensitive.
 
 ***
 
