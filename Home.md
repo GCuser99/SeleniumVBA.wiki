@@ -10,10 +10,9 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 4. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
 5. [Working with Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-capabilities)
 6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
-7. [Authentication](https://github.com/GCuser99/SeleniumVBA/wiki#authentication)
-8. [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains)
-9. [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)
-10. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+7. [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains)
+8. [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)
+9. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ***
 
@@ -190,18 +189,13 @@ The OpenBrowser method of WebDriver class has optional input capabilities parame
 ### Data Capture
 SeleniumVBA has several methods to facilitate data capture from web pages. Several of the most important methods are described below. 
 
-review GetText, Downloading, ToArray, PageTo*, etc.
+review GetText, Downloading, TableToArray, PageTo*, etc.
 
 **File Downloading.**
 
-**ToArray Method.**
+**TableToArray Method.**
 
 **PageTo Methods.**
-
-***
-
-### Authentication
-under construction
 
 ***
 
@@ -238,9 +232,41 @@ To illustrate with an example, below we find the Chrome browser's version number
 ```
 To traverse that path using SeleniumVBA we find each host element, get the associated shadow root, and so on until we locate the target element:
 ```vba
-    Set elementHost1 = driver.FindElement(By.TagName,"settings-ui")
-    Set elementHost2 = elementHost1.GetshadowRoot.FindElement(By.TagName,"settings-main")
-    Set elementHost3 = elementHost2.GetShadowRoot.FindElement(By.TagName,"settings-about-page")
-    Debug.Print  elementHost3.FindElement(By.ClassName, "secondary").GetText
+    Dim driver As New WebDriver
+    Dim shadowHost1 As WebElement
+    Dim shadowHost2 As WebElement
+    Dim shadowHost3 As WebElement
+    Dim shadowHost4 As WebElement
+    
+    driver.StartChrome
+    driver.OpenBrowser
+    
+    driver.NavigateTo "chrome://settings/help"
+    driver.Wait 1000
+    
+    Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
+    Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.tagName, "settings-main")
+    Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.tagName, "settings-about-page")
+    Set shadowHost4 = shadowHost3.GetShadowRoot.FindElement(By.className, "secondary")
+    Debug.Print shadowHost4.GetText
+    
+    driver.CloseBrowser
+    driver.Shutdown
 ```
-As of the geckdriver version 32, Firefox does not fully support shadow roots via the W3C wireline protocol.
+As of Firefox's geckdriver version 32, shadow roots are not directly supported via the W3C wireline protocol. However, another way to accomplish above is through SeleniumVBA's ExecuteScript method of the WebDriver class:
+```vba
+    Dim driver As New WebDriver
+    Dim shadowHost4 As WebElement
+    
+    driver.StartChrome
+    driver.OpenBrowser
+    
+    driver.NavigateTo "chrome://settings/help"
+    driver.Wait 1000
+    
+    Set shadowHost4 = driver.ExecuteScript("return document.querySelector('settings-ui').shadowRoot.querySelector('settings-main').shadowRoot.querySelector('settings-about-page').shadowRoot.querySelector('.secondary')")
+    Debug.Print shadowHost4.GetText
+    
+    driver.CloseBrowser
+    driver.Shutdown
+```
