@@ -168,7 +168,7 @@ Edge: https://docs.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabil
 
 Firefox: https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions
 
-The WebCapabilities object should be instantiated using WebDriver.CreateCapabilities after the StartEdge, StartChrome, or StartFirefox methods, and passed to OpenBrowser method, as in following example...
+The WebCapabilities object should be instantiated using WebDriver.CreateCapabilities after the StartEdge, StartChrome, or StartFirefox methods, and then passed to OpenBrowser method, as in following example...
 ```vba
 Dim caps as WebCapabilities, driver as new WebDriver
 
@@ -177,7 +177,9 @@ Set caps = driver.MakeCapabilities
 caps.RunInvisble
 driver.OpenBrowser caps
 ```
-The OpenBrowser method of WebDriver class has optional input parameters that can be used to avoid directly instantiating the Capabilities object for a few of the most common capabilities:
+The WebCapabilities class has general methods to set and manage capabilities, options, preferences, and arguments. In addition, it includes functionality for several common settings such as to specify download behaviors, running the browser in headless (invisible) mode, running in private (incognito) mode, etc. One special feature of the class is a method to load a set of capabilities from file (see LoadFromFile method), which allows for a high degree of browser session customization.
+
+The OpenBrowser method of WebDriver class has optional input capabilities parameters that can be used to avoid directly instantiating the Capabilities object for a few of the most common capabilities:
 
 - invisible (Boolean): If set to True (default=False), adds the --headless argument to the default Capabilities object
 - incognito (Boolean): If set to True (default=False), adds the --Incognito argument to the default Capabilities object
@@ -186,7 +188,14 @@ The OpenBrowser method of WebDriver class has optional input parameters that can
 ***
 
 ### Data Capture
-under construction - review GetText, Downloading, ToArray, PageTo*, etc.
+SeleniumVBA has several methods to facilitate data capture from web pages. Several of the most important methods are described below. 
+
+review GetText, Downloading, ToArray, PageTo*, etc.
+**File Downloading.**
+
+**ToArray Method.**
+
+**PageTo Methods.**
 
 ***
 
