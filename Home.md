@@ -255,7 +255,11 @@ To traverse that path using SeleniumVBA we find each host element, get the assoc
 ```
 As of Firefox's geckdriver version 32, shadow roots are not directly supported via the W3C wireline protocol. However, another way to accomplish above is through SeleniumVBA's ExecuteScript method of the WebDriver class:
 ```vba
+Sub test_chrome_version2()
     Dim driver As New WebDriver
+    Dim shadowHost1 As WebElement
+    Dim shadowHost2 As WebElement
+    Dim shadowHost3 As WebElement
     Dim shadowHost4 As WebElement
     
     driver.StartChrome
@@ -264,9 +268,14 @@ As of Firefox's geckdriver version 32, shadow roots are not directly supported v
     driver.NavigateTo "chrome://settings/help"
     driver.Wait 1000
     
-    Set shadowHost4 = driver.ExecuteScript("return document.querySelector('settings-ui').shadowRoot.querySelector('settings-main').shadowRoot.querySelector('settings-about-page').shadowRoot.querySelector('.secondary')")
+    Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
+    Set shadowHost2 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-main')", shadowHost1)
+    Set shadowHost3 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-about-page')", shadowHost2)
+    Set shadowHost4 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('.secondary')", shadowHost3)
+    
     Debug.Print shadowHost4.GetText
     
     driver.CloseBrowser
     driver.Shutdown
+End Sub
 ```
