@@ -191,6 +191,7 @@ The OpenBrowser method of WebDriver class has optional input capabilities parame
 SeleniumVBA has several methods to facilitate data capture from web pages. Several of the most important methods are described below. 
 
 review GetText, Downloading, ToArray, PageTo*, etc.
+
 **File Downloading.**
 
 **ToArray Method.**
