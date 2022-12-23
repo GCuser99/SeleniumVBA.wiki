@@ -243,3 +243,4 @@ To traverse that path using SeleniumVBA we find each host element, get the assoc
     Set elementHost3 = elementHost2.GetShadowRoot.FindElement(By.TagName,"settings-about-page")
     Debug.Print  elementHost3.FindElement(By.ClassName, "secondary").GetText
 ```
+As of the geckdriver version 32, Firefox does not fully support shadow roots via the W3C wireline protocol.
