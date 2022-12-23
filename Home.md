@@ -203,17 +203,17 @@ Action Chains are implemented with the WebActionChain class, which stores user-s
 Method 1 - Using the WebActionChain Object:
 ```vba
 Dim actions As WebActionChain
-Set elememail = driver.FindElement(by.name, "email")
+Set elemEmail = driver.FindElement(by.name, "email")
 Set actions = driver.ActionChain 'this is the way to instantiate a WebActionChain object
 'Note that a chain can consist of as many code lines, and as many actions per code line as needed
-actions.MoveToElement(elememail).Click
+actions.MoveToElement(elemEmail).Click
 actions.SendKeys("my@email.com").Perform 'the chain must end in Perform to be executed
 ```
 Method 2 - Using WebDriver Class's ActionChain Method:
 ```vba
-Set elememail = driver.FindElement(by.name, "email")
+Set elemEmail = driver.FindElement(by.name, "email")
 'Note that entire chain + perform must be on one line for this method to work
-driver.ActionChain.MoveToElement(elememail).Click.SendKeys("my@email.com").Perform
+driver.ActionChain.MoveToElement(elemEmail).Click.SendKeys("my@email.com").Perform
 ```
 There are over 20 WebActionChain methods can be used for complex keyboard and mouse interaction sequences. Use the Keyboard class for advanced key press support.
 
