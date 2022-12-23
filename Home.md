@@ -212,7 +212,7 @@ actions.SendKeys("my@email.com").Perform 'the chain must end in Perform to be ex
 Method 2 - Using WebDriver Class's ActionChain Method:
 ```vba
 Set elememail = driver.FindElement(by.name, "email")
-'Note that entire chain + perform must be on one line for Method 2 to work
+'Note that entire chain + perform must be on one line for this method to work
 driver.ActionChain.MoveToElement(elememail).Click.SendKeys("my@email.com").Perform
 ```
 There are over 20 WebActionChain methods can be used for complex keyboard and mouse interaction sequences. Use the Keyboard class for advanced key press support.
