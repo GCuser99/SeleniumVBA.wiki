@@ -253,7 +253,7 @@ To traverse that path using SeleniumVBA we find each host element, get the assoc
     driver.CloseBrowser
     driver.Shutdown
 ```
-As of Firefox's geckdriver version 32, shadow roots are not directly supported via the W3C wireline protocol. However, another way to accomplish above is through SeleniumVBA's ExecuteScript method of the WebDriver class:
+As of Firefox's geckdriver version 32, shadow roots are not directly supported via the W3C wireline protocol. However, another way to accomplish above that works for all of the supported browsers is through SeleniumVBA's ExecuteScript method of the WebDriver class:
 ```vba
 Sub test_chrome_version2()
     Dim driver As New WebDriver
