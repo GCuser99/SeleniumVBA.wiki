@@ -226,7 +226,7 @@ To illustrate with an example, below we find the Chrome browser's version number
 ```vba
 /html/body/settings-ui//div[2]/settings-main//settings-about-page//settings-section[1]/div[2]/div[2]/div[2]
 ```
-To traverse that path using SeleniumVBA we find each host element, get the associated shadow root, and so on until we find the target element:
+To traverse that path using SeleniumVBA we find each host element, get the associated shadow root, and so on until we locate the target element:
 ```vba
     Set elementHost1 = driver.FindElement(By.TagName,"settings-ui")
     Set elementHost2 = elementHost1.GetshadowRoot.FindElement(By.TagName,"settings-main")
