@@ -232,50 +232,49 @@ To illustrate with an example, below we find the Chrome browser's version number
 ```
 To traverse that path using SeleniumVBA we find each host element, get the associated shadow root, and so on until we locate the target element:
 ```vba
-    Dim driver As New WebDriver
-    Dim shadowHost1 As WebElement
-    Dim shadowHost2 As WebElement
-    Dim shadowHost3 As WebElement
-    Dim shadowHost4 As WebElement
+Dim driver As New WebDriver
+Dim shadowHost1 As WebElement
+Dim shadowHost2 As WebElement
+Dim shadowHost3 As WebElement
+Dim shadowHost4 As WebElement
     
-    driver.StartChrome
-    driver.OpenBrowser
+driver.StartChrome
+driver.OpenBrowser
     
-    driver.NavigateTo "chrome://settings/help"
-    driver.Wait 1000
+driver.NavigateTo "chrome://settings/help"
+driver.Wait 1000
     
-    Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
-    Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.tagName, "settings-main")
-    Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.tagName, "settings-about-page")
-    Set shadowHost4 = shadowHost3.GetShadowRoot.FindElement(By.className, "secondary")
-    Debug.Print shadowHost4.GetText
+Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
+Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.tagName, "settings-main")
+Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.tagName, "settings-about-page")
+Set shadowHost4 = shadowHost3.GetShadowRoot.FindElement(By.className, "secondary")
+
+Debug.Print shadowHost4.GetText
     
-    driver.CloseBrowser
-    driver.Shutdown
+driver.CloseBrowser
+driver.Shutdown
 ```
 As of Firefox's geckdriver version 32, shadow roots are not directly supported via the W3C wireline protocol. However, another way to accomplish above that works for all of the supported browsers is through SeleniumVBA's ExecuteScript method of the WebDriver class:
 ```vba
-Sub test_chrome_version2()
-    Dim driver As New WebDriver
-    Dim shadowHost1 As WebElement
-    Dim shadowHost2 As WebElement
-    Dim shadowHost3 As WebElement
-    Dim shadowHost4 As WebElement
+Dim driver As New WebDriver
+Dim shadowHost1 As WebElement
+Dim shadowHost2 As WebElement
+Dim shadowHost3 As WebElement
+Dim shadowHost4 As WebElement
     
-    driver.StartChrome
-    driver.OpenBrowser
+driver.StartChrome
+driver.OpenBrowser
     
-    driver.NavigateTo "chrome://settings/help"
-    driver.Wait 1000
+driver.NavigateTo "chrome://settings/help"
+driver.Wait 1000
     
-    Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
-    Set shadowHost2 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-main')", shadowHost1)
-    Set shadowHost3 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-about-page')", shadowHost2)
-    Set shadowHost4 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('.secondary')", shadowHost3)
+Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
+Set shadowHost2 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-main')", shadowHost1)
+Set shadowHost3 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-about-page')", shadowHost2)
+Set shadowHost4 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('.secondary')", shadowHost3)
     
-    Debug.Print shadowHost4.GetText
+Debug.Print shadowHost4.GetText
     
-    driver.CloseBrowser
-    driver.Shutdown
-End Sub
+driver.CloseBrowser
+driver.Shutdown
 ```
