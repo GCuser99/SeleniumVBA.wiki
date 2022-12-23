@@ -181,9 +181,9 @@ The WebCapabilities class has general methods to set and manage capabilities, op
 
 The OpenBrowser method of WebDriver class has optional input capabilities parameters that can be used to avoid directly instantiating the Capabilities object for a few of the most common capabilities:
 
-- invisible (Boolean): If set to True (default=False), adds the --headless argument to the default Capabilities object
-- incognito (Boolean): If set to True (default=False), adds the --Incognito argument to the default Capabilities object
-- capabilitiesFilePath (String): If specified, initializes the default Capabilities object with a previously saved json file (see: SaveToFile method of the WebCapabilities class, and example in test_Capabilities module)
+- invisible: If set to True (default=False), adds the --headless argument to the default capabilities
+- incognito: If set to True (default=False), adds the --Incognito argument to the default capabilities
+- capabilitiesFilePath: If specified, initializes the default WebCapabilities object with a previously saved json file (see: SaveToFile method of the WebCapabilities class, and example in test_Capabilities module)
 
 ***
 
