@@ -160,7 +160,7 @@ Note that absolute XPaths specify the location of all elements from the html doc
 
 ### Working with Capabilities
 
-Selenium Capabilities describes a series of key/value pairs that can customize or configure a browser session. Due to the advanced nature of this topic, you are encouraged to review the following links for more information.
+Selenium Capabilities are a series of key/value pairs that can be used to customize or configure a browser session. Due to the advanced nature of this topic, you are encouraged to review the following links for more information.
 
 Chrome: https://chromedriver.chromium.org/capabilities
 
