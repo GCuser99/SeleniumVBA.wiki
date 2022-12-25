@@ -192,7 +192,7 @@ SeleniumVBA has methods to facilitate data capture from web pages. Several of th
 
 review GetText, GetAttribute, Downloading, TableToArray, PageTo*, etc.
 
-**File Downloading.** Use the SetDownloadPrefs method of the WebCapabilities class to set the default download location.
+**File Downloading.** Use the SetDownloadPrefs method of the WebCapabilities class to set the default file path for downloads. Additionally, the DeleteFiles method of the WebDriver class is useful for deleting legacy files prior to downloading. The following code illustrates using these methods to download a pdf file from this GitHub repository.
 ```vba
     Dim driver As New WebDriver
     Dim caps As WebCapabilities
