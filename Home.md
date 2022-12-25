@@ -192,12 +192,34 @@ SeleniumVBA has methods to facilitate data capture from web pages. Several of th
 
 review GetText, GetAttribute, Downloading, TableToArray, PageTo*, etc.
 
-**File Downloading.**
+**File Downloading.** Use the SetDownloadPrefs method of the WebCapabilities class to set the default download location.
+```vba
+    Dim driver As New WebDriver
+    Dim caps As WebCapabilities
+    
+    driver.StartChrome
+    
+    'set the directory path for saving download to
+    Set caps = driver.CreateCapabilities
+    caps.SetDownloadPrefs ".\"
+    driver.OpenBrowser caps
+    
+    'delete legacy copy if it exists
+    driver.DeleteFiles ".\test.pdf"
+    
+    driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/raw/main/dev/test_files/test.pdf"
+    driver.Wait 2000
+    
+    driver.CloseBrowser
+    driver.Shutdown
+```
 
-**TableToArray Method.** This method of the WebDriver class returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result.
+
+**TableToArray Method.** This method of the WebDriver class returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
+See the test_Tables module for more complete examples.
 
 **PageTo Methods.**
 
