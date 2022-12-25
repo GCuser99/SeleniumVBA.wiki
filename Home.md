@@ -190,8 +190,10 @@ The OpenBrowser method of WebDriver class has optional input capabilities parame
 ### Data Capture
 SeleniumVBA has methods to facilitate data capture from web pages. Several of the most important methods are described below. 
 
-review GetText, GetAttribute, Downloading, TableToArray, PageTo*, etc.
-
+**The Get Methods.** The GetAttribute, GetText, GetInnerHTML, GetOuterHTML methods of the WebDriver class retrieve info from web page elements. An example using the GetText method to extract information from a table:
+```vba
+    Debug.Print driver.FindElement(By.XPath, "//table[@id='mytable']/tbody/tr[" & irow & "]/td[" & icol & "]").GetText
+```
 **File Downloading.** Use the SetDownloadPrefs method of the WebCapabilities class to set the default file path for downloads. Additionally, the DeleteFiles method of the WebDriver class is useful for deleting legacy files prior to downloading. The following code illustrates using these methods to download a pdf file from this GitHub repository.
 ```vba
     Dim driver As New WebDriver
@@ -215,14 +217,31 @@ review GetText, GetAttribute, Downloading, TableToArray, PageTo*, etc.
 ```
 
 
-**TableToArray Method.** This method of the WebDriver class returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
+**TableToArray Method.** This method of the WebDriver class efficiently returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
 See the test_Tables module for more complete examples.
 
-**PageTo Methods.**
-
+**PageTo Methods.** HTML, XML, and Json Web page sources can be saved in their respective native document formats or directly to file for further analysis, parsing, or for archive. For HTML documents, an advanced option to "sanitize" the source to disable dynamic "online" content without changing the DOM tree structure may be useful. Below is an example:
+```vba
+driver.NavigateTo "https://it.wikipedia.org/wiki/Pagina_principale"
+driver.Wait 1000
+    
+'use DOM to parse htmlDocument here if desired....
+'html DOM can much faster than Selenium if complicated parse is needed
+'note that santization leaves DOM tree intact
+Set htmlDoc = driver.PageToHTMLDoc(sanitize:=True)
+Debug.Print htmlDoc.body.ChildNodes.Length
+    
+'save sanitized page to html file
+driver.PageToHTMLFile "source_sanitized.html", sanitize:=True
+    
+'now reload the sanitized source for doing more stuff...
+'this loads much faster because santization disables "online" dynamic elements
+driver.NavigateToFile "source_sanitized.html"
+driver.Wait 1000
+```
 ***
 
 ### Working with Action Chains
