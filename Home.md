@@ -216,7 +216,6 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-
 **TableToArray Method.** This method of the WebDriver class efficiently returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
@@ -225,6 +224,12 @@ See the test_Tables module for more complete examples.
 
 **PageTo Methods.** HTML, XML, and Json Web page sources can be saved in their respective native document formats or directly to file for further analysis, parsing, or for archive. For HTML documents, an advanced option to "sanitize" the source to disable dynamic "online" content without changing the DOM tree structure may be useful. Below is an example:
 ```vba
+Dim driver As New WebDriver
+Dim htmlDoc As HTMLDocument
+
+driver.StartChrome
+driver.OpenBrowser
+
 driver.NavigateTo "https://it.wikipedia.org/wiki/Pagina_principale"
 driver.Wait 1000
     
