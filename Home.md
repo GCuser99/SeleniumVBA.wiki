@@ -192,28 +192,28 @@ SeleniumVBA has methods to facilitate data capture from web pages. Several of th
 
 **The Get Methods.** The GetAttribute, GetText, GetInnerHTML, GetOuterHTML methods of the WebDriver class retrieve info from web page elements. An example using the GetText method to extract information from a table:
 ```vba
-    Debug.Print driver.FindElement(By.XPath, "//table[@id='mytable']/tbody/tr[" & irow & "]/td[" & icol & "]").GetText
+Debug.Print driver.FindElement(By.XPath, "//table[@id='mytable']/tbody/tr[" & irow & "]/td[" & icol & "]").GetText
 ```
 **File Downloading.** Use the SetDownloadPrefs method of the WebCapabilities class to set the default file path for downloads. Additionally, the DeleteFiles method of the WebDriver class is useful for deleting legacy files prior to downloading. The following code illustrates using these methods to download a pdf file from this GitHub repository.
 ```vba
-    Dim driver As New WebDriver
-    Dim caps As WebCapabilities
+Dim driver As New WebDriver
+Dim caps As WebCapabilities
     
-    driver.StartChrome
+driver.StartChrome
     
-    'set the directory path for saving download to
-    Set caps = driver.CreateCapabilities
-    caps.SetDownloadPrefs ".\"
-    driver.OpenBrowser caps
+'set the directory path for saving download to
+Set caps = driver.CreateCapabilities
+caps.SetDownloadPrefs ".\"
+driver.OpenBrowser caps
     
-    'delete legacy copy if it exists
-    driver.DeleteFiles ".\test.pdf"
+'delete legacy copy if it exists
+driver.DeleteFiles ".\test.pdf"
     
-    driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/raw/main/dev/test_files/test.pdf"
-    driver.Wait 2000
+driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/raw/main/dev/test_files/test.pdf"
+driver.Wait 2000
     
-    driver.CloseBrowser
-    driver.Shutdown
+driver.CloseBrowser
+driver.Shutdown
 ```
 
 
