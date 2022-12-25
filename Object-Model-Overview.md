@@ -1,5 +1,5 @@
 Below is an overview of the SeleniumVBA Object Model. See the [Wiki Home](https://github.com/GCuser99/SeleniumVBA/wiki) for usage topics.
-
+ 
 ***
 ### ClassFactory
 This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project. Example usage:
@@ -55,7 +55,7 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
 ***
 ### WebCapabilities
-This class is used to manage/set Selenium optional Capabilities.  A WebCapabilities object must instantiated using WebDriver's CreateCapabilities method, after "starting" the WebDriver. The modified WebCapabilities object is passed to the WebDriver's OpenBrowser method. Example usage: 
+This class is used to manage/set Selenium optional Capabilities. A WebCapabilities object must be instantiated using WebDriver's CreateCapabilities method, after "starting" the WebDriver. The modified WebCapabilities object is passed to the WebDriver's OpenBrowser method. Example usage: 
 ```vba
 Dim caps as WebCapabilities
 ...
@@ -110,7 +110,7 @@ This class is used to manage/modify a cookie object. Use in conjunction with the
 |WebCookie|Value|Gets or sets the value of the cookie|
 ***
 ### WebCookies
-This class is used to manage a collection of cookie objects. It must be instantiated using WebDriver's CreateCookies method. Use in conjunction with the WebDriver object's SetCookies and DeleteAllCookies methods. Example usage: 
+This class is used to manage a collection of cookie objects. It must be instantiated using WebDriver's CreateCookies method. Use this class in conjunction with the WebDriver object's SetCookies and DeleteAllCookies methods. Example usage: 
 ```vba
 Dim cookies as WebCookies
 ...
@@ -248,7 +248,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SaveScreenshot|Saves a screenshot of the active browser window to a file|
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
 |WebDriver|ScrollBy|Scrolls to a x-y offset in pixels relative to the current window position|
-|WebDriver|scrollIntoView|Scrolls to the element|
+|WebDriver|ScrollIntoView|Scrolls to the element|
 |WebDriver|ScrollTo|Scrolls to a x-y coordinate position in pixels relative to the current window viewport origin|
 |WebDriver|ScrollToBottom|Scrolls to the bottom of current window viewport|
 |WebDriver|ScrollToElement|Scrolls by an XY offset referenced to location of the element|
@@ -306,8 +306,8 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 |WebDriverManager|GetInstalledBrowserVersion|Returns the installed Browser version|
 |WebDriverManager|GetInstalledDriverVersion|Returns the installed Driver version|
 |WebDriverManager|GetLatestDriverVersion|Returns the latest Driver version|
-|WebDriverManager|GetSeleniumBasicFolderPath|Returns the folder path to Florent Breheret's SeleniumBasic application, assuming that it is installed|
-|WebDriverManager|GetUserTempFolderPath|Returns the folder path to the Temp folder path in local AppData|
+|WebDriverManager|GetSeleniumBasicFolderPath|Returns the folder path to Florent Breheret's SeleniumBasic application in local AppData, assuming that it is installed|
+|WebDriverManager|GetUserTempFolderPath|Returns the folder path to the Temp folder in local AppData|
 ***
 ### WebElement
 This class provides a mechanism to represent webpage HTML elements as objects and perform various actions on the related elements. Example usage: 
@@ -368,7 +368,7 @@ elem.Click()
 |WebElement|IsMultiSelect|Returns a boolean indicating if this element is a multi-select dropdown|
 |WebElement|IsSelected|Returns a boolean indicating if this dropdown option element is selected|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
-|WebElement|scrollIntoView|Scrolls to this element|
+|WebElement|ScrollIntoView|Scrolls to this element|
 |WebElement|ScrollToElement|Scrolls by an XY offset referenced to location of this element|
 |WebElement|SelectAll|Selects all multi-select dropdown option elements|
 |WebElement|SelectByIndex|Selects a dropdown option element with the specified index|
@@ -393,14 +393,14 @@ This class is used for managing a collection of WebElement objects.
 |WebElements|Add|Adds an element to the collection|
 |WebElements|Count|Returns the number of elements in the collection|
 |WebElements|Exists|Returns True if element object is already in the collection, False otherwise|
-|WebElements|Highlight|Highlights with color this element collection|
+|WebElements|Highlight|Highlights this element collection with color|
 |WebElements|Item|Returns the element corresponding to the given index|
 |WebElements|Remove|Removes an element corresponding to the given index or element object|
 |WebElements|Size|Returns the number of elements in the collection|
 |WebElements|UnHighlight|Unhighlights this element collection|
 ***
 ### WebKeyboard
-This class is used to automate keyboard actions. Use in conjunction with the WebDriver object's SendKeys method, and with the WebActionChain object's methods.  Example usage: 
+This class is used to automate keyboard actions. Use in conjunction with the WebDriver object's SendKeys method, and with the WebActionChain object's methods. Example usage: 
 ```vba
 Dim keys as New WebKeyboard
 ...
@@ -410,62 +410,62 @@ driver.FindElement(by.name, "q").SendKeys keySeq
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|WebKeyboard|AddKey|Returns the Add (ue025) key|
-|WebKeyboard|AltKey|Returns the Alt (ue00a) key|
-|WebKeyboard|BackspaceKey|Returns the Backspace (ue003) key|
-|WebKeyboard|CancelKey|Returns the Cancel (ue001) key|
-|WebKeyboard|ClearKey|Returns the Clear (ue005) key|
-|WebKeyboard|CommandKey|Returns the Command (ue03d) key|
-|WebKeyboard|ControlKey|Returns the Control (ue009) key|
-|WebKeyboard|DecimalKey|Returns the Decimal (ue028) key|
-|WebKeyboard|DeleteKey|Returns the Delete (ue017) key|
-|WebKeyboard|DivideKey|Returns the Divide (ue029) key|
-|WebKeyboard|DownKey|Returns the Down (ue015) key|
-|WebKeyboard|EndKey|Returns the End (ue010) key|
-|WebKeyboard|EnterKey|Returns the Enter (ue007) key|
-|WebKeyboard|EqualsKey|Returns the Equals (ue019) key|
-|WebKeyboard|EscapeKey|Returns the Escape (ue00c) key|
-|WebKeyboard|F10Key|Returns the F10 (ue03a) key|
-|WebKeyboard|F11Key|Returns the F11 (ue03b) key|
-|WebKeyboard|F12Key|Returns the F12 (ue03c) key|
-|WebKeyboard|F1Key|Returns the F1 (ue031) key|
-|WebKeyboard|F2Key|Returns the F2 (ue032) key|
-|WebKeyboard|F3Key|Returns the F3 (ue033) key|
-|WebKeyboard|F4Key|Returns the F4 (ue034) key|
-|WebKeyboard|F5Key|Returns the F5 (ue035) key|
-|WebKeyboard|F6Key|Returns the F6 (ue036) key|
-|WebKeyboard|F7Key|Returns the F7 (ue037) key|
-|WebKeyboard|F8Key|Returns the F8 (ue038) key|
-|WebKeyboard|F9Key|Returns the F9 (ue039) key|
-|WebKeyboard|HelpKey|Returns the Help (ue002) key|
-|WebKeyboard|HomeKey|Returns the Home (ue011) key|
-|WebKeyboard|InsertKey|Returns the Insert (ue016) key|
-|WebKeyboard|LeftKey|Returns the Left (ue012) key|
-|WebKeyboard|MetaKey|Returns the Meta (ue03d) key|
-|WebKeyboard|MultiplyKey|Returns the Multiply (ue024) key|
-|WebKeyboard|NullKey|Returns the Null (ue000) key|
-|WebKeyboard|Numpad0Key|Returns the Numpad 0 (ue01a) key|
-|WebKeyboard|Numpad1Key|Returns the Numpad 1 (ue01b) key|
-|WebKeyboard|Numpad2Key|Returns the Numpad 2 (ue01c) key|
-|WebKeyboard|Numpad3Key|Returns the Numpad 3 (ue01d) key|
-|WebKeyboard|Numpad4Key|Returns the Numpad 4 (ue01e) key|
-|WebKeyboard|Numpad5Key|Returns the Numpad 5 (ue01f) key|
-|WebKeyboard|Numpad6Key|Returns the Numpad 6 (ue020) key|
-|WebKeyboard|Numpad7Key|Returns the Numpad 7 (ue021) key|
-|WebKeyboard|Numpad8Key|Returns the Numpad 8 (ue022) key|
-|WebKeyboard|Numpad9Key|Returns the Numpad 9 (ue023) key|
-|WebKeyboard|PageDownKey|Returns the PageDown (ue00f) key|
-|WebKeyboard|PageUpKey|Returns the PageUp (ue00e) key|
-|WebKeyboard|PauseKey|Returns the Pause (ue00b) key|
-|WebKeyboard|ReturnKey|Returns the Return (ue006) key|
-|WebKeyboard|RightKey|Returns the Right (ue014) key|
-|WebKeyboard|SemicolonKey|Returns the Semicolon (ue018) key|
-|WebKeyboard|SeparatorKey|Returns the Separator (ue026) key|
-|WebKeyboard|ShiftKey|Returns the Shift (ue008) key|
-|WebKeyboard|SpaceKey|Returns the Space (ue00d) key|
-|WebKeyboard|SubtractKey|Returns the Subtract (ue027) key|
-|WebKeyboard|TabKey|Returns the Tab (ue004) key|
-|WebKeyboard|UpKey|Returns the Up (ue013) key|
+|WebKeyboard|AddKey|Returns the Add (\ue025) key|
+|WebKeyboard|AltKey|Returns the Alt (\ue00a) key|
+|WebKeyboard|BackspaceKey|Returns the Backspace (\ue003) key|
+|WebKeyboard|CancelKey|Returns the Cancel (\ue001) key|
+|WebKeyboard|ClearKey|Returns the Clear (\ue005) key|
+|WebKeyboard|CommandKey|Returns the Command (\ue03d) key|
+|WebKeyboard|ControlKey|Returns the Control (\ue009) key|
+|WebKeyboard|DecimalKey|Returns the Decimal (\ue028) key|
+|WebKeyboard|DeleteKey|Returns the Delete (\ue017) key|
+|WebKeyboard|DivideKey|Returns the Divide (\ue029) key|
+|WebKeyboard|DownKey|Returns the Down (\ue015) key|
+|WebKeyboard|EndKey|Returns the End (\ue010) key|
+|WebKeyboard|EnterKey|Returns the Enter (\ue007) key|
+|WebKeyboard|EqualsKey|Returns the Equals (\ue019) key|
+|WebKeyboard|EscapeKey|Returns the Escape (\ue00c) key|
+|WebKeyboard|F10Key|Returns the F10 (\ue03a) key|
+|WebKeyboard|F11Key|Returns the F11 (\ue03b) key|
+|WebKeyboard|F12Key|Returns the F12 (\ue03c) key|
+|WebKeyboard|F1Key|Returns the F1 (\ue031) key|
+|WebKeyboard|F2Key|Returns the F2 (\ue032) key|
+|WebKeyboard|F3Key|Returns the F3 (\ue033) key|
+|WebKeyboard|F4Key|Returns the F4 (\ue034) key|
+|WebKeyboard|F5Key|Returns the F5 (\ue035) key|
+|WebKeyboard|F6Key|Returns the F6 (\ue036) key|
+|WebKeyboard|F7Key|Returns the F7 (\ue037) key|
+|WebKeyboard|F8Key|Returns the F8 (\ue038) key|
+|WebKeyboard|F9Key|Returns the F9 (\ue039) key|
+|WebKeyboard|HelpKey|Returns the Help (\ue002) key|
+|WebKeyboard|HomeKey|Returns the Home (\ue011) key|
+|WebKeyboard|InsertKey|Returns the Insert (\ue016) key|
+|WebKeyboard|LeftKey|Returns the Left (\ue012) key|
+|WebKeyboard|MetaKey|Returns the Meta (\ue03d) key|
+|WebKeyboard|MultiplyKey|Returns the Multiply (\ue024) key|
+|WebKeyboard|NullKey|Returns the Null (\ue000) key|
+|WebKeyboard|Numpad0Key|Returns the Numpad 0 (\ue01a) key|
+|WebKeyboard|Numpad1Key|Returns the Numpad 1 (\ue01b) key|
+|WebKeyboard|Numpad2Key|Returns the Numpad 2 (\ue01c) key|
+|WebKeyboard|Numpad3Key|Returns the Numpad 3 (\ue01d) key|
+|WebKeyboard|Numpad4Key|Returns the Numpad 4 (\ue01e) key|
+|WebKeyboard|Numpad5Key|Returns the Numpad 5 (\ue01f) key|
+|WebKeyboard|Numpad6Key|Returns the Numpad 6 (\ue020) key|
+|WebKeyboard|Numpad7Key|Returns the Numpad 7 (\ue021) key|
+|WebKeyboard|Numpad8Key|Returns the Numpad 8 (\ue022) key|
+|WebKeyboard|Numpad9Key|Returns the Numpad 9 (\ue023) key|
+|WebKeyboard|PageDownKey|Returns the PageDown (\ue00f) key|
+|WebKeyboard|PageUpKey|Returns the PageUp (\ue00e) key|
+|WebKeyboard|PauseKey|Returns the Pause (\ue00b) key|
+|WebKeyboard|ReturnKey|Returns the Return (\ue006) key|
+|WebKeyboard|RightKey|Returns the Right (\ue014) key|
+|WebKeyboard|SemicolonKey|Returns the Semicolon (\ue018) key|
+|WebKeyboard|SeparatorKey|Returns the Separator (\ue026) key|
+|WebKeyboard|ShiftKey|Returns the Shift (\ue008) key|
+|WebKeyboard|SpaceKey|Returns the Space (\ue00d) key|
+|WebKeyboard|SubtractKey|Returns the Subtract (\ue027) key|
+|WebKeyboard|TabKey|Returns the Tab (\ue004) key|
+|WebKeyboard|UpKey|Returns the Up (\ue013) key|
 ***
 ### WebPrintSettings
 This class is used to manage print settings for generating pdf files using PrintToPDF method of the WebDriver class.
