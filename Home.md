@@ -193,7 +193,10 @@ review GetText, Downloading, TableToArray, PageTo*, etc.
 
 **File Downloading.**
 
-**TableToArray Method.** This method returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader, ignoreFooter, and createSpanData optional input parameters to customize the result.
+**TableToArray Method.** This method returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result.
+```vba
+tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
+```
 
 **PageTo Methods.**
 
