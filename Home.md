@@ -12,7 +12,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
 7. [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains)
 8. [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)
-9. [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+[Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
 ***
 
