@@ -2,7 +2,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 
 ***
 
-### Contents
+### Table of Contents
 
 1. [Getting Started](https://github.com/GCuser99/SeleniumVBA/wiki#getting-started)
 2. [Session Flow Basics - An example](https://github.com/GCuser99/SeleniumVBA/wiki#session-flow-basics---an-example)
