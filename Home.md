@@ -189,11 +189,11 @@ The OpenBrowser method of WebDriver class has optional input capabilities parame
 ### Data Capture
 SeleniumVBA has methods to facilitate data capture from web pages. Several of the most important methods are described below. 
 
-review GetText, Downloading, TableToArray, PageTo*, etc.
+review GetText, GetAttribute, Downloading, TableToArray, PageTo*, etc.
 
 **File Downloading.**
 
-**TableToArray Method.** This method returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result.
+**TableToArray Method.** This method of the WebDriver class returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result.
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
