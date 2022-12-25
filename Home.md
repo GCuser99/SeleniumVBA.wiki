@@ -216,7 +216,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-**TableToArray Method.** This method of the WebDriver class efficiently returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) optional input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
+**TableToArray Method.** This method of the WebDriver class efficiently returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
