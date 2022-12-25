@@ -187,13 +187,13 @@ The OpenBrowser method of WebDriver class has optional input capabilities parame
 ***
 
 ### Data Capture
-SeleniumVBA has several methods to facilitate data capture from web pages. Several of the most important methods are described below. 
+SeleniumVBA has methods to facilitate data capture from web pages. Several of the most important methods are described below. 
 
 review GetText, Downloading, TableToArray, PageTo*, etc.
 
 **File Downloading.**
 
-**TableToArray Method.**
+**TableToArray Method.** This method returns a 2-D variant array holding the text values from a table or tbody element. Use the optional ignoreHeader, ignoreFooter, and createSpanData optional input parameters to customize the result.
 
 **PageTo Methods.**
 
