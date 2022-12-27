@@ -269,7 +269,7 @@ Set elemEmail = driver.FindElement(by.name, "email")
 'Note that entire chain + perform must be on one line for this method to work
 driver.ActionChain.MoveToElement(elemEmail).Click.SendKeys("my@email.com").Perform
 ```
-There are over 20 WebActionChain methods can be used for complex keyboard and mouse interaction sequences. Use the Keyboard class for advanced key press support.
+There are [over 20 WebActionChain methods](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webactionchain) that can be used for complex keyboard and mouse interaction sequences. Use the Keyboard class for advanced key press support.
 
 ***
 
