@@ -152,6 +152,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|CommandWindowStyle|Set the driver command window display mode - defaults to vbHide|
 |WebDriver|CreateCapabilities|Creates a capabilities object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateCookies|Creates a cookies object - must be performed after initializing the driver using one of the Start* methods|
+|WebDriver|CreateSettingsFile|Creates a (optional) settings file with default settings|
 |WebDriver|DefaultDriverFolder|Sets the default Selenium driver folder|
 |WebDriver|DefaultIOFolder|Sets the default input/output folder|
 |WebDriver|DeleteAllCookies|Deletes all cookies|
