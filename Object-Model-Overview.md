@@ -82,7 +82,7 @@ driver.OpenBrowser caps
 |WebCapabilities|RunInvisible|Runs headless argument mode|
 |WebCapabilities|SaveToFile|Saves the capabilities to file path|
 |WebCapabilities|SetAcceptInsecureCerts|Sets the acceptInsecureCerts capability|
-|WebCapabilities|SetBrowserBinary|Sets the binary option|
+|WebCapabilities|SetBrowserBinary|Sets the path to the browser executable in a non-standard location|
 |WebCapabilities|SetCapability|Sets a generic capability|
 |WebCapabilities|SetDetachBrowser|Sets the detach option for Edge/Chrome|
 |WebCapabilities|SetDownloadPrefs|Sets auto-download preferences and directory path|
