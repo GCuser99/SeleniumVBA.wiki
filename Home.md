@@ -24,6 +24,8 @@ Three components are needed to use SeleniumVBA – the SeleniumVBA Add-in from t
 
 **SeleniumVBA Add-in**. To install SeleniumVBA, download [SeleniumVBA.xlam](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) Excel Add-in (or [SeleniumVBA.accdb](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) if using with MS Access) to a local file path. That is all that is required from the SeleniumVBA GitHub repository. The Add-in consists of the SeleniumVBA code base of class and standard modules, and a set of test* modules that you can run to learn how to use SeleniumVBA through example.
 
+For SeleniumVBA to function properly, it must have access to the VBA project object model. From your Office document go to File > Options > Trust Center > Trust Center Settings > Macro Settings and make sure the "Trust Access to VBA project object model" checkbox is checked.
+
 **Web Browser(s)**. One or more of the web browser(s) that you intend to automate must be installed and working on your Windows system.
 
 **Selenium WebDriver(s)**. The SeleniumVBA wrapper is an HTTP client of the Selenium WebDriver server. SeleniumVBA sends commands issued by the user programmatically to a local WebDriver server, which in turn controls the corresponding web browser.
@@ -333,3 +335,80 @@ driver.Shutdown
 ***
 
 ### Advanced Customization
+Certain program defaults in SeleniumVBA can be customized via a settings file and used by the program each time SeleniumVBA runs. These custom defaults include setting browser-specific capabilities, turning off the auto-check-and-update-driver feature, and changing the default location of the Selenium WebDrivers.
+
+To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the experimental Dll). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
+
+Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA will use system defaults. Also, if an entry in the file is commented out or missing, or if an entry value is missing, SeleniumVBA will ignore the entry and use the corresponding system default.
+
+Below is an example SeleniumVBA.ini:
+```ini
+# Note: if value for an entry is not specified, then system default
+# value will be used.
+ 
+# Note: all path-type entries below recognize the %[Environ]% syntax.
+ 
+[GENERAL]
+ 
+# driver_location_folder system defaults to Downloads folder.
+# default_io_folder system defaults to the active vba project's
+# document location - leave this blank to use default.
+ 
+driver_location_folder=%USERPROFILE%\Documents\SeleniumVBA\drivers
+default_io_folder=
+command_window_style=vbHide
+ 
+[AUTO-DRIVER-UPDATE]
+ 
+# If auto_detect_and_update=True (system default) then everytime
+# the WebDriver's Start* method is called, the Selenium driver's
+# version is checked against the corresponding browser version.
+# If the driver is not compatible with browser, it will be updated.
+# min_compatibility_level determines trigger for updating an
+# an out-of-date driver. System default is svbaBuildMajor.
+# Use svbaMinor for less frequent updating, and svbaExactMatch
+# for more frequent updating.
+ 
+auto_detect_and_update=True
+min_compatibility_level=svbaBuildMajor
+ 
+# Below are browser-specific initializations.
+# Set preload_capabilities_from_file to True and specify a path
+# to a capabilities file to initialize a set of capabilities each time
+# OpenBrowser method of WebDriver class is invoked. Note that if
+# preload_capabilities_file_path is set to a blank value, or an invalid
+# file path, then this option is ignored.
+ 
+[CHROME]
+ 
+preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\chrome.json
+ 
+[EDGE]
+ 
+preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\edge.json
+ 
+[FIREFOX]
+ 
+preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json
+ 
+[INTERNET EXPLORER]
+ 
+# preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\ie.json
+ 
+[PDF_DEFAULT_PRINT_SETTINGS]
+ 
+# Valid units values are svbaInches (default) or svbaCentimeters.
+# Valid orientation values are svbaPortrait (default) or svbaLandscape.
+ 
+units=svbaInches
+page_height=11
+page_width=8.5
+margin_bottom=.393701
+margin_top=.393701
+margin_right=.393701
+margin_left=.393701
+background=False
+orientation=svbaPortrait
+print_scale=1.0
+shrink_to_fit=True
+``` 
