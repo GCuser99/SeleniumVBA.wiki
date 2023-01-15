@@ -152,7 +152,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|CommandWindowStyle|Set the driver command window display mode - defaults to vbHide|
 |WebDriver|CreateCapabilities|Creates a capabilities object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateCookies|Creates a cookies object - must be performed after initializing the driver using one of the Start* methods|
-|WebDriver|CreateSettingsFile|Creates a (optional) settings file with default settings|
+|WebDriver|CreateSettingsFile|Creates a (optional) settings file that is initialized with system default settings|
 |WebDriver|DefaultDriverFolder|Sets the default Selenium driver folder|
 |WebDriver|DefaultIOFolder|Sets the default input/output folder|
 |WebDriver|DeleteAllCookies|Deletes all cookies|
@@ -202,6 +202,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCurrentURL|Returns the current url string|
 |WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
+|WebDriver|GetGeolocation|Gets geolocation parameter values|
 |WebDriver|GetImplicitlyWait|Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|GetInnerHTML|Gets the inner HTML of the element|
 |WebDriver|GetOuterHTML|Gets the outer HTML of the element|
@@ -265,6 +266,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SetCookies|Sets a cookies collection object|
 |WebDriver|SetFocus|Scrolls and set the focus to the element|
 |WebDriver|SetFocusNoScroll|Sets the focus to the element without scrolling|
+|WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
 |WebDriver|SetHightlightFoundElems|Highlights/unhighlights future found element(s) with color|
 |WebDriver|SetImplicitlyWait|Sets how long to wait for the element location strategy to complete when locating an element(s)|
