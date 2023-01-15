@@ -337,9 +337,9 @@ driver.Shutdown
 ### Advanced Customization
 Certain program defaults in SeleniumVBA can be customized via a settings file and used by the program each time SeleniumVBA runs. These custom defaults include setting browser-specific capabilities, turning off the auto-check-and-update-driver feature, and changing the default location of the Selenium WebDrivers.
 
-To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the experimental Dll). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
+**SeleniumVBA Ini file.** To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the experimental Dll). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
 
-Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA will use system defaults. Also, if an entry in the file is commented out or missing, or if an entry value is missing, SeleniumVBA will ignore the entry and use the corresponding system default.
+Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA will use system defaults. Also, if an entry in the file is commented out or missing, or if an entry value is missing, SeleniumVBA will ignore the entry and use the corresponding system default. All path-type entries below recognize the %[Environ]% syntax.
 
 Below is an example SeleniumVBA.ini:
 ```ini
@@ -411,4 +411,39 @@ background=False
 orientation=svbaPortrait
 print_scale=1.0
 shrink_to_fit=True
+``` 
+**Pre-loading Capabilities.** Notice that under each of the browser-specific sections in the settings file, there is an entry called preload_capabilities_file_path. If the entry points to an actual json file path, then it tells SeleniumVBA to load a set of capabilities from that file each time the OpenBrowser method is started, without having to explicitly initialize and pass a WebCapabilities object. The json file(s) must conform to the standard Selenium capabilities format. One easy way to create the capabilities json file is to use the SaveToFile method of the WebCapabilities class as in the code snippet below:
+```vba
+Sub create_caps_json_file()
+    Dim driver As WebDriver
+    Dim caps As WebCapabilities
+
+    Set driver = New WebDriver
+    
+    driver.StartFirefox
+    
+    Set caps = driver.CreateCapabilities
+    
+    'set capabilities that you want to load each time OpenBrowser is started
+    caps.RunIncognito
+    caps.SetDownloadPrefs
+    caps.SetAcceptInsecureCerts
+
+    'save capabilities to a json file 
+    caps.SaveToFile "%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json"
+
+    driver.Wait 1000
+    driver.Shutdown
+End Sub
+```
+Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method will be ADDED to the capabilities that are preloaded. If you would like to REPLACE the pre-loaded capabilities, then you can do the following: 
+```vba
+    'initializeFromSettingsFile:=False tells SeleniumVBA to overwrite or replace 
+    'the preloaded capabilities from settings file (default=True)
+    Set caps = driver.CreateCapabilities(initializeFromSettingsFile:=False)
+    
+    caps.RunIncognito False
+    caps.RunInvisible True
+    
+    driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
