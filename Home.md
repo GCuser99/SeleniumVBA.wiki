@@ -436,10 +436,10 @@ Sub create_caps_json_file()
     driver.Shutdown
 End Sub
 ```
-Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method will be ADDED to the capabilities that are preloaded. If you would like to REPLACE the pre-loaded capabilities, then you can do the following: 
+Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method via the WebCapabilities object will be ADDED to the capabilities that are preloaded. If you would like to REPLACE the pre-loaded capabilities, then you can do the following: 
 ```vba
-    'initializeFromSettingsFile:=False tells SeleniumVBA to overwrite or replace 
-    'the preloaded capabilities from settings file (default=True)
+    'initializeFromSettingsFile:=False tells SeleniumVBA to replace all
+    'of the preloaded capabilities from settings file (default=True)
     Set caps = driver.CreateCapabilities(initializeFromSettingsFile:=False)
     
     caps.RunIncognito False
