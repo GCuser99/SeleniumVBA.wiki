@@ -202,7 +202,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCurrentURL|Returns the current url string|
 |WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
-|WebDriver|GetGeolocation|Gets geolocation parameter values|
+|WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
 |WebDriver|GetImplicitlyWait|Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|GetInnerHTML|Gets the inner HTML of the element|
 |WebDriver|GetOuterHTML|Gets the outer HTML of the element|
