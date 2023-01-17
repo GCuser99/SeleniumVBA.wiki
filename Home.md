@@ -51,6 +51,8 @@ Also, you can programmatically invoke WebDriver updates via the WebDriverManager
 ```vba
 Dim mngr As New WebDriverManager
 
+'mngr.DefaultDriverFolder = [your binary folder path here] 'defaults to Downloads dir
+
 Debug.Print mngr.AlignEdgeDriverWithBrowser()
 Debug.Print mngr.AlignChromeDriverWithBrowser()
 Debug.Print mngr.AlignFirefoxDriverWithBrowser()
