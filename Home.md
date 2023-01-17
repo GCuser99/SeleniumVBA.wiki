@@ -45,10 +45,8 @@ As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each w
 
 To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the StartChrome, StartEdge, StartFirefox, or StartIE methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently your Windows Download folder but that is easily configurable).
 
-If you wish to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then you can set the following flag in the SeleniumVBA WebDriver class from True to False:
-```vba
-Private Const CheckDriverBrowserVersionAlignment = False
-```
+If you wish to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
+
 Also, you can programmatically invoke WebDriver updates via the WebDriverManager class, as shown in the following code snippet.
 ```vba
 Dim mngr As New WebDriverManager
