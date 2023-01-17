@@ -255,7 +255,7 @@ driver.Wait 1000
 ***
 
 ### Working with Action Chains
-An Action Chain allows you to automate low-level interactions with a web page such as mouse movements, mouse button actions, keypress, and context menu interactions. This is useful for doing more complex actions like hover over and drag and drop.
+An Action Chain allows you to automate low-level interactions with a web page such as mouse movements, mouse button actions, keypress, and context menu interactions. This is useful for performing more complex actions like hover-over and drag-and-drop.
 
 Action Chains are implemented with the WebActionChain class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
 
