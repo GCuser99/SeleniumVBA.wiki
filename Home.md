@@ -180,13 +180,15 @@ Set caps = driver.MakeCapabilities
 caps.RunInvisble
 driver.OpenBrowser caps
 ```
-The WebCapabilities class has general methods to set and manage capabilities, options, preferences, and arguments. In addition, it includes functionality for several common settings such as to specify download behaviors, running the browser in headless (invisible) mode, running in private (incognito) mode, etc. One special feature of the class is a method to load a set of capabilities from file (see LoadFromFile method), which allows for a high degree of browser session customization.
+The WebCapabilities class has general methods to set and manage capabilities, options, preferences, and arguments. In addition, it includes functionality for several common settings such as to specify download behaviors, running the browser in headless (invisible) mode, and running in private (incognito) mode. One special feature of the class is a method to load a set of capabilities from file (see LoadFromFile method), which allows for a high degree of browser session customization.
 
 The OpenBrowser method of WebDriver class has optional input capabilities parameters that can be used to avoid directly instantiating the Capabilities object for a few of the most common capabilities:
 
 - invisible: If set to True (default=False), adds the --headless argument to the default capabilities
 - incognito: If set to True (default=False), adds the --Incognito argument to the default capabilities
 - capabilitiesFilePath: If specified, initializes the default WebCapabilities object with a previously saved json file (see: SaveToFile method of the WebCapabilities class, and example in test_Capabilities module)
+
+To automatically load a set of default capabilities each time the OpenBrowser method is called, see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
 ***
 
