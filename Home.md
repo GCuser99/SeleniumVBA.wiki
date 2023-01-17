@@ -347,6 +347,13 @@ Below is an example SeleniumVBA.ini:
 # value will be used.
  
 # Note: all path-type entries below recognize the %[Environ]% syntax.
+
+# A few useful Environ values:
+
+# %USERPROFILE%=C:\Users\[user name]
+# %APPDATA%=C:\Users\[user name]\AppData\Roaming
+# %LOCALAPPDATA%=C:\Users\[user name]\AppData\Local
+# %TEMP%=C:\Users\[user name]\AppData\Local\Temp
  
 [GENERAL]
  
