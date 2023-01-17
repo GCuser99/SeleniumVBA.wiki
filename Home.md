@@ -451,7 +451,7 @@ Keep in mind that if you use this method to pre-load capabilities, any capabilit
     'of the preloaded capabilities from settings file (default=True)
     Set caps = driver.CreateCapabilities(initializeFromSettingsFile:=False)
     
-    caps.RunIncognito False
+    caps.RunIncognito True
     caps.RunInvisible True
     
     driver.OpenBrowser caps 'here is where caps is passed to driver
