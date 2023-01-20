@@ -13,6 +13,8 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 7. [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains)
 8. [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)
 9. [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization)
+10. [Explicit and Implicit Waits](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits)
+11. [Executing Java Scripts](https://github.com/GCuser99/SeleniumVBA/wiki#executing-java-scripts)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -456,3 +458,11 @@ Keep in mind that if you use this method to pre-load capabilities, any capabilit
     
     driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
+
+***
+
+### Explicit and Implicit Waits
+
+***
+
+### Executing Java Scripts
