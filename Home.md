@@ -450,7 +450,7 @@ Sub create_caps_json_file()
     driver.Shutdown
 End Sub
 ```
-Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method via the WebCapabilities object will be ADDED to the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the initializeFromSettingsFile parameter to False as in the following: 
+Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method via the WebCapabilities object will be merged with the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the initializeFromSettingsFile parameter to False as in the following: 
 ```vba
     'initializeFromSettingsFile:=False tells SeleniumVBA to not use
     'the preloaded capabilities from settings file (default=True)
