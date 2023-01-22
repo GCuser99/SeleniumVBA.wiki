@@ -15,6 +15,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 9. [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization)
 10. [Explicit and Implicit Waits](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits)
 11. [Executing Java Scripts](https://github.com/GCuser99/SeleniumVBA/wiki#executing-java-scripts)
+12. [Using Relative and OneDrive Paths](https://github.com/GCuser99/SeleniumVBA/wiki#using-relative-and-onedrive-paths)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -466,3 +467,9 @@ Keep in mind that if you use this method to pre-load capabilities, any capabilit
 ***
 
 ### Executing Java Scripts
+
+***
+
+### Using Relative and OneDrive Paths
+
+***
