@@ -290,7 +290,7 @@ To illustrate with an example, below we find the Chrome browser's version number
 ```vba
 /html/body/settings-ui//div[2]/settings-main//settings-about-page//settings-section[1]/div[2]/div[2]/div[2]
 ```
-To traverse that path using SeleniumVBA we find each host element, get the associated shadow root, and so on until we locate the target element:
+To traverse that path using SeleniumVBA we successively find each host element, get the associated shadow root, and so on until we locate the target element:
 ```vba
 Dim driver As New WebDriver
 Dim shadowHost1 As WebElement
