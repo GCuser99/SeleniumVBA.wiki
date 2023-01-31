@@ -15,7 +15,7 @@ Set driver = SeleniumVBA.New_WebDriver
 |ClassFactory|New_WebDriverManager|Instantiates a WebDriverManager object|
 |ClassFactory|New_WebElement|Instantiates a WebElement object|
 |ClassFactory|New_WebElements|Instantiates a WebElements object|
-|ClassFactory|New_WebJSonConverter|Instantiates a WebJsonConverter object - this is optional as this object is predeclared|
+|ClassFactory|New_WebJsonConverter|Instantiates a WebJsonConverter object - this is optional as this object is predeclared|
 |ClassFactory|New_WebKeyboard|Instantiates a WebKeyboard object - this is optional as this object is predeclared|
 |ClassFactory|New_WebPrintSettings|Instantiates a WebPrintSettings object|
 |ClassFactory|New_WebShadowRoot|Instantiates a WebShadowRoot object|
@@ -50,7 +50,7 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|ReleaseButton|Releases a held mouse button on an element|
 |WebActionChain|ScrollBy|Scrolls window by x and y offsets|
 |WebActionChain|ScrollToElement|Scrolls to element position with optional x and y offsets|
-|WebActionChain|SendKeys|Sends key sequence to current focused element (see Keyboard class for special keys support)|
+|WebActionChain|SendKeys|Sends key sequence to current focused element (see WebKeyboard class for special keys support)|
 |WebActionChain|ShiftKey|Sends a Shift-[Key] sequence to focused element|
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
 ***
@@ -163,6 +163,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|DeSelectByValue|Deselects the dropdown option element having the specified value attribute|
 |WebDriver|DeSelectByVisibleText|Deselects the dropdown option element having the specified visible text|
 |WebDriver|DismissAlert|Dismisses the active alert|
+|WebDriver|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebDriver|DragAndDrop|Drags and drops the element to the specified target element|
 |WebDriver|ExecuteScript|Executes a java script synchronously|
 |WebDriver|ExecuteScriptAsync|Executes a java script asynchronously|
@@ -217,7 +218,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetSessionsInfo|Returns a dictionary holding various info about the session|
 |WebDriver|GetShadowRoot|Gets the shadow root hosted by the element|
 |WebDriver|GetTagName|Gets the tag name of the element|
-|WebDriver|GetText|Gets the text of the element|
+|WebDriver|GetText|Gets the text of the element - set optional visibleOnly to False to return text whether hidden or not|
 |WebDriver|GetTitle|Gets the active browser window's title|
 |WebDriver|GetUserAgent|Returns the user agent string - must be called after OpenBrowser|
 |WebDriver|GetWindowHandles|Returns all windows' handles as a string array|
@@ -259,7 +260,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebDriver|SelectByValue|Selects a dropdown option element with the specified value attribute|
 |WebDriver|SelectByVisibleText|Selects a dropdown option element with the specified visible text|
-|WebDriver|SendKeys|Sends a key sequence to the specified element - can include keyboard key values|
+|WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys|
 |WebDriver|SetAlertText|Sends the specified text to the active alert|
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
@@ -293,7 +294,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|WaitUntilReady|Waits until element is interactable|
 ***
 ### WebDriverManager
-This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. The version alignment is handled automatically, in the background. When the user starts the SeleniumVBA WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
+This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. With SeleniumVBA, the version alignment is handled automatically, in the background. When the user starts the SeleniumVBA WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -329,6 +330,7 @@ elem.Click()
 |WebElement|DeSelectByIndex|Deselects a dropdown option element with the specified index|
 |WebElement|DeSelectByValue|Deselects the dropdown option element having the specified value attribute|
 |WebElement|DeSelectByVisibleText|Deselects the dropdown option element having the specified visible text|
+|WebElement|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebElement|DragAndDrop|Drags and drops this element to the specified target element|
 |WebElement|FindElement|Finds the first element for a given selector and value|
 |WebElement|FindElementByClassName|Finds the first element by the specified class name value|
@@ -362,7 +364,7 @@ elem.Click()
 |WebElement|GetSelectedOption|Returns the first selected dropdown option element|
 |WebElement|GetShadowRoot|Gets the shadow root hosted by this element|
 |WebElement|GetTagName|Gets the Tag name of this element|
-|WebElement|GetText|Gets the text of this element|
+|WebElement|GetText|Gets the text of this element - set optional visibleOnly to False to return text whether hidden or not|
 |WebElement|HasAttribute|Returns a boolean indicating if this element has the specified attribute|
 |WebElement|HasProperty|Returns a boolean indicating if this element has the specified property|
 |WebElement|Highlight|Highlights with color this element|
