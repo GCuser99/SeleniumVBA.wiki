@@ -396,18 +396,22 @@ min_compatibility_level=svbaBuildMajor
 [CHROME]
  
 preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\chrome.json
+local_host_port=9515
  
 [EDGE]
  
 preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\edge.json
+local_host_port=9516
  
 [FIREFOX]
  
 preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json
+local_host_port=4444
  
 [INTERNET EXPLORER]
  
 # preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\ie.json
+local_host_port=5555
  
 [PDF_DEFAULT_PRINT_SETTINGS]
  
