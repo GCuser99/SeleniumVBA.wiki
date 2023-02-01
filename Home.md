@@ -11,7 +11,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 3. [Object Instantiation](https://github.com/GCuser99/SeleniumVBA/wiki#object-instantiation)
 4. [Element Selection Methods](https://github.com/GCuser99/SeleniumVBA/wiki#element-selection-methods)
 5. [Working with Capabilities](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-capabilities)
-6. [Data Capture](https://github.com/GCuser99/SeleniumVBA/wiki#data-capture)
+6. [Information Capture](https://github.com/GCuser99/SeleniumVBA/wiki#information-capture)
 7. [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains)
 8. [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)
 9. [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization)
@@ -197,8 +197,8 @@ To automatically load a set of default capabilities each time the OpenBrowser me
 
 ***
 
-### Data Capture
-SeleniumVBA has methods to facilitate data capture from web pages. Several of the most important methods are described below. 
+### Information Capture
+SeleniumVBA has methods to facilitate information/data capture from web pages. Several of the most important methods are described below. 
 
 **The Get Methods.** The GetAttribute, GetText, GetInnerHTML, GetOuterHTML methods of the WebDriver class retrieve info from web page elements. An example using the GetText method to extract information from a table:
 ```vba
