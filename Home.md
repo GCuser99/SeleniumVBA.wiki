@@ -257,6 +257,15 @@ driver.PageToHTMLFile "source_sanitized.html", sanitize:=True
 driver.NavigateToFile "source_sanitized.html"
 driver.Wait 1000
 ```
+**DownloadResource Method.** This method can be used to download an element's attribute reference such as an image "src" attribute to a local file. You can either specify a file path to save the resource to, or specify a folder path and the resulting file will inherit the resource's file name.
+```vba
+driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/wiki"
+driver.Wait 1000
+
+'if a folder path is specified for fileOrFolderPath, then the saved file inherits the name of the source
+driver.FindElement(By.cssSelector, "img[alt='SeleniumVBA'").DownloadResource srcAttribute:="src", fileOrFolderPath:=".\"
+```
+
 ***
 
 ### Working with Action Chains
