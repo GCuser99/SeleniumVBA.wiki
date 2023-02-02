@@ -482,9 +482,49 @@ Keep in mind that if you use this method to pre-load capabilities, any capabilit
 
 ### Explicit and Implicit Waits
 
+In SeleniumVBA, implicit and explicit waits are used to handle dynamic web pages where elements on the page may take time to load. The two types of waits allow you to pause the execution of your code until a certain condition is met.
+
+Explicit waits are used to pause in-line execution for a specified time duration before continuing. For example, you can use explicit waits to wait for an element to be clickable, visible, or present on the page. Here's an example of an explicit wait in SeleniumVBA:
+```vba
+driver.NavigateTo "https://www.wikipedia.org/"
+
+driver.Wait 1000 'pause in-line execution for 1 second
+    
+keySeq = "Leonardo da VinJci" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
+driver.FindElement(By.ID, "searchInput").SendKeys keySeq
+```
+In the example above, the code pauses for 1 second (1000 ms) after navigating to the web page before finding and sending keystrokes to the searchInput element.
+
+On the other hand, implicit waits are set at the driver level, and they affect all subsequent calls to find elements. For example, if you set an implicit wait of 10 seconds, every subsequent call to find an element will wait for up to 10 seconds for the element to be found. Implicit waits are useful for ensuring that your code doesn't fail due to slow-loading pages. Here is a similar example to the one above, but more time efficient, because the code only waits for the amount of time needed for FindElement to find its target.
+```vba
+driver.SetImplicitlyWait 10000 'wait up to 10 seconds for all subsequent calls to FindElement to find their target element
+
+driver.NavigateTo "https://www.wikipedia.org/"
+    
+keySeq = "Leonardo da VinJci" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
+driver.FindElement(By.ID, "searchInput").SendKeys keySeq
+```
+In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that allow you to handle dynamic web pages effectively. By using the right type of wait in the right situation, you can make your code execution more robust and reliable.
+
 ***
 
-### Executing Java Scripts
+### Executing JavaScript Code
+
+To execute JavaScript in SeleniumVBA, you need to call the ExecuteScript method of the WebDriver class. Here's an example:
+```vba
+driver.ExecuteScript("window.scrollBy(0,1000)")
+```
+In the example above, the ExecuteScript method is used to scroll down the page by 1000 pixels. The first argument to the ExecuteScript method is a string that contains the JavaScript code to be executed. In this case, it's a simple script that scrolls the page.
+
+It's also possible to pass arguments to the JavaScript code being executed. Here's an example:
+```vba
+result = driver.ExecuteScript ("return arguments[0] * arguments[1];", 5, 10)
+```
+In this example, the ExecuteScript method is passed two arguments, 5 and 10, and the JavaScript code in the first argument multiplies these two numbers and returns the result. The result of the script execution is stored in the result variable. 
+
+Note that any number of arguments can follow the script string argument. SeleniumVBA object arguments of type WebElement, WebElements, and WebShadowRoot can also be passed to, and returned from the ExecuteScript method.
+
+In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ExecuteScript method, you can execute any JavaScript code directly from your SeleniumVBA test code and interact with the web page in new and powerful ways.
 
 ***
 
