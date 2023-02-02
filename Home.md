@@ -444,38 +444,36 @@ shrink_to_fit=True
 ``` 
 **Pre-loading Capabilities.** Under each of the browser-specific sections in the settings file, there is an entry called preload_capabilities_file_path. If the entry points to an actual json file path, then it tells SeleniumVBA to load a set of capabilities from that file each time the OpenBrowser method is started, without you having to explicitly initialize and pass a WebCapabilities object. The json file(s) must conform to the Selenium capabilities format. One easy way to create the capabilities json file is to use the SaveToFile method of the WebCapabilities class as in the code snippet below:
 ```vba
-Sub create_caps_json_file()
-    Dim driver As WebDriver
-    Dim caps As WebCapabilities
+Dim driver As WebDriver
+Dim caps As WebCapabilities
 
-    Set driver = New WebDriver
+Set driver = New WebDriver
     
-    driver.StartFirefox
+driver.StartFirefox
     
-    Set caps = driver.CreateCapabilities
+Set caps = driver.CreateCapabilities
     
-    'set capabilities that you want to load each time OpenBrowser is started
-    caps.RunIncognito
-    caps.SetDownloadPrefs
-    caps.SetAcceptInsecureCerts
+'set capabilities that you want to load each time OpenBrowser is started
+caps.RunIncognito
+caps.SetDownloadPrefs
+caps.SetAcceptInsecureCerts
 
-    'save capabilities to a json file 
-    caps.SaveToFile "%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json"
+'save capabilities to a json file 
+caps.SaveToFile "%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json"
 
-    driver.Wait 1000
-    driver.Shutdown
-End Sub
+driver.Wait 1000
+driver.Shutdown
 ```
 Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method via the WebCapabilities object will be merged with the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the initializeFromSettingsFile parameter to False as in the following: 
 ```vba
-    'initializeFromSettingsFile:=False tells SeleniumVBA to not use
-    'the preloaded capabilities from settings file (default=True)
-    Set caps = driver.CreateCapabilities(initializeFromSettingsFile:=False)
+'initializeFromSettingsFile:=False tells SeleniumVBA to not use
+'the preloaded capabilities from settings file (default=True)
+Set caps = driver.CreateCapabilities(initializeFromSettingsFile:=False)
     
-    caps.RunIncognito True
-    caps.RunInvisible True
+caps.RunIncognito True
+caps.RunInvisible True
     
-    driver.OpenBrowser caps 'here is where caps is passed to driver
+driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
 
 ***
