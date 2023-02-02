@@ -16,7 +16,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 8. [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)
 9. [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization)
 10. [Explicit and Implicit Waits](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits)
-11. [Executing Java Scripts](https://github.com/GCuser99/SeleniumVBA/wiki#executing-java-scripts)
+11. [Executing JavaScript Code](https://github.com/GCuser99/SeleniumVBA/wiki#executing-javascript-code)
 12. [Using Relative and OneDrive Paths](https://github.com/GCuser99/SeleniumVBA/wiki#using-relative-and-onedrive-paths)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
