@@ -2,7 +2,7 @@ Below is an overview of the SeleniumVBA Object Model. See the [Wiki Home](https:
  
 ***
 ### ClassFactory
-This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project. Example usage:
+This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the DLL solution. Example usage:
 ```vba
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
