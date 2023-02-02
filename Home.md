@@ -1,4 +1,4 @@
-<img src="https://github.com/GCuser99/SeleniumVBA/blob/main/dev/logo.png" alt="SeleniumVBA" width=25% height=25%>
+<img src="https://github.com/GCuser99/SeleniumVBA/blob/main/dev/logo/logo.png" alt="SeleniumVBA" width=25% height=25%>
 
 Welcome to the SeleniumVBA wiki! This page is under construction....
 
