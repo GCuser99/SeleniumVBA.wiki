@@ -25,11 +25,11 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 
 ### Getting Started
 SeleniumVBA can be used to automate the Google Chrome, MS Edge, and Firefox web browsers in MS Windows from MS Office applications.
-Three components are needed to use SeleniumVBA – the SeleniumVBA Add-in from this GitHub repository, at least one installed web browser, and the Selenium WebDriver(s) corresponding to the installed web browser(s).
+Three components are needed to use SeleniumVBA – one of the automation solutions from this GitHub repository, at least one installed web browser, and the Selenium WebDriver(s) corresponding to the installed web browser(s).
 
 **SeleniumVBA Add-in**. To install SeleniumVBA, download [SeleniumVBA.xlam](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) Excel Add-in (or [SeleniumVBA.accdb](https://github.com/GCuser99/SeleniumVBA/tree/main/dist) if using with MS Access) to a local file path. That is all that is required from the SeleniumVBA GitHub repository. The Add-in consists of the SeleniumVBA code base of class and standard modules, and a set of test* modules that you can run to learn how to use SeleniumVBA through example.
 
-For SeleniumVBA to function properly, it must have access to the VBA project object model. From your Office document go to File > Options > Trust Center > Trust Center Settings > Macro Settings and make sure the "Trust Access to VBA project object model" checkbox is checked.
+**SeleniumVBA DLL**. Another automation solution is to install the experimental SeleniumVBA ActiveX DLL. This DLL must be installed and registered using the SeleniumVBADLLSetup.exe Inno setup program. Once installed, the DLL can be referenced by your VBA projects in MS Excel and MS Access to expose the SeleniumVBA object model without having to manage the SeleniumVBA source code. The ActiveX DLL was compiled using the (currently in Beta) [twinBasic](https://twinbasic.com/) compiler.   
 
 **Web Browser(s)**. One or more of the web browser(s) that you intend to automate must be installed and working on your Windows system.
 
@@ -65,12 +65,13 @@ Debug.Print mngr.AlignIEDriverWithBrowser()
 ```
 **Integrating SeleniumVBA Into Your Projects**. SeleniumVBA can be integrated into your VBA code projects in two ways. 
 
-The easiest method is to reference the Add-in externally from your VBA code project. This might be of use if you want a convenient means of updating SeleniumVBA with newer versions of the Add-in file, which can easily be replaced each time a newer version is available. Follow these steps to reference the Add-in from your code project:
+The easiest method is to reference the Add-in or DLL externally from your VBA code project. This might be of use if you want a convenient means of updating SeleniumVBA with newer versions of the Add-in (or DLL) file, which can easily be replaced each time a newer version is available. Follow these steps to reference the Add-in from your code project:
 
 1. Open the VBA macro project that will reference and use the Add-in.
 2. In the Visual Basic for Applications window, select a code module, then click on Tools tab, References.
-3. On the References Dialog, click on Browse, select Microsoft Excel Files as File Type, then browse to the Add-in folder location and select the Add-in.
-4. Save the Excel macro project.
+3. On the References Dialog, click on Browse, select Microsoft Excel Files as File Type, then browse to the Add-in folder location and select the Add-in and close the dialog.
+4. If you are using the DLL solution, then just scroll down the References Dialog list to find SeleniumVBA, click on the checkbox to select, and close the dialog. 
+5. Save the Excel macro project.
 
 The second method is to port the SeleniumVBA classes directly into your own code. To accomplish this, do not try to copy-paste the SeleniumVBA modules into your project because there are hidden attributes that are important to proper function of SeleniumVBA that copy-paste will ignore. Instead, from inside your code project, import each of the SeleniumVBA source files from the [GitHub src directory](https://github.com/GCuser99/SeleniumVBA/tree/main/src). Once all of the modules have been imported, then make sure to set the list of the needed references found [here](https://github.com/GCuser99/SeleniumVBA/blob/main/src/references.png). Consider that this method has the disadvantage that you will have to re-import the source files each time a new version of SeleniumVBA available, should you want to use the newer version.
 
@@ -353,7 +354,7 @@ driver.Shutdown
 ### Advanced Customization
 Some program defaults in SeleniumVBA can be customized via a settings file and used by the program each time SeleniumVBA runs. These custom defaults include setting browser-specific capabilities, turning off the auto-check-and-update-driver feature, and changing the default location of the Selenium WebDrivers.
 
-**SeleniumVBA Ini file.** To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the experimental Dll). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
+**SeleniumVBA Ini file.** To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the ActiveX DLL). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
 
 Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA will use system defaults. Also, if an entry in the file is commented out or missing, or if an entry value is missing, SeleniumVBA will ignore the entry and use the corresponding system default. All path-type entries below recognize the %[Environ]% syntax.
 
