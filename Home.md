@@ -510,13 +510,13 @@ In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that 
 
 To execute JavaScript in SeleniumVBA, you need to call the ExecuteScript method of the WebDriver class. Here's an example:
 ```vba
-driver.ExecuteScript ("window.scrollBy (0, 1000)")
+driver.ExecuteScript("window.scrollBy(0, 1000)")
 ```
 In the example above, the ExecuteScript method is used to scroll down the page by 1000 pixels. The first argument to the ExecuteScript method is a string that contains the JavaScript code to be executed. In this case, it's a simple script that scrolls the page.
 
 It's also possible to pass arguments to the JavaScript code being executed. Here's an example:
 ```vba
-result = driver.ExecuteScript ("return arguments[0] * arguments[1];", 5, 10)
+result = driver.ExecuteScript("return arguments[0] * arguments[1];", 5, 10)
 ```
 In this example, the ExecuteScript method is passed two arguments, 5 and 10, and the JavaScript code in the first argument multiplies these two numbers and returns the result. The result of the script execution is stored in the result variable. 
 
