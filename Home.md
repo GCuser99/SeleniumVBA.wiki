@@ -401,6 +401,8 @@ min_compatibility_level=svbaBuildMajor
 # OpenBrowser method of WebDriver class is invoked. Note that if
 # preload_capabilities_file_path is set to a blank value, or an invalid
 # file path, then this option is ignored.
+# The system defaults for local_host_port:
+# Chrome - 9515, Edge - 9516, Firefox - 4444, IE - 5555
  
 [CHROME]
  
