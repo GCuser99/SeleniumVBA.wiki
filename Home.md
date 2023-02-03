@@ -524,7 +524,7 @@ In this example, the ExecuteScript method is passed two arguments, 5 and 10, and
 
 Note that any number of arguments can follow the script string argument. SeleniumVBA object arguments of type WebElement, WebElements, and WebShadowRoot can also be passed to, and returned from the ExecuteScript method.
 
-In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ExecuteScript method, you can execute any JavaScript code directly from your SeleniumVBA test code and interact with the web page in new and powerful ways.
+In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ExecuteScript method, you can execute any JavaScript code directly from your SeleniumVBA automation code and interact with the web page in new and powerful ways.
 
 ***
 
