@@ -17,7 +17,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 9. [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization)
 10. [Explicit and Implicit Waits](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits)
 11. [Executing JavaScript Code](https://github.com/GCuser99/SeleniumVBA/wiki#executing-javascript-code)
-12. [Using Relative and OneDrive Paths](https://github.com/GCuser99/SeleniumVBA/wiki#using-relative-and-onedrive-paths)
+12. [Relative and OneDrive Paths](https://github.com/GCuser99/SeleniumVBA/wiki#relative-and-onedrive-paths)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -528,6 +528,6 @@ In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By 
 
 ***
 
-### Using Relative and OneDrive Paths
+### Relative and OneDrive Paths
 
 ***
