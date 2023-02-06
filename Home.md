@@ -504,6 +504,8 @@ driver.NavigateTo "https://www.wikipedia.org/"
 keySeq = "Leonardo da VinJci" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
 driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
+In addition to the SetImplicitlyWait method, the SetScriptTimeout and SetPageLoadTimeout methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
+
 In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that allow you to handle dynamic web pages effectively. By using the right type of wait in the right situation, you can make your code execution more robust and reliable.
 
 ***
