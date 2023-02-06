@@ -102,7 +102,7 @@ Each basic flow step is briefly described below.
 
 **Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected Start* method. Only one browser session per initialized WebDriver is allowed. Multiple sessions can be actuated by instantiating multiple WebDriver objects. The OpenBrowser method optionally takes a WebCapabilities object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
-**Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use the Wait method of the WebDriver class to make sure the web page has reached stasis before interacting with it.
+**Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use an [explicit or implicit Wait method](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits) of the WebDriver class to make sure the web page has reached stasis before interacting with it.
 
 **Step 4 - Element Interaction.** There are many methods available in SeleniumVBA that can be used to interact with the elements on the page. The interaction will usually start with one of the element(s) "Find*" methods to locate the element(s), followed by actions such as with the Click, SendKeys, GetText, GetAttribute, or ToArray methods.
 
@@ -113,7 +113,7 @@ Each basic flow step is briefly described below.
 ***
 
 ### Object Instantiation
-Object instantiation works differently depending on whether you reference SeleniumVBA externally from another code project, or you integrate the SeleniumVBA within your own code project. If using SeleniumVBA classes that reside within the same project, then the usual rules for VBA object instantiation apply:
+Object instantiation works differently depending on whether you reference SeleniumVBA externally from another code project, or you integrate the SeleniumVBA within your own code project. If using SeleniumVBA classes that reside within the same project, or using the SeleniumVBA DLL, then the usual rules for VBA object instantiation apply:
 ```vba
 Dim driver As WebDriver
 Set driver = New WebDriver
