@@ -362,8 +362,9 @@ Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA w
 
 Below is an example SeleniumVBA.ini:
 ```ini
-# Note: if value for an entry is not specified, then system default
-# value will be used.
+# This settings file is completely optional. For it to have effect,
+# it must be located in the same folder as the SeleniumVBA code
+# library, and be named "SeleniumVBA.ini".
  
 # Note: all path-type entries below recognize the %[Environ]% syntax.
 
