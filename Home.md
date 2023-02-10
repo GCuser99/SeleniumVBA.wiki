@@ -533,4 +533,6 @@ In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By 
 
 ### Relative and OneDrive Paths
 
+<a href="http://..." target="_blank">external link</a>
+
 ***
