@@ -2,7 +2,7 @@ Below is an overview of the SeleniumVBA Object Model. See the [Wiki Home](https:
  
 ***
 ### ClassFactory
-This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the DLL solution. Example usage:
+This class is used for object instantiation when referencing SeleniumVBAThis class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the DLL solution. Example usage:. Example usage:
 ```vba
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
@@ -152,7 +152,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|CommandWindowStyle|Set the driver command window display mode - defaults to vbHide|
 |WebDriver|CreateCapabilities|Creates a capabilities object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateCookies|Creates a cookies object - must be performed after initializing the driver using one of the Start* methods|
-|WebDriver|CreateSettingsFile|Creates a (optional) settings file that is initialized with system default settings|
+|WebDriver|CreateSettingsFile|Creates/updates the optional INI settings file - set keepExistingValues to False to reset existing settings to system defaults|
 |WebDriver|DefaultDriverFolder|Sets the default Selenium driver folder|
 |WebDriver|DefaultIOFolder|Sets the default input/output folder|
 |WebDriver|DeleteAllCookies|Deletes all cookies|
