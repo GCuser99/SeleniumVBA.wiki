@@ -570,6 +570,6 @@ driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlf
 ```
 Please note that the path of the active VBA project's host document location is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
 
-**OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the local drive location, and not the cloud location.
+**OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the associated local drive location, and not to the cloud location.
 
 ***
