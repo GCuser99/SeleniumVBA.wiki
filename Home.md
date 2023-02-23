@@ -554,7 +554,7 @@ Here are some useful path-related Environ values:
 ```
 **Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
 ```
-driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
+'driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
 
 driver.StartChrome
 driver.OpenBrowser
@@ -565,10 +565,10 @@ driver.Wait 1000
 'save web page to html file
 driver.PageToHTMLFile "source.html"     'saves to [ThisWorkbook.Path]\source.html
 driver.PageToHTMLFile ".\source.html"   'saves to [ThisWorkbook.Path]\source.html
-driver.PageToHTMLFile "..\source.html"  'saves to source.html to the parent folder of where ThisWorkbook resides
+driver.PageToHTMLFile "..\source.html"  'saves source.html to the parent folder of the folder where ThisWorkbook resides
+driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlfiles folder located in the folder where ThisWorkbook resides
 ```
- 
-.relative path is a path that describes the location of a directory relative to the path of the active VBA project's host document location. So for example, let's say that you call the SeleniumVBA library from a VBA project 
+Please note that the path of the active VBA project's host document location is not necessarily the same as the path where the SeleniumVBA code library is located, as the code library 
 
 **OneDrive/SharePoint Paths**. For users that use online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast a 
 
