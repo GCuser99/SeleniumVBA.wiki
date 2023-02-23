@@ -546,14 +546,14 @@ wdm.DefaultDriverFolder = "%USERPROFILE%\Documents\SeleniumVBA\drivers"
 Debug.Print wdm.AlignChromeDriverWithBrowser()
 ```
 For reference, here are some useful path-related Environ values and corresponding path equivalencies:
-```
+```vba
 %USERPROFILE%=[Drive]:\Users\[user name]
 %APPDATA%=[Drive]:\Users\[user name]\AppData\Roaming
 %LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
 %TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
 ```
 **Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed or prescribed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
-```
+```vba
 'driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
 
 driver.StartChrome
