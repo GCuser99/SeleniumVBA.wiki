@@ -292,6 +292,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|TableToArray|Returns an array holding the text values from a table or tbody element|
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
+|WebDriver|WaitForDownload|Waits until file is finished downloading|
 |WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
 |WebDriver|WaitUntilReady|Waits until element is interactable (displayed)|
 ***
