@@ -498,14 +498,14 @@ In the example above, the code pauses for 1 second (1000 ms) after navigating to
 
 On the other hand, implicit waits are set at the driver level, and they affect all subsequent calls to find elements. For example, if you set an implicit wait of 10 seconds, every subsequent call to find an element will wait for up to 10 seconds for the element to be found. Implicit waits are useful for ensuring that your code doesn't fail due to slow-loading pages. Here is a similar example to the one above, but more time efficient, because the code only waits for the amount of time needed for FindElement to find its target.
 ```vba
-driver.SetImplicitlyWait 10000 'wait up to 10 secs for subsequent calls to FindElement to find their target element
+driver.SetImplicitWait 10000 'wait up to 10 secs for subsequent calls to FindElement to find their target element
 
 driver.NavigateTo "https://www.wikipedia.org/"
     
 keySeq = "Leonardo da VinJci" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
 driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
-In addition to the SetImplicitlyWait method, the SetScriptTimeout and SetPageLoadTimeout methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
+In addition to the SetImplicitWait method, the SetScriptTimeout and SetPageLoadTimeout methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
 
 In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that allow you to handle dynamic web pages effectively. By using the right type of wait in the right situation, you can make your code execution more robust and reliable.
 
