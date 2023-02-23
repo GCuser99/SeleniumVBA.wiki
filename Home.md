@@ -537,12 +537,6 @@ All SeleniumVBA methods that take file or folder path arguments support advanced
 
 **System Environ Paths**. SeleniumVBA recognizes the %[Environ]% syntax in all path specifications. The example below sets the default storage location for downloading/updating Selenium WebDrivers:
 ```vba
-'some useful Environ values:
-'%USERPROFILE%=[Drive]:\Users\[user name]
-'%APPDATA%=[Drive]:\Users\[user name]\AppData\Roaming
-'%LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
-'%TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
-
 Dim wdm As New WebDriverManager
 
 'sets the default folder for storing the Selenium WebDrivers
@@ -550,6 +544,13 @@ wdm.DefaultDriverFolder = "%USERPROFILE%\Documents\SeleniumVBA\drivers"
 
 'now check if Chrome driver exists and is up-to-date - if not then download a compatible driver version
 Debug.Print wdm.AlignChromeDriverWithBrowser()
+```
+Here are some useful path-related Environ values:
+```
+'%USERPROFILE%=[Drive]:\Users\[user name]
+'%APPDATA%=[Drive]:\Users\[user name]\AppData\Roaming
+'%LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
+'%TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
 ```
 **Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
 ```
