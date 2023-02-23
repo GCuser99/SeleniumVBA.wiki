@@ -545,14 +545,14 @@ wdm.DefaultDriverFolder = "%USERPROFILE%\Documents\SeleniumVBA\drivers"
 'now check if Chrome driver exists and is up-to-date - if not then download a compatible driver version
 Debug.Print wdm.AlignChromeDriverWithBrowser()
 ```
-Here are some useful path-related Environ values:
+For reference, here are some useful path-related Environ values:
 ```
 '%USERPROFILE%=[Drive]:\Users\[user name]
 '%APPDATA%=[Drive]:\Users\[user name]\AppData\Roaming
 '%LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
 '%TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
 ```
-**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
+**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed or prescribed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
 ```
 'driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
 
@@ -568,8 +568,8 @@ driver.PageToHTMLFile ".\source.html"   'saves to [ThisWorkbook.Path]\source.htm
 driver.PageToHTMLFile "..\source.html"  'saves source.html to the parent folder of the folder where ThisWorkbook resides
 driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlfiles folder located in the folder where ThisWorkbook resides
 ```
-Please note that the path of the active VBA project's host document location is not necessarily the same as the path where the SeleniumVBA code library is located, as the code library 
+Please note that the path of the active VBA project's host document location is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
 
-**OneDrive/SharePoint Paths**. For users that use online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast a 
+**OneDrive/SharePoint Paths**. For users that use online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will always cast a specified path to the local drive location and not the cloud location.
 
 ***
