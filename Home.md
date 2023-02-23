@@ -17,7 +17,7 @@ Welcome to the SeleniumVBA wiki! This page is under construction....
 9. [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization)
 10. [Explicit and Implicit Waits](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits)
 11. [Executing JavaScript Code](https://github.com/GCuser99/SeleniumVBA/wiki#executing-javascript-code)
-12. [Relative and OneDrive Paths](https://github.com/GCuser99/SeleniumVBA/wiki#relative-and-onedrive-paths)
+12. [File/Folder Path Specification](https://github.com/GCuser99/SeleniumVBA/wiki#file-folder-path-specification)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -531,6 +531,44 @@ In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By 
 
 ***
 
-### Relative and OneDrive Paths
+### File/Folder Path Specification
+
+All SeleniumVBA methods that take file or folder path arguments support advanced path specifications for convenience and script portability.
+
+**System Environ Paths**. SeleniumVBA recognizes the %[Environ]% syntax in all path specifications. The example below sets the default storage location for downloading/updating Selenium WebDrivers:
+```vba
+'some useful Environ values:
+'%USERPROFILE%=[Drive]:\Users\[user name]
+'%APPDATA%=[Drive]:\Users\[user name]\AppData\Roaming
+'%LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
+'%TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
+
+Dim wdm As New WebDriverManager
+
+'sets the default folder for storing the Selenium WebDrivers
+wdm.DefaultDriverFolder = "%USERPROFILE%\Documents\SeleniumVBA\drivers"
+
+'now check if Chrome driver exists and is up-to-date - if not then download a compatible driver version
+Debug.Print wdm.AlignChromeDriverWithBrowser()
+```
+**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
+```
+driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
+
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "https://it.wikipedia.org/wiki/Pagina_principale"
+driver.Wait 1000
+
+'save web page to html file
+driver.PageToHTMLFile "source.html"     'saves to [ThisWorkbook.Path]\source.html
+driver.PageToHTMLFile ".\source.html"   'saves to [ThisWorkbook.Path]\source.html
+driver.PageToHTMLFile "..\source.html"  'saves to source.html to the parent folder of where ThisWorkbook resides
+```
+ 
+.relative path is a path that describes the location of a directory relative to the path of the active VBA project's host document location. So for example, let's say that you call the SeleniumVBA library from a VBA project 
+
+**OneDrive/SharePoint Paths**. For users that use online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast a 
 
 ***
