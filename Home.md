@@ -566,7 +566,7 @@ driver.Wait 1000
 driver.PageToHTMLFile "source.html"     'saves to [ThisWorkbook.Path]\source.html
 driver.PageToHTMLFile ".\source.html"   'saves to [ThisWorkbook.Path]\source.html
 driver.PageToHTMLFile "..\source.html"  'saves source.html to the parent folder of the folder where ThisWorkbook resides
-driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlfiles folder located in the folder where ThisWorkbook resides
+driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlfiles folder located under the folder where ThisWorkbook resides
 ```
 Please note that the path of the active VBA project's host document location [ThisWorkbook.Path] is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
 
