@@ -2,7 +2,7 @@ Below is an overview of the SeleniumVBA Object Model. See the [Wiki Home](https:
  
 ***
 ### ClassFactory
-This class is used for object instantiation when referencing SeleniumVBAThis class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the DLL solution. Example usage:. Example usage:
+This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the DLL solution. Example usage:. Example usage:
 ```vba
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
@@ -84,6 +84,7 @@ driver.OpenBrowser caps
 |WebCapabilities|SetAcceptInsecureCerts|Sets the acceptInsecureCerts capability|
 |WebCapabilities|SetBrowserBinary|Sets the path to the browser executable in a non-standard location|
 |WebCapabilities|SetCapability|Sets a generic capability|
+|WebCapabilities|SetDebuggerAddress|Sets the debuggerAddress option for Edge/Chrome|
 |WebCapabilities|SetDetachBrowser|Sets the detach option for Edge/Chrome|
 |WebCapabilities|SetDownloadPrefs|Sets auto-download preferences and directory path|
 |WebCapabilities|SetOption|Sets an option key/value|
@@ -204,7 +205,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
-|WebDriver|GetImplicitlyWait|Gets how long to wait for the element location strategy to complete when locating an element(s)|
+|WebDriver|GetImplicitWait|Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|GetInnerHTML|Gets the inner HTML of the element|
 |WebDriver|GetOuterHTML|Gets the outer HTML of the element|
 |WebDriver|GetPageLoadTimeout|Gets the timeout limit used to interrupt an navigation attempt|
@@ -270,7 +271,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
 |WebDriver|SetHightlightFoundElems|Highlights/unhighlights future found element(s) with color|
-|WebDriver|SetImplicitlyWait|Sets how long to wait for the element location strategy to complete when locating an element(s)|
+|WebDriver|SetImplicitWait|Sets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|SetPageLoadTimeout|Sets the timeout limit used to interrupt a navigation attempt|
 |WebDriver|SetScriptTimeout|Sets how long to wait to interrupt a script that is being evaluated|
 |WebDriver|SetWindowPosition|Sets the position in screen pixels for the active window|
@@ -291,7 +292,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|TableToArray|Returns an array holding the text values from a table or tbody element|
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
-|WebDriver|WaitUntilReady|Waits until element is interactable|
+|WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
+|WebDriver|WaitUntilReady|Waits until element is interactable (displayed)|
 ***
 ### WebDriverManager
 This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. With SeleniumVBA, the version alignment is handled automatically, in the background. When the user starts the SeleniumVBA WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
@@ -388,7 +390,7 @@ elem.Click()
 |WebElement|TableToArray|Returns an array holding the text values from a table or tbody element|
 |WebElement|UnHighlight|Unhighlights this element|
 |WebElement|UploadFile|Uploads the contents of a file to this element|
-|WebElement|WaitUntilReady|Waits until this element is interactable|
+|WebElement|WaitUntilReady|Waits until this element is interactable (displayed)|
 ***
 ### WebElements
 This class is used for managing a collection of WebElement objects.
