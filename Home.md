@@ -568,7 +568,7 @@ driver.PageToHTMLFile ".\source.html"   'saves to [ThisWorkbook.Path]\source.htm
 driver.PageToHTMLFile "..\source.html"  'saves source.html to the parent folder of the folder where ThisWorkbook resides
 driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlfiles folder located in the folder where ThisWorkbook resides
 ```
-Please note that the path of the active VBA project's host document location is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
+Please note that the path of the active VBA project's host document location [ThisWorkbook.Path] is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
 
 **OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the associated local drive location, and not to the cloud location.
 
