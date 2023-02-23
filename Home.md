@@ -535,7 +535,7 @@ In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By 
 
 All SeleniumVBA methods that take file or folder path arguments support advanced path specifications for convenience and script portability.
 
-**System Environ Paths**. SeleniumVBA recognizes the %[Environ]% syntax in all path specifications. The example below sets the default storage location for downloading/updating Selenium WebDrivers:
+**System Environ Paths**. SeleniumVBA recognizes the %[Environ]% syntax in all path specification strings. The example below sets the default storage location for downloading/updating Selenium WebDrivers:
 ```vba
 Dim wdm As New WebDriverManager
 
@@ -570,6 +570,6 @@ driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves source.html to the htmlf
 ```
 Please note that the path of the active VBA project's host document location is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
 
-**OneDrive/SharePoint Paths**. For users that use online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will always cast a specified path to the local drive location and not the cloud location.
+**OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will always cast a specified path to the local drive location, and not the cloud location.
 
 ***
