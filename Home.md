@@ -401,11 +401,14 @@ auto_detect_and_update=True
 min_compatibility_level=svbaBuildMajor
  
 # Below are browser-specific initializations.
-# Set preload_capabilities_from_file to True and specify a path
-# to a capabilities file to initialize a set of capabilities each time
-# OpenBrowser method of WebDriver class is invoked. Note that if
-# preload_capabilities_file_path is set to a blank value, or an invalid
-# file path, then this option is ignored.
+# To automatically initialize a set of capabilities each time the
+# OpenBrowser method of WebDriver class is invoked, set the
+# preload_capabilities_file_path entry to the path of a valid json
+# capabilities file. Note that if preload_capabilities_file_path is
+# set to a blank value, or the entry is missing or commented out,
+# then this option is ignored. Use the SaveToFile method of the
+# WebCapabilities class to save a default set of capabilities
+# for pre-loading.
 # The system defaults for local_host_port:
 # Chrome - 9515, Edge - 9516, Firefox - 4444, IE - 5555
  
