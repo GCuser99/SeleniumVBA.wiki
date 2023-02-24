@@ -369,7 +369,7 @@ Below is an example SeleniumVBA.ini:
  
 # Note: all path-type entries below recognize the %[Environ]% syntax.
 
-# A few useful Environ values:
+# A few useful Environ values for reference:
 
 # %USERPROFILE%=C:\Users\[user name]
 # %APPDATA%=C:\Users\[user name]\AppData\Roaming
