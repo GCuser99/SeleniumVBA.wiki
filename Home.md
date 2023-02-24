@@ -221,7 +221,8 @@ driver.OpenBrowser caps
 driver.DeleteFiles ".\test.pdf"
     
 driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/raw/main/dev/test_files/test.pdf"
-driver.Wait 2000
+
+driver.WaitForDownload ".\test.pdf"
     
 driver.CloseBrowser
 driver.Shutdown
