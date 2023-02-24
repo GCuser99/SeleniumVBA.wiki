@@ -1,6 +1,6 @@
 <img src="https://github.com/GCuser99/SeleniumVBA/blob/main/dev/logo/logo.png" alt="SeleniumVBA" width=25% height=25%>
 
-Welcome to the SeleniumVBA Wiki! Comments/Suggestions are welcome in [this discussion here](https://github.com/GCuser99/SeleniumVBA/discussions/50).
+Welcome to the SeleniumVBA Wiki! Suggestions and contributions are welcome in [this discussion here](https://github.com/GCuser99/SeleniumVBA/discussions/50).
 
 ***
 
