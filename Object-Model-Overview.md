@@ -154,8 +154,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|CreateCapabilities|Creates a capabilities object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateCookies|Creates a cookies object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateSettingsFile|Creates/updates the optional INI settings file - set keepExistingValues to False to reset existing settings to system defaults|
-|WebDriver|DefaultDriverFolder|Sets the default Selenium driver folder|
-|WebDriver|DefaultIOFolder|Sets the default input/output folder|
+|WebDriver|DefaultDriverFolder|Sets/Gets the default Selenium driver folder|
+|WebDriver|DefaultIOFolder|Sets/Gets the default input/output folder|
 |WebDriver|DeleteAllCookies|Deletes all cookies|
 |WebDriver|DeleteCookie|Deletes a cookie having the specified name|
 |WebDriver|DeleteFiles|Deletes a list of files|
@@ -205,15 +205,12 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
-|WebDriver|GetImplicitWait|Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|GetInnerHTML|Gets the inner HTML of the element|
 |WebDriver|GetOuterHTML|Gets the outer HTML of the element|
-|WebDriver|GetPageLoadTimeout|Gets the timeout limit used to interrupt an navigation attempt|
 |WebDriver|GetPageSource|Returns the current webpage source as a string|
 |WebDriver|GetParentElement|Returns the parent of element|
 |WebDriver|GetProperty|Gets the property state of the element, such as the value of an input box - if the property does not exist, then it returns vbNullString|
 |WebDriver|GetRect|Returns a dictionary containing x, y, width, height of the element|
-|WebDriver|GetScriptTimeout|Gets how long to wait to interrupt a script that is being evaluated|
 |WebDriver|GetScrollHeight|Gets the heigth of the current window viewport|
 |WebDriver|GetSelectedOption|Returns the first selected option element for the specified dropdown element|
 |WebDriver|GetSessionsInfo|Returns a dictionary holding various info about the session|
@@ -228,6 +225,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GoForward|Simulates clicking the forward arrow on the browser window|
 |WebDriver|HasAttribute|Returns a boolean indicating if the element has the specified attribute|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
+|WebDriver|ImplicitWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
@@ -240,6 +238,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
 |WebDriver|OpenBrowser|Opens browser instance with specified capabilities|
+|WebDriver|PageLoadTimeout|Sets/Gets the timeout limit used to interrupt a navigation attempt|
 |WebDriver|PageToHTMLDoc|Converts webpage to an html document object - use sanitize to remove online dynamic content while leaving the dom tree intact|
 |WebDriver|PageToHTMLFile|Converts webpage to an html file - use sanitize to remove online dynamic content while leaving the dom tree intact|
 |WebDriver|PageToJSONFile|Converts webpage to a json file|
@@ -251,6 +250,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|Refresh|Refreshes the current url|
 |WebDriver|SaveScreenshot|Saves a screenshot of the active browser window to a file|
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
+|WebDriver|ScriptTimeout|Sets/Gets how long to wait to interrupt a script that is being evaluated|
 |WebDriver|ScrollBy|Scrolls to a x-y offset in pixels relative to the current window position|
 |WebDriver|ScrollIntoView|Scrolls to the element|
 |WebDriver|ScrollTo|Scrolls to a x-y coordinate position in pixels relative to the current window viewport origin|
@@ -271,9 +271,6 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
 |WebDriver|SetHightlightFoundElems|Highlights/unhighlights future found element(s) with color|
-|WebDriver|SetImplicitWait|Sets how long to wait for the element location strategy to complete when locating an element(s)|
-|WebDriver|SetPageLoadTimeout|Sets the timeout limit used to interrupt a navigation attempt|
-|WebDriver|SetScriptTimeout|Sets how long to wait to interrupt a script that is being evaluated|
 |WebDriver|SetWindowPosition|Sets the position in screen pixels for the active window|
 |WebDriver|SetWindowRect|Sets the position and size in screen pixels for the active window|
 |WebDriver|SetWindowSize|Sets the size in screen pixels for the active window|
