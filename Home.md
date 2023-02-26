@@ -502,7 +502,7 @@ In the example above, the code pauses for 1 second (1000 ms) after navigating to
 
 On the other hand, implicit waits are set at the driver level, and they affect all subsequent calls to find elements. For example, if you set an implicit wait of 10 seconds, every subsequent call to find an element will wait for up to 10 seconds for the element to be found. Implicit waits are useful for ensuring that your code doesn't fail due to slow-loading pages. Here is a similar example to the one above, but more time efficient, because the code only waits for the amount of time needed for FindElement to find its target.
 ```vba
-driver.ImplicitWait = 10000 'wait up to 10 secs for subsequent calls to FindElement to find their target element
+driver.ImplicitWait = 10000 'wait up to 10 secs for subsequent calls to FindElement to find target element
 
 driver.NavigateTo "https://www.wikipedia.org/"
     
