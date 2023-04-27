@@ -246,7 +246,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|PageToString|Returns the current webpage source as a string|
 |WebDriver|PageToXMLDoc|Converts webpage to an xml document object|
 |WebDriver|PageToXMLFile|Converts webpage to an xml file|
-|WebDriver|PrintToPDF|Prints the current webpage window to a specified pdf file path - browser must be in headless mode|
+|WebDriver|PrintToPDF|Prints the current webpage window to a specified pdf file path|
 |WebDriver|Refresh|Refreshes the current url|
 |WebDriver|SaveScreenshot|Saves a screenshot of the active browser window to a file|
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
