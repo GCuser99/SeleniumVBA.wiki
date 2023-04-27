@@ -327,30 +327,7 @@ Debug.Print shadowHost4.GetText
 driver.CloseBrowser
 driver.Shutdown
 ```
-As of Firefox's geckdriver version 32, shadow roots are not directly supported via the W3C wireline protocol. However, another way to accomplish above that works for all of the supported browsers is through SeleniumVBA's ExecuteScript method of the WebDriver class:
-```vba
-Dim driver As New WebDriver
-Dim shadowHost1 As WebElement
-Dim shadowHost2 As WebElement
-Dim shadowHost3 As WebElement
-Dim shadowHost4 As WebElement
-    
-driver.StartChrome
-driver.OpenBrowser
-    
-driver.NavigateTo "chrome://settings/help"
-driver.Wait 1000
-    
-Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
-Set shadowHost2 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-main')", shadowHost1)
-Set shadowHost3 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('settings-about-page')", shadowHost2)
-Set shadowHost4 = driver.ExecuteScript("return arguments[0].shadowRoot.querySelector('.secondary')", shadowHost3)
-    
-Debug.Print shadowHost4.GetText
-    
-driver.CloseBrowser
-driver.Shutdown
-```
+One important limitation to be aware of is that the XPath selector is not supported by the ShadowRoot object. Use one of the other selectors (such as CSSselector) to find elements under a ShadowRoot.
 
 ***
 
