@@ -231,7 +231,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
 |WebDriver|IsMultiSelect|Returns a boolean indicating if the element is a multi-select dropdown|
 |WebDriver|IsPageFound|Checks if the current url is equal to the specified url|
-|WebDriver|IsPresent|Returns a boolean indicating if the element is present|
+|WebDriver|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
 |WebDriver|MaximizeWindow|Maximize the active window|
 |WebDriver|MinimizeWindow|Minimize the active window|
