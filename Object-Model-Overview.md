@@ -371,6 +371,7 @@ elem.Click()
 |WebElement|IsDisplayed|Returns a boolean indicating if this element is displayed|
 |WebElement|IsEnabled|Returns a boolean indicating if this element is enabled|
 |WebElement|IsMultiSelect|Returns a boolean indicating if this element is a multi-select dropdown|
+|WebElement|IsPresent|Returns a boolean indicating if the element searched for by the selector is present|
 |WebElement|IsSelected|Returns a boolean indicating if this dropdown option element is selected|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
 |WebElement|ScrollIntoView|Scrolls to this element|
