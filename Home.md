@@ -163,13 +163,13 @@ Note that absolute XPaths specify the location of all elements from the HTML doc
 
 If using the XPath selector in the context of finding a WebElement(s) object from a specific WebElement node, be sure to use the "./" or ".//" syntax for  an absolute or relative path respectively:
 ```
-Set elem = driver.FindElement(By.ID, "parent")
+Set elem = driver.FindElement(By.ID, "ascendant")
 
-'this will search from the parent node
-Debug.Print elem.IsPresent(By.XPath, ".//div[@id = 'child']"
+'this will start search from the ascendant node
+Debug.Print elem.IsPresent(By.XPath, ".//div[@id = 'descendant']"
 
-'without the period (.), this will search from the document root, not the parent node!!
-Debug.Print elem.IsPresent(By.XPath, "//div[@id = 'child']"
+'without the period (.), this will start search from the document root, not the ascendant node!!
+Debug.Print elem.IsPresent(By.XPath, "//div[@id = 'descendant']"
 ```
 Also, be aware that the XPath locator cannot be used to locate elements belonging to a [ShadowRoot object](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webshadowroot). To find elements of a ShadowRoot, use another locator strategy such as the cssSelector (for more info see [Navigating ShadowRoots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)).
 
