@@ -161,7 +161,7 @@ The locator object "By" has eight strategy properties. A brief description of ea
 
 Note that absolute XPaths specify the location of all elements from the HTML document root to the target element. If only a small change to a web page structure is made, then the absolute path will need to change. Therefore, using absolute paths is not a very robust location strategy. By finding a nearby element in the tree with an id or name attribute (ideally a parent element) you can locate your target element based on a path relative to the nearby element.
 
-If using the XPath selector in the context of finding a WebElement(s) object from a specific WebElement node, be sure to use the "./" or ".//" syntax for  an absolute or relative path respectively:
+If using the XPath selector in the context of searching for a WebElement(s) object starting from a specific WebElement node, be sure to use the "./" or ".//" syntax for an absolute or relative path respectively:
 ```
 Set elem = driver.FindElement(By.ID, "ascendant")
 
