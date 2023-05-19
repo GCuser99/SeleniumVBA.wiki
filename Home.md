@@ -234,6 +234,7 @@ driver.DeleteFiles ".\test.pdf"
     
 driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/raw/main/dev/test_files/test.pdf"
 
+'wait until the download is complete before closing browser
 driver.WaitForDownload ".\test.pdf"
     
 driver.CloseBrowser
