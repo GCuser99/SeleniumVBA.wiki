@@ -252,7 +252,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
 |WebDriver|ScriptTimeout|Sets/Gets how long to wait to interrupt a script that is being evaluated|
 |WebDriver|ScrollBy|Scrolls to a x-y offset in pixels relative to the current window position|
-|WebDriver|ScrollIntoView|Scrolls to the element|
+|WebDriver|ScrollIntoView|Scrolls to the element specified|
 |WebDriver|ScrollTo|Scrolls to a x-y coordinate position in pixels relative to the current window viewport origin|
 |WebDriver|ScrollToBottom|Scrolls to the bottom of current window viewport|
 |WebDriver|ScrollToElement|Scrolls by an XY offset referenced to location of the element|
@@ -371,7 +371,7 @@ elem.Click()
 |WebElement|IsDisplayed|Returns a boolean indicating if this element is displayed|
 |WebElement|IsEnabled|Returns a boolean indicating if this element is enabled|
 |WebElement|IsMultiSelect|Returns a boolean indicating if this element is a multi-select dropdown|
-|WebElement|IsPresent|Returns a boolean indicating if the element searched for by the selector is present|
+|WebElement|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
 |WebElement|IsSelected|Returns a boolean indicating if this dropdown option element is selected|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
 |WebElement|ScrollIntoView|Scrolls to this element|
