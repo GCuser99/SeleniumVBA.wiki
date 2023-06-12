@@ -37,6 +37,7 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|ClickAndHold|Holds down the left mouse button on an element|
 |WebActionChain|ClickContext|Performs a context-click (right click) on an element|
 |WebActionChain|CtrlKey|Sends a Control-[Key] sequence to focused element|
+|WebActionChain|CtrlShiftKey|Sends a Control-Shift-[Key] sequence to focused element|
 |WebActionChain|DoubleClick|Double-clicks an element|
 |WebActionChain|DragAndDrop|Holds down the left mouse button on the source element, then moves to the target element and releases the mouse button|
 |WebActionChain|DragAndDropByOffset|Holds down the left mouse button on the source element, then moves to the target offset and releases the mouse button|
@@ -84,9 +85,10 @@ driver.OpenBrowser caps
 |WebCapabilities|SetAcceptInsecureCerts|Sets the acceptInsecureCerts capability|
 |WebCapabilities|SetBrowserBinary|Sets the path to the browser executable in a non-standard location|
 |WebCapabilities|SetCapability|Sets a generic capability|
-|WebCapabilities|SetDebuggerAddress|Sets the debuggerAddress option for Edge/Chrome|
+|WebCapabilities|SetDebuggerAddress|Sets the Debugger Address option for Edge/Chrome needed to connect with an already existing browser|
 |WebCapabilities|SetDetachBrowser|Sets the detach option for Edge/Chrome|
 |WebCapabilities|SetDownloadPrefs|Sets auto-download preferences and directory path|
+|WebCapabilities|SetGeolocationAware|Sets whether or not to allow geolocation awareness|
 |WebCapabilities|SetOption|Sets an option key/value|
 |WebCapabilities|SetPreference|Sets an option preference key/value|
 |WebCapabilities|SetProfile|Sets a user-defined profile path|
@@ -166,6 +168,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|DismissAlert|Dismisses the active alert|
 |WebDriver|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebDriver|DragAndDrop|Drags and drops the element to the specified target element|
+|WebDriver|ExecuteCDPCmd|Executes a CDP command and returns a dictionary response. Pass command parameters with either a JSON string or a Dictionary object.|
+|WebDriver|ExecuteCmd|Sends a command and parameters to the WebDriver and returns a dictionary response if successful. Arguments (such as $sessionID) in the command path must be preceeded by a $ character. If the command has parameters, pass either a JSON string or a Dictionary object.|
 |WebDriver|ExecuteScript|Executes a java script synchronously|
 |WebDriver|ExecuteScriptAsync|Executes a java script asynchronously|
 |WebDriver|FindElement|Finds the first element for a given selector and value|
@@ -191,7 +195,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|FullScreenWindow|Sets the current window to full screen mode|
 |WebDriver|GetActiveElement|Returns the active element|
 |WebDriver|GetAlertText|Gets the text of the active alert|
-|WebDriver|GetAllCookies|Returns the collection of cookies for the current webpage|
+|WebDriver|GetAllCookies|Returns the collection of cookies for the current web page|
 |WebDriver|GetAllSelectedOptions|Returns all selected option elements for the specified dropdown element|
 |WebDriver|GetAriaLabel|Gets the Arial label of the element|
 |WebDriver|GetAriaRole|Gets the Arial role of the element|
@@ -207,7 +211,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
 |WebDriver|GetInnerHTML|Gets the inner HTML of the element|
 |WebDriver|GetOuterHTML|Gets the outer HTML of the element|
-|WebDriver|GetPageSource|Returns the current webpage source as a string|
+|WebDriver|GetPageSource|Returns the current web page source as a string|
 |WebDriver|GetParentElement|Returns the parent of element|
 |WebDriver|GetProperty|Gets the property state of the element, such as the value of an input box - if the property does not exist, then it returns vbNullString|
 |WebDriver|GetRect|Returns a dictionary containing x, y, width, height of the element|
@@ -235,19 +239,21 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
 |WebDriver|MaximizeWindow|Maximize the active window|
 |WebDriver|MinimizeWindow|Minimize the active window|
-|WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
+|WebDriver|NavigateTo|Navigates browser to a specified web page and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
 |WebDriver|OpenBrowser|Opens browser instance with specified capabilities|
 |WebDriver|PageLoadTimeout|Sets/Gets the timeout limit used to interrupt a navigation attempt|
-|WebDriver|PageToHTMLDoc|Converts webpage to an html document object - use sanitize to remove online dynamic content while leaving the dom tree intact|
-|WebDriver|PageToHTMLFile|Converts webpage to an html file - use sanitize to remove online dynamic content while leaving the dom tree intact|
-|WebDriver|PageToJSONFile|Converts webpage to a json file|
-|WebDriver|PageToJSONObject|Converts webpage to a json dictionary or collection object|
-|WebDriver|PageToString|Returns the current webpage source as a string|
-|WebDriver|PageToXMLDoc|Converts webpage to an xml document object|
-|WebDriver|PageToXMLFile|Converts webpage to an xml file|
-|WebDriver|PrintToPDF|Prints the current webpage window to a specified pdf file path|
+|WebDriver|PageToHTMLDoc|Converts web page to an html document object - use sanitize to remove online dynamic content while leaving the dom tree intact|
+|WebDriver|PageToHTMLFile|Converts web page to an html file - use sanitize to remove online dynamic content while leaving the dom tree intact|
+|WebDriver|PageToJSONFile|Converts web page to a json file|
+|WebDriver|PageToJSONObject|Converts web page to a json dictionary or collection object|
+|WebDriver|PageToString|Returns the current web page source as a string|
+|WebDriver|PageToXMLDoc|Converts web page to an xml document object|
+|WebDriver|PageToXMLFile|Converts web page to an xml file|
+|WebDriver|PrintToPDF|Prints the current web page window to a specified pdf file path|
 |WebDriver|Refresh|Refreshes the current url|
+|WebDriver|ResolvePath|Returns a fully qualified path for the input path|
+|WebDriver|SaveBase64StringToFile|Saves a base 64 encoded string to a file in binary format|
 |WebDriver|SaveScreenshot|Saves a screenshot of the active browser window to a file|
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
 |WebDriver|ScriptTimeout|Sets/Gets how long to wait to interrupt a script that is being evaluated|
