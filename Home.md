@@ -357,10 +357,13 @@ Below is an example SeleniumVBA.ini:
 # it must be located in the same folder as the SeleniumVBA code
 # library, and be named "SeleniumVBA.ini".
  
-# Note: all path-type entries below recognize the %[Environ]% syntax.
-
+# If a value for an entry is not specified, then the system
+# default value will be used.
+ 
+# Note that all path-type entry values recognize the %[Environ]% syntax.
+ 
 # A few useful Environ values for reference:
-
+ 
 # %USERPROFILE%=C:\Users\[user name]
 # %APPDATA%=C:\Users\[user name]\AppData\Roaming
 # %LOCALAPPDATA%=C:\Users\[user name]\AppData\Local
@@ -368,13 +371,22 @@ Below is an example SeleniumVBA.ini:
  
 [GENERAL]
  
-# driver_location_folder system defaults to Downloads folder.
-# default_io_folder system defaults to the active vba project's
+# The driver_location_folder system defaults to Downloads folder.
+# The default_io_folder system defaults to the active vba project's
 # document location - leave this blank to use default.
+# Valid values for command_window_style are vbHide (default), 
+# vbNormalFocus, vbMinimizedFocus, vbMaximizedFocus, vbNormalNoFocus,
+# and vbMinimizedNoFocus.
+# The system default values for implicit_wait, page_load_timeout, and
+# script_timeout are 0, 300000, and 30000 ms respectively.
  
 driver_location_folder=%USERPROFILE%\Documents\SeleniumVBA\drivers
 default_io_folder=
 command_window_style=vbHide
+ 
+implicit_wait=0
+page_load_timeout=300000
+script_timeout=30000
  
 [AUTO-DRIVER-UPDATE]
  
@@ -419,7 +431,7 @@ local_host_port=4444
  
 [INTERNET EXPLORER]
  
-# preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\ie.json
+preload_capabilities_file_path=
 local_host_port=5555
  
 [PDF_DEFAULT_PRINT_SETTINGS]
