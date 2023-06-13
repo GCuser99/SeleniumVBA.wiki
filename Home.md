@@ -486,7 +486,7 @@ caps.RunInvisible True
     
 driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
-**The ExecuteCmd Method.** This method of the WebDriver class can be used to test HTTP endpoint commands that have not been wrapped by SeleniumVBA.
+**The ExecuteCmd Method.** This method of the WebDriver class can be used to test HTTP endpoint commands that have not been wrapped by SeleniumVBA. Each command consists of the command path (such as "/session/$sessionId/moz/screenshot/full") and an input parameter Dictionary object (if inputs are required). Input arguments in the actual command path (for example "sessionId") should be prefixed using the "$" in the path. The "sessionId" input parameter, in particular, needs not be included in the parameters dictionary, as it will be included automatically. The return package is always a Dictionary object with a root key of "value". Of course, it is your responsibility to research how to construct the command and input parameters (if any), and how to parse the return package.
 ```vba
 Sub firefox_full_screenshot()
     'this test shows how to run a Selenium command (http end point) that is not currently wrapped in SeleniumVBA
@@ -518,7 +518,7 @@ Sub firefox_full_screenshot()
     driver.Shutdown
 End Sub
 ```
-**The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). 
+**The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). Each CDP command consists of the command (such as "Page.captureScreenshot") and an input parameter Dictionary object (if inputs are required). The return package is always a Dictionary with a root key of "value". Of course, it is your responsibility to research how to construct the input parameters (if any) and how to parse the return package. 
 ```vba
 Sub cdp_enhanced_screenshot()
     'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
