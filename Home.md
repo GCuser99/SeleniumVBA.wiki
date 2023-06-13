@@ -491,7 +491,6 @@ driver.OpenBrowser caps 'here is where caps is passed to driver
 Sub firefox_full_screenshot()
     'this test shows how to run a Selenium command (http end point) that is not currently wrapped in SeleniumVBA
     'the command below (Firefox only) takes a screenshot of the entire page (beyond the viewport)
-    'similar to what can be done with Edge\Chrome using the CDP command "Page.captureScreenshot"
     Dim driver As WebDriver
     Dim strB64 As String
     
@@ -538,7 +537,7 @@ Sub cdp_enhanced_screenshot()
     driver.Wait 500
     
     'see https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot
-
+    'construct the input parameters Dictionary
     params.Add "format", "jpeg" 'jpeg, png (default), webp
     params.Add "quality", 100 '0 to 100 (jpeg only)
     'clip parameter can be used to snapshot an element rectangle
@@ -553,10 +552,11 @@ Sub cdp_enhanced_screenshot()
     params.Add "captureBeyondViewport", True 'full screenshot
     params.Add "fromSurface", True 'defaults to true
     params.Add "optimizeForSpeed", False 'defaults to false
-    
+
+    'qc the inputs in JSON format
     Debug.Print jc.ConvertToJson(params, 4)
     
-    'send the cdp command to the WebDriver and return "data" key of the response dictionary
+    'send the cdp command to the WebDriver and return "data" key of the response Dictionary
     strB64 = driver.ExecuteCDP("Page.captureScreenshot", params)("value")("data")
     
     'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
