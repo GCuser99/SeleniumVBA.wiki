@@ -488,11 +488,85 @@ driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
 **The ExecuteCmd Method.** This method of the WebDriver class can be used to test HTTP endpoint commands that have not been wrapped by SeleniumVBA.
 ```vba
-example here
+Sub firefox_full_screenshot()
+    'this test shows how to run a Selenium command (http end point) that is not currently wrapped in SeleniumVBA
+    'the command below (Firefox only) takes a screenshot of the entire page (beyond the viewport)
+    'similar to what can be done with Edge\Chrome using the CDP command "Page.captureScreenshot"
+    Dim driver As WebDriver
+    Dim strB64 As String
+    
+    Set driver = New WebDriver
+    
+    'driver.DefaultIOFolder = ThisWorkbook.path '(this is the default)
+    
+    driver.StartFirefox
+    driver.OpenBrowser
+    
+    driver.NavigateTo "https://www.wikipedia.org/"
+    driver.Wait 1000
+    
+    'all arguments in the command path string must be pefixed with "$", including sessionId
+    'command parameters (if required) can be passed as either a dictionary object or valid JSON string
+    strB64 = driver.ExecuteCmd("GET", "/session/$sessionId/moz/screenshot/full")("value")
+    
+    'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
+    driver.SaveBase64StringToFile strB64, ".\screenshotfull.png"
+
+    driver.Wait 1000
+    
+    driver.CloseBrowser
+    driver.Shutdown
+End Sub
 ```
 **The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). 
 ```vba
-example here
+Sub cdp_enhanced_screenshot()
+    'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
+    Dim driver As SeleniumVBA
+    Dim jc As SeleniumVBA
+    Dim params As New Dictionary
+    'Dim clipRect As New Dictionary
+    Dim strB64 As String
+    
+    Set driver = New WebDriver
+    Set jc = New WebJsonConverter
+    
+    driver.StartEdge
+    driver.OpenBrowser
+    
+    driver.NavigateTo "https://www.wikipedia.org/"
+    driver.Wait 500
+    
+    'see https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot
+
+    params.Add "format", "jpeg" 'jpeg, png (default), webp
+    params.Add "quality", 100 '0 to 100 (jpeg only)
+    'clip parameter can be used to snapshot an element rectangle
+    '(see GetRect method of the WebDriver and WebElement classes)
+    'clipRect.Add "x", 200
+    'clipRect.Add "y", 200
+    'clipRect.Add "width", 400
+    'clipRect.Add "height", 400
+    'clipRect.Add "scale", 1
+    'params.Add "clip", clipRect
+    'the next 3 paramters are currently marked as experimental (as of 11 June, 2023)
+    params.Add "captureBeyondViewport", True 'full screenshot
+    params.Add "fromSurface", True 'defaults to true
+    params.Add "optimizeForSpeed", False 'defaults to false
+    
+    Debug.Print jc.ConvertToJson(params, 4)
+    
+    'send the cdp command to the WebDriver and return "data" key of the response dictionary
+    strB64 = driver.ExecuteCDP("Page.captureScreenshot", params)("value")("data")
+    
+    'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
+    driver.SaveBase64StringToFile strB64, ".\screenshotfull.jpg"
+    
+    driver.Wait 500
+    
+    driver.CloseBrowser
+    driver.Shutdown
+End Sub
 ```
 
 ***
