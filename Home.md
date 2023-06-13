@@ -486,9 +486,14 @@ caps.RunInvisible True
     
 driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
-**The ExecuteCmd Method.** This method of the WebDriver class can be used to test new HTTP endpoint commands that have not been wrapped by SeleniumVBA.
-
+**The ExecuteCmd Method.** This method of the WebDriver class can be used to test HTTP endpoint commands that have not been wrapped by SeleniumVBA.
+```vba
+example here
+```
 **The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). 
+```vba
+example here
+```
 
 ***
 
