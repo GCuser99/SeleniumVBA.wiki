@@ -347,7 +347,7 @@ One important limitation to be aware of is that the XPath selector is not suppor
 ### Advanced Customization
 Some program defaults in SeleniumVBA can be customized via a settings file and used by the program each time SeleniumVBA runs. These custom defaults include setting browser-specific capabilities, turning off the auto-check-and-update-driver feature, and changing the default location of the Selenium WebDrivers.
 
-In addition to managing program defaults, new WebDriver functionality can be created for as-yet unwrapped commands using the ExececuteCmd and/or ExecuteCDPCmd methods of the WebDriver class. The ExecuteCDPCmd exposes the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/), providing a low-level interface for interacting with the Chrome\Edge browsers.
+In addition to managing program defaults, new WebDriver functionality can be created for as-yet unwrapped commands using the ExececuteCmd and/or ExecuteCDP methods of the WebDriver class. The ExecuteCDP exposes the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/), providing a low-level interface for interacting with the Chrome\Edge browsers.
 
 **SeleniumVBA Ini file.** To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the ActiveX DLL). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
 
