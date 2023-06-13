@@ -168,7 +168,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|DismissAlert|Dismisses the active alert|
 |WebDriver|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebDriver|DragAndDrop|Drags and drops the element to the specified target element|
-|WebDriver|ExecuteCDPCmd|Executes a CDP command and returns a dictionary response. Pass command parameters with either a JSON string or a Dictionary object.|
+|WebDriver|ExecuteCDP|Executes a CDP command and returns a dictionary response. Pass command parameters with either a JSON string or a Dictionary object.|
 |WebDriver|ExecuteCmd|Sends a command and parameters to the WebDriver and returns a dictionary response if successful. Arguments (such as $sessionID) in the command path must be preceeded by a $ character. If the command has parameters, pass either a JSON string or a Dictionary object.|
 |WebDriver|ExecuteScript|Executes a java script synchronously|
 |WebDriver|ExecuteScriptAsync|Executes a java script asynchronously|
