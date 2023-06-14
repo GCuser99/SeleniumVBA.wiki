@@ -517,7 +517,7 @@ Sub firefox_full_screenshot()
     driver.Shutdown
 End Sub
 ```
-**The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). Each CDP command consists of the command name (such as "Page.captureScreenshot") and an input parameter Dictionary object (if inputs are required) containing parameter key names and values. The return package is always a Dictionary with a root key of "value". Of course, it is your responsibility to research how to construct the CDP command and input parameters (if any) and how to parse the return package. 
+**The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). Each CDP command consists of the command name (such as "Page.captureScreenshot") and an input parameter Dictionary object (if inputs are required) containing parameter key names and values. The return package is always a Dictionary with a root key of "value". Of course, it is your responsibility to research how to construct the CDP command and input parameters (if any) and how to parse the return package. For a complete list of CDP commands see https://chromedevtools.github.io/devtools-protocol/tot/.
 ```vba
 Sub cdp_enhanced_screenshot()
     'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
