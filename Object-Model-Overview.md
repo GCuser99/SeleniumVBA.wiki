@@ -169,7 +169,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebDriver|DragAndDrop|Drags and drops the element to the specified target element|
 |WebDriver|ExecuteCDP|Executes a CDP command and returns a dictionary response. Pass command parameters with either a JSON string or a Dictionary object.|
-|WebDriver|ExecuteCmd|Sends a command and parameters to the WebDriver and returns a dictionary response if successful. Arguments (such as $sessionID) in the command path must be preceeded by a $ character. If the command has parameters, pass either a JSON string or a Dictionary object.|
+|WebDriver|ExecuteCmd|Sends a command and parameters to the Selenium WebDriver and returns a dictionary response. Arguments (such as sessionId) in the command path must be preceeded by a $ character. If the command has parameters, pass either a JSON string or a Dictionary object.|
 |WebDriver|ExecuteScript|Executes a java script synchronously|
 |WebDriver|ExecuteScriptAsync|Executes a java script asynchronously|
 |WebDriver|FindElement|Finds the first element for a given selector and value|
@@ -195,7 +195,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|FullScreenWindow|Sets the current window to full screen mode|
 |WebDriver|GetActiveElement|Returns the active element|
 |WebDriver|GetAlertText|Gets the text of the active alert|
-|WebDriver|GetAllCookies|Returns the collection of cookies for the current web page|
+|WebDriver|GetAllCookies|Returns the collection of cookies for the current webpage|
 |WebDriver|GetAllSelectedOptions|Returns all selected option elements for the specified dropdown element|
 |WebDriver|GetAriaLabel|Gets the Arial label of the element|
 |WebDriver|GetAriaRole|Gets the Arial role of the element|
@@ -208,10 +208,11 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCurrentURL|Returns the current url string|
 |WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
+|WebDriver|GetElementId|Returns the Id string of the specified element object - useful for testing purposes|
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
 |WebDriver|GetInnerHTML|Gets the inner HTML of the element|
 |WebDriver|GetOuterHTML|Gets the outer HTML of the element|
-|WebDriver|GetPageSource|Returns the current web page source as a string|
+|WebDriver|GetPageSource|Returns the current webpage source as a string|
 |WebDriver|GetParentElement|Returns the parent of element|
 |WebDriver|GetProperty|Gets the property state of the element, such as the value of an input box - if the property does not exist, then it returns vbNullString|
 |WebDriver|GetRect|Returns a dictionary containing x, y, width, height of the element|
@@ -239,18 +240,18 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
 |WebDriver|MaximizeWindow|Maximize the active window|
 |WebDriver|MinimizeWindow|Minimize the active window|
-|WebDriver|NavigateTo|Navigates browser to a specified web page and returns true if no timeout or other error|
+|WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
 |WebDriver|OpenBrowser|Opens browser instance with specified capabilities|
 |WebDriver|PageLoadTimeout|Sets/Gets the timeout limit used to interrupt a navigation attempt|
-|WebDriver|PageToHTMLDoc|Converts web page to an html document object - use sanitize to remove online dynamic content while leaving the dom tree intact|
-|WebDriver|PageToHTMLFile|Converts web page to an html file - use sanitize to remove online dynamic content while leaving the dom tree intact|
-|WebDriver|PageToJSONFile|Converts web page to a json file|
-|WebDriver|PageToJSONObject|Converts web page to a json dictionary or collection object|
-|WebDriver|PageToString|Returns the current web page source as a string|
-|WebDriver|PageToXMLDoc|Converts web page to an xml document object|
-|WebDriver|PageToXMLFile|Converts web page to an xml file|
-|WebDriver|PrintToPDF|Prints the current web page window to a specified pdf file path|
+|WebDriver|PageToHTMLDoc|Converts webpage to an html document object - use sanitize to remove online dynamic content while leaving the dom tree intact|
+|WebDriver|PageToHTMLFile|Converts webpage to an html file - use sanitize to remove online dynamic content while leaving the dom tree intact|
+|WebDriver|PageToJSONFile|Converts webpage to a json file|
+|WebDriver|PageToJSONObject|Converts webpage to a json dictionary or collection object|
+|WebDriver|PageToString|Returns the current webpage source as a string|
+|WebDriver|PageToXMLDoc|Converts webpage to an xml document object|
+|WebDriver|PageToXMLFile|Converts webpage to an xml file|
+|WebDriver|PrintToPDF|Prints the current webpage window to a specified pdf file path|
 |WebDriver|Refresh|Refreshes the current url|
 |WebDriver|ResolvePath|Returns a fully qualified path for the input path|
 |WebDriver|SaveBase64StringToFile|Saves a base 64 encoded string to a file in binary format|
@@ -267,6 +268,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebDriver|SelectByValue|Selects a dropdown option element with the specified value attribute|
 |WebDriver|SelectByVisibleText|Selects a dropdown option element with the specified visible text|
+|WebDriver|SendAlert|Sends an alert to the active window.|
 |WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys|
 |WebDriver|SetAlertText|Sends the specified text to the active alert|
 |WebDriver|SetAttribute|Sets the attribute of the element|
@@ -362,6 +364,7 @@ elem.Click()
 |WebElement|GetAttribute|Gets the specified attribute of this element|
 |WebElement|GetChildElements|Returns the direct descendant child elements of this element|
 |WebElement|GetCSSProperty|Gets the specified CSS property of this element|
+|WebElement|GetElementId|Returns the Element Id string - useful for testing purposes|
 |WebElement|GetInnerHTML|Gets the inner HTML of this element|
 |WebElement|GetOuterHTML|Gets the outer HTML of this element|
 |WebElement|GetParentElement|Returns the parent of this element|
