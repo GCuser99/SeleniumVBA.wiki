@@ -539,7 +539,7 @@ Sub cdp_enhanced_screenshot()
     'see https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot
     'construct the input parameters Dictionary
     params.Add "format", "jpeg" 'jpeg, png (default), webp
-    params.Add "quality", 100 '0 to 100 (jpeg only)
+    params.Add "quality", 80 '0 to 100 (jpeg only)
     'clip parameter can be used to snapshot an element rectangle
     '(see GetRect method of the WebDriver and WebElement classes)
     'clipRect.Add "x", 200
