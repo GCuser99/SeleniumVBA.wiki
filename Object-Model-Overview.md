@@ -60,11 +60,11 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
 ***
 ### WebAlert
-This class is used to manage browser Java Script alerts. Example usage:
+Automated interaction with alerts is facilitated by the WebAlert class, which has methods for accepting, dismissing, sending keys, and retrieving the alert message. The WebAlert object is instantiated via the SwitchToAlert method of the WebDriver class. The SwitchToAlert method waits a user-specified maximum amount of time via the maxWaitTimeMS argument (default 10 secs) for an expected alert to show, and then returns a WebAlert object for subsequent interaction. Example usage:
 ```vba
-'SwitchToAlert waits for alert to show up to a maximum wait  time (default 10 seconds) and returns a WebAlert object.
-'The WebAlert object can be used to accept, dismiss, get prompt text, and send keys to a prompt alert.
-driver.SwitchToAlert.Accept 
+'SwitchToAlert waits for alert to show, up to a maximum wait time (default 10 seconds), and returns a WebAlert object.
+'The WebAlert object can be used to accept, dismiss, get alert prompt text, and send keys to a prompt alert.
+driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept 
 ```
  
 | Class  | Method/Property |Description|
