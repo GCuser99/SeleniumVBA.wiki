@@ -32,10 +32,12 @@ actions.MoveToElement(elem).Click().Perform
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
+|WebActionChain|AltShiftKey|Sends a Alt-Shift-[Key] sequence to focused element|
 |WebActionChain|Clear|Clears the focused element's text field|
 |WebActionChain|Click|Clicks an element|
 |WebActionChain|ClickAndHold|Holds down the left mouse button on an element|
 |WebActionChain|ClickContext|Performs a context-click (right click) on an element|
+|WebActionChain|CtrlAltKey|Sends a Control-Alt-[Key] sequence to focused element|
 |WebActionChain|CtrlKey|Sends a Control-[Key] sequence to focused element|
 |WebActionChain|CtrlShiftKey|Sends a Control-Shift-[Key] sequence to focused element|
 |WebActionChain|DoubleClick|Double-clicks an element|
@@ -47,13 +49,30 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|MoveByOffset|Moves the mouse to an offset from current mouse position - if element is specified, then moves the mouse by an offset relative to the top-left corner of the element|
 |WebActionChain|MoveToElement|Moves the mouse to the middle of an element|
 |WebActionChain|MoveToXY|Moves the mouse pointer to (x,y) relative to viewport origin (top-left)|
-|WebActionChain|Perform|Executes the action chain and then resets the action queue on both the local and remote ends|
+|WebActionChain|Perform|Executes the action chain|
 |WebActionChain|ReleaseButton|Releases a held mouse button on an element|
+|WebActionChain|ResetActions|Resets the action queue and key/pointer states on both the local and remote ends|
 |WebActionChain|ScrollBy|Scrolls window by x and y offsets|
 |WebActionChain|ScrollToElement|Scrolls to element position with optional x and y offsets|
 |WebActionChain|SendKeys|Sends key sequence to current focused element (see WebKeyboard class for special keys support)|
+|WebActionChain|SetFocus|Sets the focus on the given element for key input - note this clicks the element - for focus without clicking, see SetFocus method of WebDriver/WebElement classes|
 |WebActionChain|ShiftKey|Sends a Shift-[Key] sequence to focused element|
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
+***
+### WebAlert
+This class is used to manage browser Java Script alerts. Example usage:
+```vba
+'SwitchToAlert waits for alert to show up to a maximum wait  time (default 10 seconds) and returns a WebAlert object.
+'The WebAlert object can be used to accept, dismiss, get prompt text, and send keys to a prompt alert.
+driver.SwitchToAlert.Accept 
+```
+ 
+| Class  | Method/Property |Description|
+| ---------------- | ------------- | ------------- |
+|WebAlert|Accept|Accepts the active alert|
+|WebAlert|Dismiss|Dismisses the active alert|
+|WebAlert|GetAlertText|Returns the text prompt of the active alert|
+|WebAlert|SendKeys|Sends the specified text to the active prompt-type alert - Selenium special keys not allowed for alerts|
 ***
 ### WebCapabilities
 This class is used to manage/set Selenium optional Capabilities. A WebCapabilities object must be instantiated using WebDriver's CreateCapabilities method, after "starting" the WebDriver. The modified WebCapabilities object is passed to the WebDriver's OpenBrowser method. Example usage: 
@@ -92,7 +111,7 @@ driver.OpenBrowser caps
 |WebCapabilities|SetOption|Sets an option key/value|
 |WebCapabilities|SetPreference|Sets an option preference key/value|
 |WebCapabilities|SetProfile|Sets a user-defined profile path|
-|WebCapabilities|SetUnhandledPromptBehavior|Sets the unhandledPromptBehavior capability|
+|WebCapabilities|SetUnhandledPromptBehavior|Sets the unhandledPromptBehavior capability - defaults to dismiss and notify|
 |WebCapabilities|SetUserAgent|Sets the user agent string|
 |WebCapabilities|ToJson|Returns Json string for qc|
 ***
@@ -146,10 +165,10 @@ This class provides the main mechanism to control/automate a browser application
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|WebDriver|AcceptAlert|Accepts the active alert|
+|WebDriver|AcceptAlert|Accepts the active alert. Specify an optional input text if th alert is of the prompt type.|
 |WebDriver|ActionChain|Creates an initialized action chain object|
 |WebDriver|Clear|Clears the text field of the element|
-|WebDriver|Click|Clicks the element|
+|WebDriver|Click|Clicks the element. If element not specified, then clicks on the active element|
 |WebDriver|CloseBrowser|Closes browser without terminating driver instance|
 |WebDriver|CloseWindow|Closes the window of the specified index or handle string - if no window is specified, then the active window is closed|
 |WebDriver|CommandWindowStyle|Set the driver command window display mode - defaults to vbHide|
@@ -194,7 +213,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|FindElementsFromShadowRoot|Finds all elements in the shadow root for a given selector and value|
 |WebDriver|FullScreenWindow|Sets the current window to full screen mode|
 |WebDriver|GetActiveElement|Returns the active element|
-|WebDriver|GetAlertText|Gets the text of the active alert|
+|WebDriver|GetAlertText|Gets the text prompt of the active alert|
 |WebDriver|GetAllCookies|Returns the collection of cookies for the current webpage|
 |WebDriver|GetAllSelectedOptions|Returns all selected option elements for the specified dropdown element|
 |WebDriver|GetAriaLabel|Gets the Arial label of the element|
@@ -224,11 +243,12 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetText|Gets the text of the element - set optional visibleOnly to False to return text whether hidden or not|
 |WebDriver|GetTitle|Gets the active browser window's title|
 |WebDriver|GetUserAgent|Returns the user agent string - must be called after OpenBrowser|
-|WebDriver|GetWindowHandles|Returns all windows' handles as a string array|
+|WebDriver|GetWindowHandles|Returns all windows' handles as a collection|
 |WebDriver|GetWindowRect|Returns a dictionary containing x, y, width, and height in screen pixels of the active window|
 |WebDriver|GoBack|Simulates clicking the back arrow on the browser window|
 |WebDriver|GoForward|Simulates clicking the forward arrow on the browser window|
 |WebDriver|HasAttribute|Returns a boolean indicating if the element has the specified attribute|
+|WebDriver|HasFocus|"Returns a boolean indicating if the specified element has the focus"|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
@@ -252,6 +272,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|PageToXMLDoc|Converts webpage to an xml document object|
 |WebDriver|PageToXMLFile|Converts webpage to an xml file|
 |WebDriver|PrintToPDF|Prints the current webpage window to a specified pdf file path|
+|WebDriver|QuerySelector|Finds the first element by the specified css selector value|
+|WebDriver|QuerySelectorAll|Finds all elements that satisfy the specified css selector value|
 |WebDriver|Refresh|Refreshes the current url|
 |WebDriver|ResolvePath|Returns a fully qualified path for the input path|
 |WebDriver|SaveBase64StringToFile|Saves a base 64 encoded string to a file in binary format|
@@ -268,14 +290,14 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebDriver|SelectByValue|Selects a dropdown option element with the specified value attribute|
 |WebDriver|SelectByVisibleText|Selects a dropdown option element with the specified visible text|
-|WebDriver|SendAlert|Sends an alert to the active window.|
-|WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys|
-|WebDriver|SetAlertText|Sends the specified text to the active alert|
+|WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys and chords|
+|WebDriver|SendKeysToOS|Sends a key sequence to the active or specified OS window - see WebKeyboard class for how to send special keys and chords. If timeDelayMS is greater than zero, the keys are sent on a separate thread.|
+|WebDriver|SetAlertText|Sends the specified text to the active prompt alert|
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
 |WebDriver|SetFocus|Scrolls and set the focus to the element|
-|WebDriver|SetFocusNoScroll|Sets the focus to the element without scrolling|
+|WebDriver|SetFocusNoScroll|Sets the focus to the element without scrolling - DEPRECATED|
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
 |WebDriver|SetHightlightFoundElems|Highlights/unhighlights future found element(s) with color|
@@ -287,7 +309,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|StartEdge|Start an Edge driver|
 |WebDriver|StartFirefox|Start a Firefox driver|
 |WebDriver|StartIE|Start an IE mode driver|
-|WebDriver|Submit|Submits a form element|
+|WebDriver|Submit|Submits a form element. If element not specified, then clicks on the active form element|
+|WebDriver|SwitchToAlert|Waits for alert to show and then returns a WebAlert object for further handling|
 |WebDriver|SwitchToDefaultContent|Switches focus to the frame of the main document|
 |WebDriver|SwitchToFrame|Switches focus to the frame element|
 |WebDriver|SwitchToFrameByIndex|Switches focus to the frame indicated by the specified index|
@@ -375,6 +398,7 @@ elem.Click()
 |WebElement|GetTagName|Gets the Tag name of this element|
 |WebElement|GetText|Gets the text of this element - set optional visibleOnly to False to return text whether hidden or not|
 |WebElement|HasAttribute|Returns a boolean indicating if this element has the specified attribute|
+|WebElement|HasFocus|"Returns a boolean indicating if the element has the focus"|
 |WebElement|HasProperty|Returns a boolean indicating if this element has the specified property|
 |WebElement|Highlight|Highlights with color this element|
 |WebElement|IsDisplayed|Returns a boolean indicating if this element is displayed|
@@ -382,6 +406,8 @@ elem.Click()
 |WebElement|IsMultiSelect|Returns a boolean indicating if this element is a multi-select dropdown|
 |WebElement|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
 |WebElement|IsSelected|Returns a boolean indicating if this dropdown option element is selected|
+|WebElement|QuerySelector|Finds the first element by the specified css selector value|
+|WebElement|QuerySelectorAll|Finds all elements that satisfy the specified css selector value|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
 |WebElement|ScrollIntoView|Scrolls to this element|
 |WebElement|ScrollToElement|Scrolls by an XY offset referenced to location of this element|
@@ -425,62 +451,68 @@ driver.FindElement(by.name, "q").SendKeys keySeq
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|WebKeyboard|AddKey|Returns the Add (\ue025) key|
-|WebKeyboard|AltKey|Returns the Alt (\ue00a) key|
-|WebKeyboard|BackspaceKey|Returns the Backspace (\ue003) key|
-|WebKeyboard|CancelKey|Returns the Cancel (\ue001) key|
-|WebKeyboard|ClearKey|Returns the Clear (\ue005) key|
-|WebKeyboard|CommandKey|Returns the Command (\ue03d) key|
-|WebKeyboard|ControlKey|Returns the Control (\ue009) key|
-|WebKeyboard|DecimalKey|Returns the Decimal (\ue028) key|
-|WebKeyboard|DeleteKey|Returns the Delete (\ue017) key|
-|WebKeyboard|DivideKey|Returns the Divide (\ue029) key|
-|WebKeyboard|DownKey|Returns the Down (\ue015) key|
-|WebKeyboard|EndKey|Returns the End (\ue010) key|
-|WebKeyboard|EnterKey|Returns the Enter (\ue007) key|
-|WebKeyboard|EqualsKey|Returns the Equals (\ue019) key|
-|WebKeyboard|EscapeKey|Returns the Escape (\ue00c) key|
-|WebKeyboard|F10Key|Returns the F10 (\ue03a) key|
-|WebKeyboard|F11Key|Returns the F11 (\ue03b) key|
-|WebKeyboard|F12Key|Returns the F12 (\ue03c) key|
-|WebKeyboard|F1Key|Returns the F1 (\ue031) key|
-|WebKeyboard|F2Key|Returns the F2 (\ue032) key|
-|WebKeyboard|F3Key|Returns the F3 (\ue033) key|
-|WebKeyboard|F4Key|Returns the F4 (\ue034) key|
-|WebKeyboard|F5Key|Returns the F5 (\ue035) key|
-|WebKeyboard|F6Key|Returns the F6 (\ue036) key|
-|WebKeyboard|F7Key|Returns the F7 (\ue037) key|
-|WebKeyboard|F8Key|Returns the F8 (\ue038) key|
-|WebKeyboard|F9Key|Returns the F9 (\ue039) key|
-|WebKeyboard|HelpKey|Returns the Help (\ue002) key|
-|WebKeyboard|HomeKey|Returns the Home (\ue011) key|
-|WebKeyboard|InsertKey|Returns the Insert (\ue016) key|
-|WebKeyboard|LeftKey|Returns the Left (\ue012) key|
-|WebKeyboard|MetaKey|Returns the Meta (\ue03d) key|
-|WebKeyboard|MultiplyKey|Returns the Multiply (\ue024) key|
-|WebKeyboard|NullKey|Returns the Null (\ue000) key|
-|WebKeyboard|Numpad0Key|Returns the Numpad 0 (\ue01a) key|
-|WebKeyboard|Numpad1Key|Returns the Numpad 1 (\ue01b) key|
-|WebKeyboard|Numpad2Key|Returns the Numpad 2 (\ue01c) key|
-|WebKeyboard|Numpad3Key|Returns the Numpad 3 (\ue01d) key|
-|WebKeyboard|Numpad4Key|Returns the Numpad 4 (\ue01e) key|
-|WebKeyboard|Numpad5Key|Returns the Numpad 5 (\ue01f) key|
-|WebKeyboard|Numpad6Key|Returns the Numpad 6 (\ue020) key|
-|WebKeyboard|Numpad7Key|Returns the Numpad 7 (\ue021) key|
-|WebKeyboard|Numpad8Key|Returns the Numpad 8 (\ue022) key|
-|WebKeyboard|Numpad9Key|Returns the Numpad 9 (\ue023) key|
-|WebKeyboard|PageDownKey|Returns the PageDown (\ue00f) key|
-|WebKeyboard|PageUpKey|Returns the PageUp (\ue00e) key|
-|WebKeyboard|PauseKey|Returns the Pause (\ue00b) key|
-|WebKeyboard|ReturnKey|Returns the Return (\ue006) key|
-|WebKeyboard|RightKey|Returns the Right (\ue014) key|
-|WebKeyboard|SemicolonKey|Returns the Semicolon (\ue018) key|
-|WebKeyboard|SeparatorKey|Returns the Separator (\ue026) key|
-|WebKeyboard|ShiftKey|Returns the Shift (\ue008) key|
-|WebKeyboard|SpaceKey|Returns the Space (\ue00d) key|
-|WebKeyboard|SubtractKey|Returns the Subtract (\ue027) key|
-|WebKeyboard|TabKey|Returns the Tab (\ue004) key|
-|WebKeyboard|UpKey|Returns the Up (\ue013) key|
+|WebKeyboard|AddKey|Returns the Add (\uE025) key|
+|WebKeyboard|AltKey|Returns the Alt (\uE00a) key|
+|WebKeyboard|AltShiftKeys|Returns the AltShift (\uE00a + \uE008) keys|
+|WebKeyboard|BackspaceKey|Returns the Backspace (\uE003) key|
+|WebKeyboard|CancelKey|Returns the Cancel (\uE001) key|
+|WebKeyboard|Chord|Returns modifier key(s) down, keys to send, modifier key(s) up sequence|
+|WebKeyboard|ClearKey|Returns the Clear (\uE005) key|
+|WebKeyboard|CommandKey|Returns the Command (\uE03d) key|
+|WebKeyboard|ControlKey|Returns the Control (\uE009) key|
+|WebKeyboard|CtrlAltKeys|Returns the CtrlAlt (\uE009 + \uE00a) keys|
+|WebKeyboard|CtrlShiftKeys|Returns the CtrlShift (\uE009 + \uE008) keys|
+|WebKeyboard|DecimalKey|Returns the Decimal (\uE028) key|
+|WebKeyboard|DeleteKey|Returns the Delete (\uE017) key|
+|WebKeyboard|DivideKey|Returns the Divide (\uE029) key|
+|WebKeyboard|DownKey|Returns the Down (\uE015) key|
+|WebKeyboard|EndKey|Returns the End (\uE010) key|
+|WebKeyboard|EnterKey|Returns the Enter (\uE007) key|
+|WebKeyboard|EqualsKey|Returns the Equals (\uE019) key|
+|WebKeyboard|EscapeKey|Returns the Escape (\uE00c) key|
+|WebKeyboard|F10Key|Returns the F10 (\uE03a) key|
+|WebKeyboard|F11Key|Returns the F11 (\uE03b) key|
+|WebKeyboard|F12Key|Returns the F12 (\uE03c) key|
+|WebKeyboard|F1Key|Returns the F1 (\uE031) key|
+|WebKeyboard|F2Key|Returns the F2 (\uE032) key|
+|WebKeyboard|F3Key|Returns the F3 (\uE033) key|
+|WebKeyboard|F4Key|Returns the F4 (\uE034) key|
+|WebKeyboard|F5Key|Returns the F5 (\uE035) key|
+|WebKeyboard|F6Key|Returns the F6 (\uE036) key|
+|WebKeyboard|F7Key|Returns the F7 (\uE037) key|
+|WebKeyboard|F8Key|Returns the F8 (\uE038) key|
+|WebKeyboard|F9Key|Returns the F9 (\uE039) key|
+|WebKeyboard|HelpKey|Returns the Help (\uE002) key|
+|WebKeyboard|HomeKey|Returns the Home (\uE011) key|
+|WebKeyboard|InsertKey|Returns the Insert (\uE016) key|
+|WebKeyboard|LeftKey|Returns the Left (\uE012) key|
+|WebKeyboard|MetaKey|Returns the Meta (\uE03d) key|
+|WebKeyboard|MultiplyKey|Returns the Multiply (\uE024) key|
+|WebKeyboard|NullKey|Returns the Null (\uE000) key|
+|WebKeyboard|Numpad0Key|Returns the Numpad 0 (\uE01a) key|
+|WebKeyboard|Numpad1Key|Returns the Numpad 1 (\uE01b) key|
+|WebKeyboard|Numpad2Key|Returns the Numpad 2 (\uE01c) key|
+|WebKeyboard|Numpad3Key|Returns the Numpad 3 (\uE01d) key|
+|WebKeyboard|Numpad4Key|Returns the Numpad 4 (\uE01e) key|
+|WebKeyboard|Numpad5Key|Returns the Numpad 5 (\uE01f) key|
+|WebKeyboard|Numpad6Key|Returns the Numpad 6 (\uE020) key|
+|WebKeyboard|Numpad7Key|Returns the Numpad 7 (\uE021) key|
+|WebKeyboard|Numpad8Key|Returns the Numpad 8 (\uE022) key|
+|WebKeyboard|Numpad9Key|Returns the Numpad 9 (\uE023) key|
+|WebKeyboard|PageDownKey|Returns the PageDown (\uE00f) key|
+|WebKeyboard|PageUpKey|Returns the PageUp (\uE00e) key|
+|WebKeyboard|PauseKey|Returns the Pause (\uE00b) key|
+|WebKeyboard|Repeat|Returns a string consisting of a sub-string repeated the specified number of times|
+|WebKeyboard|ReturnKey|Returns the Return (\uE006) key|
+|WebKeyboard|RightKey|Returns the Right (\uE014) key|
+|WebKeyboard|SemicolonKey|Returns the Semicolon (\uE018) key|
+|WebKeyboard|SeparatorKey|Returns the Separator (\uE026) key|
+|WebKeyboard|ShiftKey|Returns the Shift (\uE008) key|
+|WebKeyboard|SpaceKey|Returns the Space (\uE00d) key|
+|WebKeyboard|SubtractKey|Returns the Subtract (\uE027) key|
+|WebKeyboard|TabKey|Returns the Tab (\uE004) key|
+|WebKeyboard|UpKey|Returns the Up (\uE013) key|
+|WebKeyboard|ZenkakuHankakuKey|Returns the Command (\uE040) key|
 ***
 ### WebPrintSettings
 This class is used to manage print settings for generating pdf files using PrintToPDF method of the WebDriver class.
