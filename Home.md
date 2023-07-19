@@ -695,7 +695,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-Be aware that the only WebDriver commands that should be executed between the show Alert event (e.g. after Click in the example above) and ```SwitchToAlert.Accept/Dismiss``` are ```Wait```, ```SwitchToAlert.GetAlertText```, and ```SwitchToAlert.SendKeys``` - other commands executed in the time interval while waiting for user response could interfere with Alert interaction.
+Be aware that the only WebDriver commands that should be executed between the show Alert event (e.g. after ```Click``` in the example above) and ```SwitchToAlert.Accept/Dismiss``` are ```Wait```, ```SwitchToAlert.GetAlertText```, and ```SwitchToAlert.SendKeys``` - other commands executed in the time interval while waiting for user response could interfere with Alert interaction.
 
 Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https://bugs.chromium.org/p/chromedriver/issues/detail?id=1120#c11) where sending text to a prompt alert via ```SwitchToAlert.SendKeys``` does not display in the text input field but otherwise does actually receive the key input. The bug has been classified as a "display-only issue". Firefox does not have this problem.
 
