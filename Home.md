@@ -663,3 +663,40 @@ Please note that the path of the active VBA project's host document location [Th
 **OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the associated local drive location, and not to the cloud location.
 
 ***
+### Managing JavaScript Alerts
+
+SeleniumVBA provides functionality for working with the three types of native popup messages offered by JavaScript: "alert", "confirm", and "prompt" alerts:
+
+- The "alert" type consists of a message to the user, and a single "OK" button which the user clicks to acknowledge/dismiss the alert.
+- The "confirm" alert is similar to an "alert", except that the user is presented with two buttons: "accept" and "cancel".
+- The "prompt" alert is similar to a "confirm", except that it also includes a text box for accepting user input. Similar to working with form elements, you can send keys to fill in a response. Pressing the cancel button will not submit any text.
+
+Automated interaction with alerts is facilitated by the WebAlert class which has methods for accepting, dismissing, sending keys, and retrieving the alert message. The WebAlert object is instantiated via the SwitchToAlert method of the WebDriver class. The SwitchToAlert method waits a user-specified maximum amount of time specified by the maxWaitTimeMS argument (default 10 secs) for an expected alert to show, and then returns a WebAlert object for subsequent interaction. The example below shows this process:
+```vba
+Dim driver As New WebDriver
+Dim keys As New WebKeyboard
+    
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "https://the-internet.herokuapp.com/javascript_alerts"
+driver.Wait 1000
+
+'find and then click on an element that throws a prompt-type alert
+driver.FindElement(By.XPath, "//*[@id='content']/div/ul/li[3]/button").Click
+    
+'SwitchToAlert waits up to a user-specified max time (default = 10 secs)
+'for alert to show, and then returns a WebAlert object for interaction
+driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept
+    
+driver.Wait 1000
+    
+driver.CloseBrowser
+driver.Shutdown
+```
+
+Be aware that the only WebDriver commands that should be executed between the show Alert event (e.g. after Click in the example above) and SwitchToAlert.Accept/Dismiss are Wait, SwitchToAlert.GetAlertText, and SwitchToAlert.SendKeys - other commands executed in the time interval while waiting for user response could interfere with Alert interaction.
+
+Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https://bugs.chromium.org/p/chromedriver/issues/detail?id=1120#c11) where sending text to a prompt alert via SwitchToAlert.SendKeys does not display in the text input field but otherwise does actually receive the key input. The bug has been classified as a "display-only issue". Firefox does not have this problem.
+
+***
