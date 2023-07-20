@@ -165,7 +165,7 @@ This class provides the main mechanism to control/automate a browser application
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|WebDriver|AcceptAlert|Accepts the active alert. Specify an optional input text if th alert is of the prompt type.|
+|WebDriver|AcceptAlert|Accepts the active alert. Specify an optional input text if th alert is of the prompt type. DEPRECATED.|
 |WebDriver|ActionChain|Creates an initialized action chain object|
 |WebDriver|Clear|Clears the text field of the element|
 |WebDriver|Click|Clicks the element. If element not specified, then clicks on the active element|
@@ -184,7 +184,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|DeSelectByIndex|Deselects a dropdown option element with the specified index|
 |WebDriver|DeSelectByValue|Deselects the dropdown option element having the specified value attribute|
 |WebDriver|DeSelectByVisibleText|Deselects the dropdown option element having the specified visible text|
-|WebDriver|DismissAlert|Dismisses the active alert|
+|WebDriver|DismissAlert|Dismisses the active alert - DEPRECATED|
 |WebDriver|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebDriver|DragAndDrop|Drags and drops the element to the specified target element|
 |WebDriver|ExecuteCDP|Executes a CDP command and returns a dictionary response. Pass command parameters with either a JSON string or a Dictionary object.|
@@ -213,7 +213,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|FindElementsFromShadowRoot|Finds all elements in the shadow root for a given selector and value|
 |WebDriver|FullScreenWindow|Sets the current window to full screen mode|
 |WebDriver|GetActiveElement|Returns the active element|
-|WebDriver|GetAlertText|Gets the text prompt of the active alert|
+|WebDriver|GetAlertText|Gets the text prompt of the active alert - DEPRECATED|
 |WebDriver|GetAllCookies|Returns the collection of cookies for the current webpage|
 |WebDriver|GetAllSelectedOptions|Returns all selected option elements for the specified dropdown element|
 |WebDriver|GetAriaLabel|Gets the Arial label of the element|
@@ -243,7 +243,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetText|Gets the text of the element - set optional visibleOnly to False to return text whether hidden or not|
 |WebDriver|GetTitle|Gets the active browser window's title|
 |WebDriver|GetUserAgent|Returns the user agent string - must be called after OpenBrowser|
-|WebDriver|GetWindowHandles|Returns all windows' handles as a collection|
+|WebDriver|GetWindowHandles|Returns all windows' handles as a string array|
 |WebDriver|GetWindowRect|Returns a dictionary containing x, y, width, and height in screen pixels of the active window|
 |WebDriver|GoBack|Simulates clicking the back arrow on the browser window|
 |WebDriver|GoForward|Simulates clicking the forward arrow on the browser window|
@@ -251,7 +251,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|HasFocus|"Returns a boolean indicating if the specified element has the focus"|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
-|WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
+|WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present - DEPRECATED|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
 |WebDriver|IsMultiSelect|Returns a boolean indicating if the element is a multi-select dropdown|
@@ -291,8 +291,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SelectByValue|Selects a dropdown option element with the specified value attribute|
 |WebDriver|SelectByVisibleText|Selects a dropdown option element with the specified visible text|
 |WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys and chords|
-|WebDriver|SendKeysToOS|Sends a key sequence to the active or specified OS window - see WebKeyboard class for how to send special keys and chords. If timeDelayMS is greater than zero, the keys are sent on a separate thread.|
-|WebDriver|SetAlertText|Sends the specified text to the active prompt alert|
+|WebDriver|SendKeysToOS|Sends a key sequence to the active or specified OS window - see WebKeyboard class for how to send special keys and chords. This method can optionally run on a delayed separate thread to interact with inline execution-blocking windows|
+|WebDriver|SetAlertText|Sends the specified text to the active prompt alert - DEPRECATED|
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
@@ -418,7 +418,7 @@ elem.Click()
 |WebElement|SendKeys|Sends a key sequence to this element|
 |WebElement|SetAttribute|Sets the attribute of this element|
 |WebElement|SetFocus|Scrolls and set the focus to this element|
-|WebElement|SetFocusNoScroll|Sets the focus to this element without scrolling|
+|WebElement|SetFocusNoScroll|Sets the focus to this element without scrolling - DEPRECATED|
 |WebElement|Submit|Submits a form element|
 |WebElement|SwitchToFrame|Switches to this frame element|
 |WebElement|TableToArray|Returns an array holding the text values from a table or tbody element|
