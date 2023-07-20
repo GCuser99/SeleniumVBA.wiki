@@ -592,7 +592,7 @@ driver.ImplicitWait = 10000 'wait up to 10 secs for subsequent calls to FindElem
 
 driver.NavigateTo "https://www.wikipedia.org/"
     
-keySeq = "Leonardo da VinJci" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
+keySeq = "Leonardo da VinJci" & keys.Repeat(keys.LeftKey, 3) & keys.DeleteKey & keys.ReturnKey
 driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
 In addition to the SetImplicitWait method, the SetScriptTimeout and SetPageLoadTimeout methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
