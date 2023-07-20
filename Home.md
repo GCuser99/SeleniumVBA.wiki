@@ -724,11 +724,8 @@ If running on a separate thread and the window title is not known, then specify 
 The following code example shows how to handle two execution-blocking input boxes that have known titles. For an example of an execution-blocking window of unknown title, see Select Certificate discussion in https://github.com/GCuser99/SeleniumVBA/discussions/84.
 
 ```vba
-Dim driver As SeleniumVBA.WebDriver
-Dim keys As SeleniumVBA.WebKeyboard
-
-Set driver = New WebDriver
-Set keys = New WebKeyboard
+Dim driver As New WebDriver
+Dim keys As New WebKeyboard
 
 driver.StartChrome
 driver.OpenBrowser
