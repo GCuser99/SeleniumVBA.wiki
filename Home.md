@@ -581,7 +581,7 @@ driver.NavigateTo "https://www.wikipedia.org/"
 
 driver.Wait 1000 'pause in-line execution for 1 second
     
-keySeq = "Leonardo da VinJci" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
+keySeq = "Leonardo da VinJci" & keys.Repeat(keys.LeftKey, 3) & keys.DeleteKey & keys.ReturnKey
 driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
 In the example above, the code pauses for 1 second (1000 ms) after navigating to the web page before finding and sending keystrokes to the searchInput element.
