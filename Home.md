@@ -700,3 +700,72 @@ Be aware that the only WebDriver commands that should be executed between the sh
 Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https://bugs.chromium.org/p/chromedriver/issues/detail?id=1120#c11) where sending text to a prompt alert via ```SwitchToAlert.SendKeys``` does not display in the text input field but otherwise does actually receive the key input. The bug has been classified as a "display-only issue". Firefox does not have this problem.
 
 ***
+### Browser-Keyboard Interaction with SendKeys
+
+**The WebKeyboard Class**. This class is a helper utility for automating keyboard-browser interactions. Use in conjunction with the WebDriver object's ```SendKeys``` and ```SendKeysToOS``` methods, and with the ```WebActionChain``` object's key-related methods. The class consists of methods for representing special keys such as “Enter”, “Shift”, and many more. It also contains several functions for easily concatenating multiple key presses, which will be referred to below in a usage context.
+
+**WebDriver’s SendKeys Method**. The ```SendKeys``` method sends a key sequence to the specified element. The key sequence is represented by a concatenated string of individual keyboard keys, which includes special keys on the keyboard.
+
+Talk about focus – also test sendkeys on element that not in the viewport-should focus bring into view?
+
+Modifier keys (Shift, Ctrl, Alt) are considered sticky, i.e. they are interpreted as consisting of a key press down, without immediately being followed by a key press up. If the string contains the special Null key (see the ```NullKey``` method of the ```WebKeyboard``` class), then all previous modifiers used in the string are released.
+
+For a more structured approach to using modifier keys, consider the ```Chord``` method of the ```WebKeyboard``` class. This method allows one to specify a sequence of modifier keys applied to a sequence of non-modifier keys, with explicit release of the modifiers as part of the construct.
+
+Additionally, the ```Repeat``` method of the ```WebKeyboard``` class is useful for building a string consisting of a specified sub-string repeated a specified number of times.
+
+**WebDriver’s SendKeysToOS Method**. ```SendKeysToOS``` can be useful for sending keyboard input to non-browser OS windows, as well as when the standard ```SendKeys``` method does not function with the browser window of interest. If the target window title is known, then specify the (can be partial) title text via the windowTitle argument. For the case where the window title is not known, then the ```SendKeysToOS``` will send to the window that is active at the time the keyboard input is sent.
+
+For inline execution-blocking windows such as "Select Certificate" popup or an MS Office input box, ```SendKeysToOS``` can be launched to run on its own separate thread, with a delay, prior to the command that triggers the target window. This is achieved by setting the ```runOnSeparateThread``` argument to True.
+
+If running on a separate thread, there are two ways of delaying the ```SendKeys``` event until the target window is activated. If the window title is known and has been specified, then set ```waitForWindow``` to True, and specify the ```maxTimeToWaitMS``` to delay input until the window shows. Note that the arguments ```waitForWindow``` and ```maxTimeToWait``` are relevant only in the case where the window title has been specified.
+If running on a separate thread and the window title is not known, then specify an explicit amount of time via the ```timeDelayMS```. Some experimentation may be necessary to get the timing correct for sending key input only after the non-titled window has been activated.
+
+The following code example shows how to handle two execution-blocking input boxes that have known titles. For an example of an execution-blocking window of unknown title, see Select Certificate discussion in https://github.com/GCuser99/SeleniumVBA/discussions/84.
+
+```vba
+Dim driver As SeleniumVBA.WebDriver
+Dim keys As SeleniumVBA.WebKeyboard
+
+Set driver = New WebDriver
+Set keys = New WebKeyboard
+
+driver.StartChrome
+driver.OpenBrowser
+
+'Sends input to the future InputBox(es) via separate thread(s).
+'If windowTitle is not specified, then sends input to active window
+driver.SendKeysToOS _
+    keyString:="Here is my input to InputBox1!" & keys.EnterKey, _
+    windowTitle:="InputBox1 Title", _
+    runOnSeparateThread:=True, _
+    waitForWindow:=True, _
+    maxTimeToWaitMS:=2000, _
+    timeDelayMS:=0
+    
+'just for fun, let's launch another thread looking for a second InputBox
+'but this time we send the escape key to cancel the dialog after keys are sent
+driver.SendKeysToOS _
+    keyString:="Here is my input to InputBox2!" & keys.EscapeKey, _
+    windowTitle:="InputBox2 Title", _
+    runOnSeparateThread:=True, _
+    waitForWindow:=True, _
+    maxTimeToWaitMS:=2000, _
+    timeDelayMS:=0
+
+driver.NavigateTo "https://example.com/"
+driver.Wait 1000
+
+'these InputBox dialogs will block execution flow until they receive input
+'so must send input keys from separate threads
+ThisWorkbook.Activate
+'InputBox2 gets cancelled with escape key, so returns vbNullString
+Debug.Print InputBox("Please enter input keys:", "InputBox2 Title")
+'InputBox1 returns the user input keys
+Debug.Print InputBox("Please enter input keys:", "InputBox1 Title")
+
+driver.Wait 1000
+    
+driver.CloseBrowser
+driver.Shutdown
+```
