@@ -715,6 +715,8 @@ For a more structured approach to using modifier keys, consider the ```Chord``` 
 
 Additionally, the ```Repeat``` method of the ```WebKeyboard``` class is useful for building a string consisting of a specified sub-string repeated a specified number of times.
 
+**WebActionChain's SendKeys Method**. This method functions similarly to the ```SendKeys``` method of the ```WebDriver``` class.
+
 **WebDriver’s SendKeysToOS Method**. ```SendKeysToOS``` can be useful for sending keyboard input to non-browser OS windows, as well as when the standard ```SendKeys``` method does not function with the browser window of interest. If the target window title is known, then specify the (can be partial) title text via the windowTitle argument. For the case where the window title is not known, then the ```SendKeysToOS``` will send to the window that is active at the time the keyboard input is sent.
 
 For inline execution-blocking windows such as "Select Certificate" popup or an MS Office input box, ```SendKeysToOS``` can be launched to run on its own separate thread, with a delay, prior to the command that triggers the target window. This is achieved by setting the ```runOnSeparateThread``` argument to True.
