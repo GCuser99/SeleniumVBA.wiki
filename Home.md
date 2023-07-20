@@ -743,7 +743,7 @@ driver.NavigateTo "https://example.com/"
 driver.Wait 1000
 
 'this InputBox dialog will block execution flow until it receives input
-'so must send input keys from separate thread
+'so must send input keys from separate thread launched earlier
 ThisWorkbook.Activate
 'InputBox1 returns the user input keys
 Debug.Print InputBox("Please enter input keys:", "InputBox1 Title")
