@@ -671,7 +671,7 @@ SeleniumVBA provides functionality for working with the three types of native po
 - The "confirm" alert is similar to an "alert", except that the user is presented with two buttons: "accept" and "cancel".
 - The "prompt" alert is similar to a "confirm", except that it also includes a text box for accepting user input. Similar to working with form elements, you can send keys to fill in a response. Pressing the cancel button will not submit any text.
 
-Automated interaction with alerts is facilitated by the ```WebAlert``` class which has methods for accepting, dismissing, sending keys, and retrieving the alert message. The ```WebAlert``` object is instantiated via the ```SwitchToAlert``` method of the ```WebDriver``` class. The ```SwitchToAlert``` method waits a user-specified maximum amount of time via the ```maxWaitTimeMS``` argument (default 10 secs) for an expected alert to show, and then returns a ```WebAlert``` object for subsequent interaction. The example below shows this process:
+Automated interaction with alerts is facilitated by the ```WebAlert``` class which has methods for accepting the alert, dismissing the alert, sending keys, and retrieving the alert message. The ```WebAlert``` object is instantiated via the ```SwitchToAlert``` method of the ```WebDriver``` class. The ```SwitchToAlert``` method waits a user-specified maximum amount of time via the ```maxWaitTimeMS``` argument (default 10 secs) for an expected alert to show, and then returns a ```WebAlert``` object for subsequent interaction. The example below shows this process:
 ```vba
 Dim driver As New WebDriver
 Dim keys As New WebKeyboard
