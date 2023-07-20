@@ -676,11 +676,12 @@ Automated interaction with alerts is facilitated by the ```WebAlert``` class whi
 Dim driver As New WebDriver
 Dim keys As New WebKeyboard
     
-driver.StartChrome
+driver.StartFirefox
 driver.OpenBrowser
 
+driver.ImplicitWait = 2000
+
 driver.NavigateTo "https://the-internet.herokuapp.com/javascript_alerts"
-driver.Wait 1000
 
 'find and then click on an element that throws a prompt-type alert
 driver.FindElement(By.XPath, "//*[@id='content']/div/ul/li[3]/button").Click
@@ -688,8 +689,8 @@ driver.FindElement(By.XPath, "//*[@id='content']/div/ul/li[3]/button").Click
 'SwitchToAlert waits up to a user-specified max time (default = 10 secs)
 'for alert to show, and then returns a WebAlert object for interaction
 driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept
-    
-driver.Wait 1000
+
+Debug.Print driver.FindElementByID("result").GetText
     
 driver.CloseBrowser
 driver.Shutdown
