@@ -733,7 +733,7 @@ Set keys = New WebKeyboard
 driver.StartChrome
 driver.OpenBrowser
 
-'Sends input to the future InputBox via separate thread(s).
+'Sends input to the future InputBox via separate thread
 driver.SendKeysToOS _
     keyString:="Here is my input to InputBox1!" & keys.EnterKey, _
     windowTitle:="InputBox1 Title", _
