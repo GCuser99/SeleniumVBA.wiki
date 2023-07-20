@@ -733,8 +733,7 @@ Set keys = New WebKeyboard
 driver.StartChrome
 driver.OpenBrowser
 
-'Sends input to the future InputBox(es) via separate thread(s).
-'If windowTitle is not specified, then sends input to active window
+'Sends input to the future InputBox via separate thread(s).
 driver.SendKeysToOS _
     keyString:="Here is my input to InputBox1!" & keys.EnterKey, _
     windowTitle:="InputBox1 Title", _
@@ -743,24 +742,12 @@ driver.SendKeysToOS _
     maxTimeToWaitMS:=2000, _
     timeDelayMS:=0
     
-'just for fun, let's launch another thread looking for a second InputBox
-'but this time we send the escape key to cancel the dialog after keys are sent
-driver.SendKeysToOS _
-    keyString:="Here is my input to InputBox2!" & keys.EscapeKey, _
-    windowTitle:="InputBox2 Title", _
-    runOnSeparateThread:=True, _
-    waitForWindow:=True, _
-    maxTimeToWaitMS:=2000, _
-    timeDelayMS:=0
-
 driver.NavigateTo "https://example.com/"
 driver.Wait 1000
 
-'these InputBox dialogs will block execution flow until they receive input
-'so must send input keys from separate threads
+'this InputBox dialog will block execution flow until it receives input
+'so must send input keys from separate thread
 ThisWorkbook.Activate
-'InputBox2 gets cancelled with escape key, so returns vbNullString
-Debug.Print InputBox("Please enter input keys:", "InputBox2 Title")
 'InputBox1 returns the user input keys
 Debug.Print InputBox("Please enter input keys:", "InputBox1 Title")
 
