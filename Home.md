@@ -713,7 +713,21 @@ Modifier keys (Shift, Ctrl, Alt) are considered sticky, i.e. they are interprete
 
 For a more structured approach to using modifier keys, consider the ```Chord``` method of the ```WebKeyboard``` class. This method allows one to specify a sequence of modifier keys applied to a sequence of non-modifier keys, with explicit release of the modifiers as part of the construct.
 
+```vba
+Dim keys As New WebKeyboard
+...
+'send a Ctrl-a and delete key to clear the input field and then some text to the element
+element.SendKeys keys.Chord(keys.ControlKey, "a") & keys.DeleteKey & "my text"
+```
+
 Additionally, the ```Repeat``` method of the ```WebKeyboard``` class is useful for building a string consisting of a specified sub-string repeated a specified number of times.
+
+```vba
+Dim keys As New WebKeyboard
+...
+'send three tab keys and an enter key to the element
+element.SendKeys keys.Repeat(keys.TabKey, 3) & keys.EnterKey
+```
 
 **WebActionChain's SendKeys Method**. This method functions similarly to the ```SendKeys``` method of the ```WebDriver``` class.
 
