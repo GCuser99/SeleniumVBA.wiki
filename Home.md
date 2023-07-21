@@ -705,7 +705,7 @@ Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https:/
 
 **The WebKeyboard Class**. This class is a helper utility for automating keyboard-browser interactions. Use in conjunction with the WebDriver object's ```SendKeys``` and ```SendKeysToOS``` methods, and with the ```WebActionChain``` object's key-related methods. The class consists of methods for representing special keys such as “Enter”, “Shift”, and many more. It also contains several functions for easily concatenating multiple key presses, which will be referred to below in a usage context.
 
-**WebDriver’s SendKeys Method**. The ```SendKeys``` method sends a key sequence to the specified element. The key sequence is represented by a concatenated string of individual keyboard keys, which includes special keys on the keyboard.
+**WebDriver/WebElement's SendKeys Method**. The ```SendKeys``` method sends a key sequence to the specified element. The key sequence is represented by a concatenated string of individual keyboard keys, which includes special keys on the keyboard.
 
 Talk about focus – also test sendkeys on element that not in the viewport-should focus bring into view?
 
@@ -731,7 +731,7 @@ element.SendKeys keys.Repeat(keys.TabKey, 3) & keys.EnterKey
 
 **WebActionChain's SendKeys Method**. This method functions similarly to the ```SendKeys``` method of the ```WebDriver``` class.
 
-**WebDriver’s SendKeysToOS Method**. ```SendKeysToOS``` can be useful for sending keyboard input to non-browser OS windows, as well as when the standard ```SendKeys``` method does not function with the browser window of interest. If the target window title is known, then specify the (can be partial) title text via the windowTitle argument. For the case where the window title is not known, then the ```SendKeysToOS``` will send to the window that is active at the time the keyboard input is sent.
+**WebDriver SendKeysToOS Method**. ```SendKeysToOS``` can be useful for sending keyboard input to non-browser OS windows, as well as when the standard ```SendKeys``` method does not function with the browser window of interest. If the target window title is known, then specify the (can be partial) title text via the windowTitle argument. For the case where the window title is not known, then the ```SendKeysToOS``` will send to the window that is active at the time the keyboard input is sent.
 
 For inline execution-blocking windows such as "Select Certificate" popup or an MS Office input box, ```SendKeysToOS``` can be launched to run on its own separate thread, with a delay, prior to the command that triggers the target window. This is achieved by setting the ```runOnSeparateThread``` argument to True.
 
