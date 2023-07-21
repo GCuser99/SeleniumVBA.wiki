@@ -19,7 +19,7 @@ Welcome to the SeleniumVBA Wiki! Suggestions and contributions are welcome in [t
 11. [Executing JavaScript Code](https://github.com/GCuser99/SeleniumVBA/wiki#executing-javascript-code)
 12. [File/Folder Path Specification](https://github.com/GCuser99/SeleniumVBA/wiki#filefolder-path-specification)
 13. [Managing JavaScript Alerts](https://github.com/GCuser99/SeleniumVBA/wiki#managing-javascript-alerts)
-14. [Browser-Keyboard Interaction with SendKeys](https://github.com/GCuser99/SeleniumVBA/wiki#browser--keyboard-interaction-with-sendkeys)
+14. [Browser-Keyboard Interaction with SendKeys](https://github.com/GCuser99/SeleniumVBA/wiki#browser-keyboard-interaction-with-sendkeys)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
