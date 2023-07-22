@@ -296,7 +296,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
-|WebDriver|SetFocus|Scrolls and set the focus to the element|
+|WebDriver|SetFocus|Sets the focus to the specified element|
 |WebDriver|SetFocusNoScroll|Sets the focus to the element without scrolling - DEPRECATED|
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
