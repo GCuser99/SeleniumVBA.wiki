@@ -753,7 +753,7 @@ driver.OpenBrowser
 'Sends input to the future InputBox via separate thread
 driver.SendKeysToOS _
     keyString:="Here is my input to InputBox1!" & keys.EnterKey, _
-    windowTitle:="InputBox1 Title", _
+    windowTitle:="InputBox Title", _
     runOnSeparateThread:=True, _
     waitForWindow:=True, _
     maxTimeToWaitMS:=2000, _
@@ -766,7 +766,7 @@ driver.Wait 1000
 'so must send input keys from separate thread launched earlier
 ThisWorkbook.Activate
 'InputBox1 returns the user input keys
-Debug.Print InputBox("Please enter input keys:", "InputBox1 Title")
+Debug.Print InputBox("Please enter input keys:", "InputBox Title")
 
 driver.Wait 1000
     
