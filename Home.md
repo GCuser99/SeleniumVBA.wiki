@@ -741,7 +741,7 @@ If running on a separate thread, there are two ways of delaying the ```SendKeys`
 
 If running on a separate thread and the window title is not known, then specify an explicit amount of time via the ```timeDelayMS```. Some experimentation may be necessary to get the timing correct for sending key input only after the non-titled window has been activated.
 
-The following code example shows how to handle two execution-blocking input boxes that have known titles. For an example of an execution-blocking window of unknown title, see the [Select Certificate discussion](https://github.com/GCuser99/SeleniumVBA/discussions/84).
+The following code example shows how to handle an execution-blocking input box that has a known title. For an example of an execution-blocking window of unknown title, see the [Select Certificate discussion](https://github.com/GCuser99/SeleniumVBA/discussions/84).
 
 ```vba
 Dim driver As New WebDriver
