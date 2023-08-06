@@ -826,7 +826,7 @@ Debug.Print driver.GetTitle 'prints "New Window"
 
 driver.ShutDown
 ```
-However, SeleniumVBA offers the following more object-oriented and direct approaches to accomplish the same. Below is a more object-oriented approach by enumerating the WebWindows collection:
+However, SeleniumVBA offers the following more object-oriented and direct approaches to accomplish the same. Below is a more object-oriented approach by enumerating the ```WebWindows``` object:
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
