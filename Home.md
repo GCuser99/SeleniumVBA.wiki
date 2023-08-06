@@ -816,6 +816,7 @@ Set allHandles = driver.Windows.Handles
 For i = 1 To allHandles.Count
     If allHandles(i) <> mainHandle Then
         childHandle = allHandles(i)
+        Exit For
     End If
 Next i
     
