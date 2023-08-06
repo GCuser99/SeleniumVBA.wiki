@@ -787,7 +787,7 @@ Aside from the non-object-oriented inconvenience of using handles to reference w
 - The window handles collection is not guaranteed to be in the order in which the associated windows were opened.
 - When a window is closed, there is no window that is considered active without explicitly activating one.
 
-To get around the first two issues listed above, [Selenium recommends the work-around](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) demonstrated in the following:
+** Switching windows or tabs.** To get around the first two issues listed above, [Selenium recommends the work-around](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) demonstrated in the following:
 ```vba
 Dim driver As New WebDriver
 Dim mainHandle As String
