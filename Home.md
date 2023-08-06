@@ -925,7 +925,7 @@ driver.NavigateTo "http://the-internet.herokuapp.com/windows"
 'get the current active window
 Set win1 = driver.ActiveWindow
 
-'open a new Window-type window
+'open and activate a new Window-type window
 Set win2 = driver.Windows.SwitchToNew(windowType:=svbaWindow)
 'Set win2 = driver.Windows.SwitchToNew(windowType:=svbaTab) 'for Tab-type window
 
