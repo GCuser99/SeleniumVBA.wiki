@@ -826,7 +826,7 @@ Debug.Print driver.GetTitle 'prints "New Window"
 
 driver.ShutDown
 ```
-However, SeleniumVBA offers the more object-oriented and direct approaches to accomplish the same:
+However, SeleniumVBA offers the following more object-oriented and direct approaches to accomplish the same:
 ```vba
 ```
 
