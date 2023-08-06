@@ -967,7 +967,7 @@ winBounds("height") = winBounds("height") / 2
 Set driver.ActiveWindow.Bounds = winBounds
 
 'these short-cut methods can be used to do above as well
-'driver.ActiveWindow.SetSize height:=rect("height") / 2
+'driver.ActiveWindow.SetSize height:=winBounds("height") / 2
 'driver.ActiveWindow.SetPosition y:=200
 
 'get the modified bounds dictionary object
