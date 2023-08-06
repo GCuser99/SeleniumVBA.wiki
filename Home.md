@@ -775,8 +775,8 @@ driver.Shutdown
 ```
 
 ***
-### Managing Windows (In progress)
-SeleniumVBA exposes the WebWindow and WebWindows classes for managing multiple browser windows and/or tabs, without the need for using window handles.
+### Managing Windows (Work in progress)
+SeleniumVBA exposes the ```WebWindow``` and ```WebWindows``` classes for managing multiple browser windows and/or tabs, without the need for using window handles.
 
 A ```WebWindow``` object is useful for determining the window’s activation status, activating the window, setting position and size of the window, retrieving the window’s title and handle, and closing the window. To instantiate a ```WebWindow``` object, use the ```ActiveWindow``` method of the ```WebDriver``` class to return the active ```WebWindow``` object, or one of the several methods available in the ```WebWindows``` class (see below).
 
