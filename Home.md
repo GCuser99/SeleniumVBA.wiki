@@ -938,5 +938,42 @@ driver.Shutdown
 ```
 **Modifying a Window's Bounds or State.** The ```WebWindow``` class has methods/properties to modify the size, position, and visibility state of an open window. The following example maximizes a window, and then reduces its height by 50%.
 ```vba
+Dim driver As New WebDriver
+Dim winBounds As Dictionary
 
+driver.StartEdge
+driver.OpenBrowser
+
+driver.NavigateTo "https://www.wikipedia.org/"
+
+'get the current bounds dictionary object
+Set winBounds = driver.ActiveWindow.Bounds
+
+Debug.Print "current window position/size", winBounds("x"), winBounds("y"), winBounds("width"), winBounds("height")
+
+'maximize the window state
+driver.ActiveWindow.Maximize
+
+'get the maximized bounds dictionary object
+Set winBounds = driver.ActiveWindow.Bounds
+
+Debug.Print "maximized window position/size", winBounds("x"), winBounds("y"), winBounds("width"), winBounds("height")
+
+'modify the position and size
+winBounds("y") = 200
+winBounds("height") = winBounds("height") / 2
+
+'set the new window bounds
+Set driver.ActiveWindow.Bounds = winBounds
+
+'get the modified bounds dictionary object
+Set winBounds = driver.ActiveWindow.Bounds
+
+'these short-cut methods can be used to do above as well
+'driver.ActiveWindow.SetSize height:=rect("height") / 2
+'driver.ActiveWindow.SetPosition y:=200
+
+Debug.Print "modified window position/size", winBounds("x"), winBounds("y"), winBounds("width"), winBounds("height")
+
+driver.Shutdown
 ```
