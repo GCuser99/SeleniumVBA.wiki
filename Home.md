@@ -906,3 +906,32 @@ Debug.Print driver.GetTitle 'prints "New Window"
 
 driver.Shutdown
 ```
+***Closing a Tab or Window.*** As mentioned above, the [Selenium documentation states](https://www.selenium.dev/documentation/webdriver/interactions/windows/#closing-a-window-or-tab) that after closing a window, the user must explicitly switch to another window, even if there is only one window remaining. However, in SeleniumVBA's implementation, closing a window through the SeleniumVBA object model will automatically activate the previously active window, or the only remaining window if the previously active window is indeterminant.
+```vba
+Dim driver As New WebDriver
+Dim mainWindow As WebWindow
+dim childWindow as WebWindow
+
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "http://the-internet.herokuapp.com/windows"
+
+'get the current active window
+Set mainWindow = driver.ActiveWindow
+
+'spawn a new window
+driver.FindElementByCssSelector("#content > div > a").Click
+
+'note here that main window is still the active one from Selenium's perspective!!
+Debug.Print driver.GetTitle 'prints "The Internet"
+
+Set childWindow = driver.Windows.SwitchToNext
+Debug.Print driver.GetTitle 'prints "New Window"
+
+childWindow.CloseIt 'this automatically activates the mainWindow upon close
+
+Debug.Print driver.GetTitle 'prints "The Internet"
+
+driver.Shutdown
+```
