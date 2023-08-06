@@ -901,6 +901,7 @@ driver.FindElementByCssSelector("#content > div > a").Click
 'note here that main window is still the active one from Selenium's perspective!!
 Debug.Print driver.GetTitle 'prints "The Internet"
 
+'switch to the next open window in the collection AFTER the current active window
 Set childWindow = driver.Windows.SwitchToNext
 Debug.Print driver.GetTitle 'prints "New Window"
 
