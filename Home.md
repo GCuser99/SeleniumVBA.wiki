@@ -936,3 +936,7 @@ Debug.Print driver.GetTitle 'prints "The Internet"
 
 driver.Shutdown
 ```
+**Modifying a Window's Bounds or State.** The ```WebWindow``` class has methods/properties to modify the size, position, and visibility state of an open window. The following example maximizes a window, and then reduces its height by 50%.
+```vba
+
+```
