@@ -877,7 +877,7 @@ driver.FindElementByCssSelector("#content > div > a").Click
 Debug.Print driver.GetTitle 'prints "The Internet"
 
 Set childWindow = driver.Windows.SwitchToByTitle("New Window")
-Debug.Print childWindow.Title 'prints "New Window"
+Debug.Print driver.GetTitle 'prints "New Window"
 
 driver.Shutdown
 ```
@@ -902,7 +902,7 @@ driver.FindElementByCssSelector("#content > div > a").Click
 Debug.Print driver.GetTitle 'prints "The Internet"
 
 Set childWindow = driver.Windows.SwitchToNext
-Debug.Print childWindow.Title 'prints "New Window"
+Debug.Print driver.GetTitle 'prints "New Window"
 
 driver.Shutdown
 ```
