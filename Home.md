@@ -773,3 +773,83 @@ driver.Wait 1000
 driver.CloseBrowser
 driver.Shutdown
 ```
+
+***
+### Managing Windows
+SeleniumVBA exposes the WebWindow and WebWindows classes for managing multiple browser windows and/or tabs, without the need for using window handles.
+
+A ```WebWindow``` object is useful for determining the window’s activation status, activating the window, setting position and size of the window, retrieving the window’s title and handle, and closing the window. To instantiate a ```WebWindow``` object, use the ```ActiveWindow``` method of the ```WebDriver``` class to return the active ```WebWindow``` object, or one of the several methods available in the ```WebWindows``` class (see below).
+
+The ```Windows``` method of the WebDriver class returns the ```WebWindows``` object, which is a collection of open browser ```WebWindow``` objects. The ```WebWindows``` object is useful for enumerating the collection of ```WebWindow``` objects, opening a new window, switching to a window by its title or ordinal position, and returning the active ```WebWindow``` object.
+
+Aside from the non-object-oriented inconvenience of using handles to reference windows, Selenium has several short-comings with respect to windows management that SeleniumVBA addresses:
+- If a window is spawned by clicking an HTML link or executing JavaScript, Selenium has no way of knowing which window the operating system considers active.
+- The window handles collection is not guaranteed to be in the order in which the associated windows were opened.
+- When a window is closed, there is no window that is considered active without explicitly activating one.
+
+To get around the first two issues listed above, [Selenium recommends the work-around](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) demonstrated in the following:
+```vba
+Dim driver As New WebDriver
+Dim mainHandle As String
+Dim allHandles As Collection
+Dim childHandle As String
+Dim i As Long
+    
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "http://the-internet.herokuapp.com/windows"
+    
+'get the handle to the current active window
+mainHandle = driver.ActiveWindow.Handle
+    
+'spawn new window
+driver.FindElementByCssSelector("#content > div > a").Click
+    
+'note here that main window is still the active one from Selenium's perspective!!
+Debug.Print driver.GetTitle 'prints "The Internet"
+    
+'now get the collection of all open window handles
+Set allHandles = driver.Windows.Handles
+    
+'find the child window's handle by elimination
+For i = 1 To allHandles.Count
+    If allHandles(i) <> mainHandle Then
+        childHandle = allHandles(i)
+    End If
+Next i
+    
+'activate the child window and print title
+driver.Windows(childHandle).Activate
+Debug.Print driver.GetTitle 'prints "New Window"
+
+driver.ShutDown
+```
+However, SeleniumVBA offers the more object-oriented and direct approaches to accomplish the same:
+```vba
+```
+
+
+Clicking a link which opens in a new window will focus the new window or tab on screen, but the Selenium WebDriver will not know which window the Operating System considers active. To work with the new window you will need to switch to it. Selenium documentation states that if you have only two tabs or windows open, and you know which window you start with, by the process of elimination you can loop over both windows or tabs that WebDriver can see, and switch to the one which is not the original, as in the following example from the above documentation:
+Creates a new window (or) tab and will focus the new window or tab on screen. You don’t need to switch to work with the new window (or) tab. If you have more than two windows (or) tabs opened other than the new window, you can loop over both windows or tabs that WebDriver can see, and switch to the one which is not the original.
+When you are finished with a window or tab and it is not the last window or tab open in your browser, you should close it and switch back to the window you were using previously. Assuming you followed the code sample in the previous section you will have the previous window handle stored in a variable. Put this together and you will get:
+Forgetting to switch back to another window handle after closing a window will leave WebDriver executing on the now closed page, and will trigger a No Such Window Exception. You must switch back to a valid window handle in order to continue execution.
+SwitchToByTitle, if the windows can be differentiated by title, is the most reliable way to activate windows.
+
+    'the code below solves the following issue concerning the requirement to switch window after closing:
+    'see https://www.selenium.dev/documentation/webdriver/interactions/windows/#closing-a-window-or-tab
+    '
+    'should we save previous active window handle on activate so that if it's closed
+    'we have a better target to activate?? Yes, that way we do not have to do adjacent window stuff
+    'before the activate event:
+    'check if there is an window active, if so save its handle in previousActiveHandle for this to-be-activated window
+    'if this is the current active window, then do not overwrite the previously saved one (maybe user inadvertantly activated more than once)
+    'if no currently active window, then there was a closed window from another means - do not overwrite previousActiveHandle
+    'if previousActiveHandle is blank, then should we choose an adjacent window here, or on close (I think close)
+    
+    
+    'It automatically switches to an adjacent window in the handles collection
+    'Note it is still prudent to explicitly switch the window to the desired target
+    'but in the case of only having two windows, this makes perfect sense
+
+
