@@ -910,7 +910,7 @@ Debug.Print childWindow.Title 'prints "New Window"
 driver.Shutdown
 ```
 
-**Opening a New Tab or Window.** Opening a new window with SeleniumVBA can be performed using the ```SwitchToNew``` method of the WebWindows class, while specifying the type of window ("window" or "tab").
+**Opening a New Tab or Window.** Opening a new window with SeleniumVBA can be performed using the ```SwitchToNew``` method of the WebWindows class, while specifying the type of window ("window" or "tab") to open.
 ```vba
 Dim driver As New WebDriver
 Dim win1 As WebWindow
