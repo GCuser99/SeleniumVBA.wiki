@@ -846,7 +846,7 @@ driver.FindElementByCssSelector("#content > div > a").Click
 'note here that main window is still the active one from Selenium's perspective!!
 Debug.Print driver.GetTitle 'prints "The Internet"
 
-'find the child window and then print its title
+'find and activate the child window and then print its title
 For Each window In driver.Windows
     If window.IsNotSameAs(mainWindow) Then 
         Debug.Print window.Activate.Title 'prints "New Window"
@@ -878,6 +878,7 @@ Debug.Print driver.GetTitle 'prints "The Internet"
 
 Set childWindow = driver.Windows.SwitchToByTitle("New Window")
 Debug.Print driver.GetTitle 'prints "New Window"
+Debug.Print childWindow.Title 'prints "New Window"
 
 driver.Shutdown
 ```
@@ -904,6 +905,7 @@ Debug.Print driver.GetTitle 'prints "The Internet"
 'switch to the next open window in the collection AFTER the current active window
 Set childWindow = driver.Windows.SwitchToNext
 Debug.Print driver.GetTitle 'prints "New Window"
+Debug.Print childWindow.Title 'prints "New Window"
 
 driver.Shutdown
 ```
@@ -933,6 +935,7 @@ Debug.Print driver.GetTitle 'prints "New Window"
 childWindow.CloseIt 'this automatically activates the mainWindow upon close
 
 Debug.Print driver.GetTitle 'prints "The Internet"
+Debug.Print mainWindow.Title 'prints "The Internet"
 
 driver.Shutdown
 ```
