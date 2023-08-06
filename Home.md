@@ -826,8 +826,83 @@ Debug.Print driver.GetTitle 'prints "New Window"
 
 driver.ShutDown
 ```
-However, SeleniumVBA offers the following more object-oriented and direct approaches to accomplish the same:
+However, SeleniumVBA offers the following more object-oriented and direct approaches to accomplish the same. Below is a more object-oriented approach by enumerating the WebWindows collection:
 ```vba
+Dim driver As New WebDriver
+Dim mainWindow As WebWindow
+Dim window As WebWindow
+
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "http://the-internet.herokuapp.com/windows"
+
+'get the current active window
+Set mainWindow = driver.ActiveWindow
+
+'spawn a new window
+driver.FindElementByCssSelector("#content > div > a").Click
+
+'note here that main window is still the active one from Selenium's perspective!!
+Debug.Print driver.GetTitle 'prints "The Internet"
+
+'find the child window and then print its title
+For Each window In driver.Windows
+    If window.IsNotSameAs(mainWindow) Then 
+        Debug.Print window.Activate.Title 'prints "New Window"
+        Exit For
+    End If
+Next window
+
+driver.Shutdown
 ```
+If the windows can be differentiated by their titles, then the following more direct approach using the ```SwitchToByTitle``` method is recommended:
+```vba
+Dim driver As New WebDriver
+Dim mainWindow As WebWindow
+dim childWindow as WebWindow
 
+driver.StartChrome
+driver.OpenBrowser
 
+driver.NavigateTo "http://the-internet.herokuapp.com/windows"
+
+'get the current active window
+Set mainWindow = driver.ActiveWindow
+
+'spawn a new window
+driver.FindElementByCssSelector("#content > div > a").Click
+
+'note here that main window is still the active one from Selenium's perspective!!
+Debug.Print driver.GetTitle 'prints "The Internet"
+
+Set childWindow = driver.Windows.SwitchToByTitle("New Window")
+Debug.Print childWindow.Title 'prints "New Window"
+
+driver.Shutdown
+```
+And lastly, if window titles are not unique, then the ```SwitchToNext``` method will return the next window after the active window:
+```vba
+Dim driver As New WebDriver
+Dim mainWindow As WebWindow
+dim childWindow as WebWindow
+
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "http://the-internet.herokuapp.com/windows"
+
+'get the current active window
+Set mainWindow = driver.ActiveWindow
+
+'spawn a new window
+driver.FindElementByCssSelector("#content > div > a").Click
+
+'note here that main window is still the active one from Selenium's perspective!!
+Debug.Print driver.GetTitle 'prints "The Internet"
+
+Set childWindow = driver.Windows.SwitchToNext
+Debug.Print childWindow.Title 'prints "New Window"
+
+driver.Shutdown
+```
