@@ -909,6 +909,34 @@ Debug.Print childWindow.Title 'prints "New Window"
 
 driver.Shutdown
 ```
+
+**Opening a New Tab or Window.** Opening a new window with SeleniumVBA can be performed using the ```SwitchToNew``` method of the WebWindows class, while specifying the type of window ("window" or "tab").
+```vba
+Dim driver As New WebDriver
+Dim win1 As WebWindow
+Dim win2 As WebWindow
+Dim i As Long
+
+driver.StartChrome
+driver.OpenBrowser
+
+driver.NavigateTo "http://the-internet.herokuapp.com/windows"
+
+'get the current active window
+Set win1 = driver.ActiveWindow
+
+'open a new window-type window
+Set win2 = driver.Windows.SwitchToNew(windowType:=svbaWindow)
+
+driver.NavigateTo "http://google.com"
+
+For i = 1 To 5
+    Debug.Print win1.Activate.Title
+    Debug.Print win2.Activate.Title
+Next i
+
+driver.Shutdown
+```
 **Closing a Tab or Window.** As mentioned above, the [Selenium documentation states](https://www.selenium.dev/documentation/webdriver/interactions/windows/#closing-a-window-or-tab) that after closing a window, the user must explicitly switch to another window, even if there is only one window remaining. However, in SeleniumVBA's implementation, closing a window through the SeleniumVBA object model will automatically activate the previously active window, or the only remaining open window if only one exists.
 ```vba
 Dim driver As New WebDriver
