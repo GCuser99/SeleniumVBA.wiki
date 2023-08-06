@@ -782,7 +782,7 @@ A ```WebWindow``` object is useful for determining the window’s activation sta
 
 The ```Windows``` method of the ```WebDriver``` class returns the ```WebWindows``` object, which is a collection of open browser ```WebWindow``` objects. The ```WebWindows``` object is useful for enumerating the collection of ```WebWindow``` objects, opening a new window, switching to a window by its title or ordinal position, and returning the active ```WebWindow``` object.
 
-Aside from the non-object-oriented inconvenience of using handles to reference windows, Selenium has several short-comings with respect to windows management that SeleniumVBA addresses:
+Aside from the non-object-oriented inconvenience of using handles to reference windows, Selenium has several other short-comings with respect to windows management that SeleniumVBA addresses:
 - If a window is spawned by clicking an HTML link or executing JavaScript, Selenium has no way of knowing which window the operating system considers active.
 - The window handles collection is not guaranteed to be in the order in which the associated windows were opened.
 - When a window is closed, there is no window that is considered active without explicitly activating one.
