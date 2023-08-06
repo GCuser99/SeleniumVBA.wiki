@@ -856,7 +856,7 @@ Next window
 
 driver.Shutdown
 ```
-If the windows can be differentiated by their titles, then the following more direct approach using the ```SwitchToByTitle``` method is recommended:
+If the open windows can be differentiated by their titles, then the following more direct approach using the ```SwitchToByTitle``` method is recommended:
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
