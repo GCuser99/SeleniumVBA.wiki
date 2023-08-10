@@ -167,10 +167,11 @@ This class provides the main mechanism to control/automate a browser application
 | ---------------- | ------------- | ------------- |
 |WebDriver|AcceptAlert|Accepts the active alert. Specify an optional input text if th alert is of the prompt type. DEPRECATED.|
 |WebDriver|ActionChain|Creates an initialized action chain object|
+|WebDriver|ActiveWindow|Returns the active WebWindow object|
 |WebDriver|Clear|Clears the text field of the element|
 |WebDriver|Click|Clicks the element. If element not specified, then clicks on the active element|
 |WebDriver|CloseBrowser|Closes browser without terminating driver instance|
-|WebDriver|CloseWindow|Closes the window of the specified index or handle string - if no window is specified, then the active window is closed|
+|WebDriver|CloseWindow|Closes the window of the specified index or handle string - if no window is specified, then the active window is closed - DEPRECATED|
 |WebDriver|CommandWindowStyle|Set the driver command window display mode - defaults to vbHide|
 |WebDriver|CreateCapabilities|Creates a capabilities object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateCookies|Creates a cookies object - must be performed after initializing the driver using one of the Start* methods|
@@ -211,7 +212,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|FindElementsByTagName|Finds all elements that satisfy the specified tag name value|
 |WebDriver|FindElementsByXPath|Finds all elements that satisfy the specified xpath query value|
 |WebDriver|FindElementsFromShadowRoot|Finds all elements in the shadow root for a given selector and value|
-|WebDriver|FullScreenWindow|Sets the current window to full screen mode|
+|WebDriver|FullScreenWindow|Sets the current window to full screen mode - DEPRECATED|
 |WebDriver|GetActiveElement|Returns the active element|
 |WebDriver|GetAlertText|Gets the text prompt of the active alert - DEPRECATED|
 |WebDriver|GetAllCookies|Returns the collection of cookies for the current webpage|
@@ -225,7 +226,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCSSProperty|Gets the specified CSS property of the element|
 |WebDriver|GetCurrentFrameName|Returns the name of the active frame|
 |WebDriver|GetCurrentURL|Returns the current url string|
-|WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string|
+|WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string - DEPRECATED|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
 |WebDriver|GetElementId|Returns the Id string of the specified element object - useful for testing purposes|
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
@@ -241,14 +242,14 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetShadowRoot|Gets the shadow root hosted by the element|
 |WebDriver|GetTagName|Gets the tag name of the element|
 |WebDriver|GetText|Gets the text of the element - set optional visibleOnly to False to return text whether hidden or not|
-|WebDriver|GetTitle|Gets the active browser window's title|
+|WebDriver|GetTitle|Gets the active browser window's title - DEPRECATED|
 |WebDriver|GetUserAgent|Returns the user agent string - must be called after OpenBrowser|
-|WebDriver|GetWindowHandles|Returns all windows' handles as a string array|
-|WebDriver|GetWindowRect|Returns a dictionary containing x, y, width, and height in screen pixels of the active window|
+|WebDriver|GetWindowHandles|Returns all windows' handles as a string array - DEPRECATED|
+|WebDriver|GetWindowRect|Returns a dictionary containing x, y, width, and height in screen pixels of the active window - DEPRECATED|
 |WebDriver|GoBack|Simulates clicking the back arrow on the browser window|
 |WebDriver|GoForward|Simulates clicking the forward arrow on the browser window|
 |WebDriver|HasAttribute|Returns a boolean indicating if the element has the specified attribute|
-|WebDriver|HasFocus|"Returns a boolean indicating if the specified element has the focus"|
+|WebDriver|HasFocus|Returns a boolean indicating if the specified element has the focus|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present - DEPRECATED|
@@ -258,8 +259,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|IsPageFound|Checks if the current url is equal to the specified url|
 |WebDriver|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
-|WebDriver|MaximizeWindow|Maximize the active window|
-|WebDriver|MinimizeWindow|Minimize the active window|
+|WebDriver|MaximizeWindow|Maximize the active window - DEPRECATED|
+|WebDriver|MinimizeWindow|Minimize the active window - DEPRECATED|
 |WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
 |WebDriver|OpenBrowser|Opens browser instance with specified capabilities|
@@ -301,9 +302,9 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
 |WebDriver|SetHightlightFoundElems|Highlights/unhighlights future found element(s) with color|
-|WebDriver|SetWindowPosition|Sets the position in screen pixels for the active window|
-|WebDriver|SetWindowRect|Sets the position and size in screen pixels for the active window|
-|WebDriver|SetWindowSize|Sets the size in screen pixels for the active window|
+|WebDriver|SetWindowPosition|Sets the position in screen pixels for the active window - DEPRECATED|
+|WebDriver|SetWindowRect|Sets the position and size in screen pixels for the active window - DEPRECATED|
+|WebDriver|SetWindowSize|Sets the size in screen pixels for the active window - DEPRECATED|
 |WebDriver|Shutdown|Shuts down all driver instances attached to this driver's port|
 |WebDriver|StartChrome|Start a Chrome driver|
 |WebDriver|StartEdge|Start an Edge driver|
@@ -314,15 +315,16 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SwitchToDefaultContent|Switches focus to the frame of the main document|
 |WebDriver|SwitchToFrame|Switches focus to the frame element|
 |WebDriver|SwitchToFrameByIndex|Switches focus to the frame indicated by the specified index|
-|WebDriver|SwitchToNewWindow|Opens and activates a new window of the specified type|
+|WebDriver|SwitchToNewWindow|Opens and activates a new window of the specified type - DEPRECATED|
 |WebDriver|SwitchToParentFrame|Switches focus to the active frame's parent|
-|WebDriver|SwitchToWindow|Activates the window of the specified index or handle string|
+|WebDriver|SwitchToWindow|Activates the window of the specified index or handle string - DEPRECATED|
 |WebDriver|TableToArray|Returns an array holding the text values from a table or tbody element|
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
 |WebDriver|WaitForDownload|Waits until file is finished downloading|
 |WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
 |WebDriver|WaitUntilReady|Waits until element is interactable (displayed)|
+|WebDriver|Windows|Returns the WebWindows object for managing the collection of all open WebWindow objects|
 ***
 ### WebDriverManager
 This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. With SeleniumVBA, the version alignment is handled automatically, in the background. When the user starts the SeleniumVBA WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
@@ -348,7 +350,7 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 This class provides a mechanism to represent webpage HTML elements as objects and perform various actions on the related elements. Example usage: 
 ```vba
 Dim elem As  New WebElement
-…
+ 
 Set elem  = driver.FindElement (by.Name, "Jose")
 elem.Click()
 ```
@@ -459,8 +461,9 @@ driver.FindElement(by.name, "q").SendKeys keySeq
 |WebKeyboard|Chord|Returns modifier key(s) down, keys to send, modifier key(s) up sequence|
 |WebKeyboard|ClearKey|Returns the Clear (\uE005) key|
 |WebKeyboard|CommandKey|Returns the Command (\uE03d) key|
-|WebKeyboard|ControlKey|Returns the Control (\uE009) key|
+|WebKeyboard|ControlKey|Returns the Control (\uE009) key - DEPRECATED|
 |WebKeyboard|CtrlAltKeys|Returns the CtrlAlt (\uE009 + \uE00a) keys|
+|WebKeyboard|CtrlKey|Returns the Ctrl (\uE009) key|
 |WebKeyboard|CtrlShiftKeys|Returns the CtrlShift (\uE009 + \uE008) keys|
 |WebKeyboard|DecimalKey|Returns the Decimal (\uE028) key|
 |WebKeyboard|DeleteKey|Returns the Delete (\uE017) key|
@@ -488,7 +491,7 @@ driver.FindElement(by.name, "q").SendKeys keySeq
 |WebKeyboard|LeftKey|Returns the Left (\uE012) key|
 |WebKeyboard|MetaKey|Returns the Meta (\uE03d) key|
 |WebKeyboard|MultiplyKey|Returns the Multiply (\uE024) key|
-|WebKeyboard|NullKey|Returns the Null (\uE000) key|
+|WebKeyboard|NullKey|Returns the Null (\uE000) key - triggers all previous modifiers used in the string to be released|
 |WebKeyboard|Numpad0Key|Returns the Numpad 0 (\uE01a) key|
 |WebKeyboard|Numpad1Key|Returns the Numpad 1 (\uE01b) key|
 |WebKeyboard|Numpad2Key|Returns the Numpad 2 (\uE01c) key|
@@ -543,3 +546,38 @@ Set element = driver.FindElement(By.ID, "shadow_host").GetShadowRoot.FindElement
 | ---------------- | ------------- | ------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
+***
+### WebWindow
+This class is used to manage window properties. Can be instantiated using ActiveWindow of the WebDriver class, or through the WebWindows class.
+ 
+| Class  | Method/Property |Description|
+| ---------------- | ------------- | ------------- |
+|WebWindow|Activate|Activates this window|
+|WebWindow|Bounds|Returns a dictionary object containing x, y, width, and height of this window in screen pixels|
+|WebWindow|Bounds|Sets this window's x, y, width, and height in screen pixels from the specified dictionary object|
+|WebWindow|CloseIt|Closes this window|
+|WebWindow|FullScreen|Sets this window to full screen mode|
+|WebWindow|Handle|Returns this window's internal handle string|
+|WebWindow|IsActive|Returns a boolean value indicating whether this window is the active window|
+|WebWindow|IsNotSameAs|Returns boolean indicating whether the specified window is not the same as this window|
+|WebWindow|IsSameAs|Returns boolean indicating whether the specified window is same as this window|
+|WebWindow|Maximize|Maximize this window|
+|WebWindow|Minimize|Minimize this window|
+|WebWindow|SetPosition|Sets the position for this window in screen pixels|
+|WebWindow|SetSize|Sets the size for this window in screen pixels|
+|WebWindow|Title|Gets this window's browser title|
+***
+### WebWindows
+This class is used to manage a collection of WebWindow objects. It must be instantiated using WebDriver's Windows method.
+ 
+| Class  | Method/Property |Description|
+| ---------------- | ------------- | ------------- |
+|WebWindows|Active|Returns the active window object|
+|WebWindows|Count|Returns the number of wins in the collection|
+|WebWindows|Handles|Returns the collection of open window handles|
+|WebWindows|Item|Returns the window associated with the provided index or handle|
+|WebWindows|Refresh|Refreshes the windows collection with all currently open windows|
+|WebWindows|SwitchToByTitle|Activates and returns the first window found after the active window with the specified (partial) window title text|
+|WebWindows|SwitchToNew|Opens and activates a new window of the specified type|
+|WebWindows|SwitchToNext|Returns the first window found after the active one in the open windows collection|
+|WebWindows|Titles|Returns the collection of open window titles|
