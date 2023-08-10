@@ -553,8 +553,7 @@ This class is used to manage window properties. Can be instantiated using Active
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
 |WebWindow|Activate|Activates this window|
-|WebWindow|Bounds|Returns a dictionary object containing x, y, width, and height of this window in screen pixels|
-|WebWindow|Bounds|Sets this window's x, y, width, and height in screen pixels from the specified dictionary object|
+|WebWindow|Bounds|Sets/Returns a dictionary object specifying the x, y, width, and height of this window in screen pixels|
 |WebWindow|CloseIt|Closes this window|
 |WebWindow|FullScreen|Sets this window to full screen mode|
 |WebWindow|Handle|Returns this window's internal handle string|
@@ -573,11 +572,11 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
 |WebWindows|Active|Returns the active window object|
-|WebWindows|Count|Returns the number of wins in the collection|
+|WebWindows|Count|Returns the number of windows in the collection|
 |WebWindows|Handles|Returns the collection of open window handles|
 |WebWindows|Item|Returns the window associated with the provided index or handle|
 |WebWindows|Refresh|Refreshes the windows collection with all currently open windows|
 |WebWindows|SwitchToByTitle|Activates and returns the first window found after the active window with the specified (partial) window title text|
-|WebWindows|SwitchToNew|Opens and activates a new window of the specified type|
-|WebWindows|SwitchToNext|Returns the first window found after the active one in the open windows collection|
+|WebWindows|SwitchToNew|Opens, activates, and returns a new window of the specified type|
+|WebWindows|SwitchToNext|Activates and returns the first window found after the active one in the open windows collection|
 |WebWindows|Titles|Returns the collection of open window titles|
