@@ -92,7 +92,7 @@ driver.NavigateTo "https://www.google.com/" 'Step 3 - navigates to a web page
 driver.Wait 1000
 
 'Step 4 - find and manipulate web page elements    
-driver.FindElement(by.name, "q").SendKeys "SeleniumVBA" & keys.ReturnKey
+driver.FindElement(by.Name, "q").SendKeys "SeleniumVBA" & keys.ReturnKey
 driver.Wait 1000
     
 driver.CloseBrowser 'Step 5 - close the browser session
@@ -151,13 +151,13 @@ The locator object "By" has eight strategy properties. A brief description of ea
 
 **Locating by ID.** Use this locator when the id attribute of an element is known.
 
-**Locating by tagName.** Use this locator when you want to locate an element by tag name.
+**Locating by TagName.** Use this locator when you want to locate an element by tag name.
 
-**Locating by className.** Use this locator when you want to locate an element by class name. 
+**Locating by ClassName.** Use this locator when you want to locate an element by class name. 
 
 **Locating by Name.** Use this locator when the name attribute of an element is known.
 
-**Locating by cssSelector.** Use this locator when you want to locate an element using the very powerful [CSS selector](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors) syntax. For example, this location strategy can be used to find an Element with a specific attribute value.
+**Locating by CssSelector.** Use this locator when you want to locate an element using the very powerful [CSS selector](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors) syntax. For example, this location strategy can be used to find an Element with a specific attribute value.
 
 **Locating by XPath.** XPath is used for locating elements in the HTML DOM tree path. XPath supports the methods of locating by id or name attributes and extends them by allowing, for example, the location of the second table relative to a parent element. One of the advantages for using XPath is when an element that you want to locate does not have a name or id attribute. You can use XPath to either locate the element in absolute terms, or relative to an element that does have an id or name attribute. XPath locators can also be used to specify elements via attributes other than id and name.
 
@@ -175,9 +175,9 @@ Debug.Print elem.IsPresent(By.XPath, "//div[@id = 'descendant']"
 ```
 Also, be aware that the XPath locator cannot be used to locate elements belonging to a [ShadowRoot object](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webshadowroot). To find elements of a ShadowRoot, use another locator strategy such as the cssSelector (for more info see [Navigating ShadowRoots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)).
 
-**Locating by linkText.** Use this locator when you know the link text used within an anchor tag. Note that this locator is case-sensitive.
+**Locating by LinkText.** Use this locator when you know the link text used within an anchor tag. Note that this locator is case-sensitive.
 
-**Locating by partialLinkText.** Use this locator when you know any portion of the link text used within an anchor tag. Note that this locator is case-sensitive.
+**Locating by PartialLinkText.** Use this locator when you know any portion of the link text used within an anchor tag. Note that this locator is case-sensitive.
 
 ***
 
@@ -279,7 +279,7 @@ driver.Wait 1000
 driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/wiki"
 driver.Wait 1000
 
-set element = driver.FindElement(By.cssSelector, "img[alt='SeleniumVBA'")
+set element = driver.FindElement(By.CssSelector, "img[alt='SeleniumVBA'")
 
 'if a folder path is specified for fileOrFolderPath, then the saved file inherits the name of the source
 element.DownloadResource srcAttribute:="src", fileOrFolderPath:=".\"
@@ -295,7 +295,7 @@ Action Chains are implemented with the WebActionChain class, which stores user-s
 Method 1 - Using the WebActionChain Object:
 ```vba
 Dim actions As WebActionChain
-Set elemEmail = driver.FindElement(by.name, "email")
+Set elemEmail = driver.FindElement(by.Name, "email")
 Set actions = driver.ActionChain 'this is the way to instantiate a WebActionChain object
 'Note that a chain can consist of as many code lines, and as many actions per code line as needed
 actions.MoveToElement(elemEmail).Click
@@ -303,7 +303,7 @@ actions.SendKeys("my@email.com").Perform 'the chain must end in Perform to be ex
 ```
 Method 2 - Using WebDriver Class's ActionChain Method:
 ```vba
-Set elemEmail = driver.FindElement(by.name, "email")
+Set elemEmail = driver.FindElement(by.Name, "email")
 'Note that entire chain + perform must be on one line for this method to work
 driver.ActionChain.MoveToElement(elemEmail).Click.SendKeys("my@email.com").Perform
 ```
@@ -332,10 +332,10 @@ driver.OpenBrowser
 driver.NavigateTo "chrome://settings/help"
 driver.Wait 1000
     
-Set shadowHost1 = driver.FindElement(By.tagName, "settings-ui")
-Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.tagName, "settings-main")
-Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.tagName, "settings-about-page")
-Set shadowHost4 = shadowHost3.GetShadowRoot.FindElement(By.className, "secondary")
+Set shadowHost1 = driver.FindElement(By.TagName, "settings-ui")
+Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.TagName, "settings-main")
+Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.TagName, "settings-about-page")
+Set shadowHost4 = shadowHost3.GetShadowRoot.FindElement(By.ClassName, "secondary")
 
 Debug.Print shadowHost4.GetText
     
