@@ -20,6 +20,7 @@ Welcome to the SeleniumVBA Wiki! Suggestions and contributions are welcome in [t
 12. [File/Folder Path Specification](https://github.com/GCuser99/SeleniumVBA/wiki#filefolder-path-specification)
 13. [Managing JavaScript Alerts](https://github.com/GCuser99/SeleniumVBA/wiki#managing-javascript-alerts)
 14. [Browser-Keyboard Interaction with SendKeys](https://github.com/GCuser99/SeleniumVBA/wiki#browser-keyboard-interaction-with-sendkeys)
+14. [Managing Windows](https://github.com/GCuser99/SeleniumVBA/wiki#managing-windows)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -775,7 +776,7 @@ driver.Shutdown
 ```
 
 ***
-### Managing Windows (Work in progress)
+### Managing Windows
 SeleniumVBA exposes the ```WebWindow``` and ```WebWindows``` classes for managing multiple browser windows and/or tabs, without the need for using window handles.
 
 A ```WebWindow``` object is useful for determining the window’s activation status, activating the window, setting position and size of the window, retrieving the window’s title and handle, and closing the window. To instantiate a ```WebWindow``` object, use the ```ActiveWindow``` method of the ```WebDriver``` class to return the active ```WebWindow``` object, or one of the several methods available in the ```WebWindows``` class (see below).
