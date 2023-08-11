@@ -37,14 +37,14 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|Click|Clicks an element|
 |WebActionChain|ClickAndHold|Holds down the left mouse button on an element|
 |WebActionChain|ClickContext|Performs a context-click (right click) on an element|
-|WebActionChain|CtrlAltKey|Sends a Control-Alt-[Key] sequence to focused element|
-|WebActionChain|CtrlKey|Sends a Control-[Key] sequence to focused element|
-|WebActionChain|CtrlShiftKey|Sends a Control-Shift-[Key] sequence to focused element|
+|WebActionChain|CtrlAltKey|Sends a Ctrl-Alt-[Key] sequence to focused element|
+|WebActionChain|CtrlKey|Sends a Ctrl-[Key] sequence to focused element|
+|WebActionChain|CtrlShiftKey|Sends a Ctrl-Shift-[Key] sequence to focused element|
 |WebActionChain|DoubleClick|Double-clicks an element|
 |WebActionChain|DragAndDrop|Holds down the left mouse button on the source element, then moves to the target element and releases the mouse button|
 |WebActionChain|DragAndDropByOffset|Holds down the left mouse button on the source element, then moves to the target offset and releases the mouse button|
 |WebActionChain|DragAndDropToPosition|Holds down the left mouse button on the source element, then moves to the x and y offsets|
-|WebActionChain|KeyDown|Sends a key press only, without releasing it. Should only be used with modifier keys (Control, Alt, and Shift)|
+|WebActionChain|KeyDown|Sends a key press only, without releasing it. Should only be used with modifier keys (Ctrl, Alt, and Shift)|
 |WebActionChain|KeyUp|Releases a modifier key|
 |WebActionChain|MoveByOffset|Moves the mouse to an offset from current mouse position - if element is specified, then moves the mouse by an offset relative to the top-left corner of the element|
 |WebActionChain|MoveToElement|Moves the mouse to the middle of an element|
@@ -252,7 +252,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|HasFocus|Returns a boolean indicating if the specified element has the focus|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
-|WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present - DEPRECATED|
+|WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
 |WebDriver|IsMultiSelect|Returns a boolean indicating if the element is a multi-select dropdown|
