@@ -781,7 +781,7 @@ SeleniumVBA exposes the ```WebWindow``` and ```WebWindows``` classes for managin
 
 A ```WebWindow``` object is useful for determining the window’s activation status, activating the window, setting position and size of the window, retrieving the window’s title and handle, and closing the window. To instantiate a ```WebWindow``` object, use the ```ActiveWindow``` method of the ```WebDriver``` class to return the active ```WebWindow``` object, or one of the several methods available in the ```WebWindows``` class (see below).
 
-The ```Windows``` method of the ```WebDriver``` class returns the ```WebWindows``` object, which is a collection of open browser ```WebWindow``` objects. The ```WebWindows``` object is useful for enumerating the collection of ```WebWindow``` objects, opening a new window, switching to a window by its title or ordinal position, and returning the active ```WebWindow``` object.
+The ```Windows``` method of the ```WebDriver``` class returns the ```WebWindows``` object, which is a collection of open browser ```WebWindow``` objects. The ```WebWindows``` object is useful for enumerating the collection of ```WebWindow``` objects, opening a new window, switching to a window by its title or ordinal position in the collection, and returning the active ```WebWindow``` object.
 
 Aside from the non-object-oriented inconvenience of using handles to reference windows, Selenium has several other short-comings with respect to windows management that SeleniumVBA seeks to address:
 - If a window is spawned by clicking an HTML link or executing JavaScript, Selenium has no way of knowing which window the operating system considers active.
