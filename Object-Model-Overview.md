@@ -72,7 +72,7 @@ driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept
 |WebAlert|Accept|Accepts the active alert|
 |WebAlert|Dismiss|Dismisses the active alert|
 |WebAlert|GetAlertText|Returns the text prompt of the active alert|
-|WebAlert|SendKeys|Sends the specified text to the active prompt-type alert - Selenium special keys not allowed for alerts|
+|WebAlert|SendKeys|Sends the specified text to the active prompt-type alert - Selenium special keys not recognized for alerts|
 ***
 ### WebCapabilities
 This class is used to manage/set Selenium optional Capabilities. A WebCapabilities object must be instantiated using WebDriver's CreateCapabilities method, after "starting" the WebDriver. The modified WebCapabilities object is passed to the WebDriver's OpenBrowser method. Example usage: 
