@@ -712,7 +712,7 @@ Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https:/
 
 The ```SendKeys``` method automatically sets the focus on the target element. It includes an optional argument, ```clearBeforeTyping``` for first clearing the input field in the case where it already contains text (defaults to False).
 
-The modifier keys (Shift, Ctrl, Alt) when located in a key sequence are considered "sticky", i.e., they are interpreted as consisting of a key press down, without immediately being followed by a key press up. Keys that follow sticky modifier(s) are modified if/until the special Null key is encountered (see the ```NullKey``` method of the ```WebKeyboard``` class), which triggers all previous modifiers used in the string to be released.
+The modifier keys (Shift, Ctrl, Alt) when located in a key sequence are considered "sticky", i.e., they are interpreted as consisting of a key press down, without immediately being followed by a key press up. Keys that follow sticky modifier(s) are modified if/until the special Null key is encountered (see the ```NullKey``` method of the ```WebKeyboard``` class), which triggers release of all all previous modifiers used in the string.
 
 For a more structured approach to using modifier keys, consider the ```Chord``` method of the ```WebKeyboard``` class. This method allows one to specify a sequence of modifier key(s) applied to a sequence of non-modifier keys, with explicit release of the modifier(s) as part of the construct.
 
