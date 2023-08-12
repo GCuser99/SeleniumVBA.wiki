@@ -883,7 +883,7 @@ Debug.Print childWindow.Title 'prints "New Window"
 
 driver.Shutdown
 ```
-And lastly, if window titles are not unique, then the ```SwitchToNext``` method will return the next window after the active window:
+And lastly, if window titles are not unique, then the ```SwitchToNext``` method will return the next window AFTER the active window (if the active window is the last window in the collection, then the method will wrap to switch to the first window in the collection:
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
