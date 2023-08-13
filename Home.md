@@ -1028,4 +1028,4 @@ Debug.Print "modified window position/size", winBounds("x"), winBounds("y"), win
 driver.Shutdown
 ```
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
