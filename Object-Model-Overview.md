@@ -19,6 +19,8 @@ Set driver = SeleniumVBA.New_WebDriver
 |ClassFactory|New_WebKeyboard|Instantiates a WebKeyboard object - this is optional as this object is predeclared|
 |ClassFactory|New_WebPrintSettings|Instantiates a WebPrintSettings object|
 |ClassFactory|New_WebShadowRoot|Instantiates a WebShadowRoot object|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebActionChain
 This class is used to emulate a human interaction sequence with the webpage. A WebActionChain object must be instantiated using WebDriver's ActionChain method. To execute the chain, use the Perform method. Example usage:
@@ -58,6 +60,8 @@ actions.MoveToElement(elem).Click().Perform
 |WebActionChain|SetFocus|Sets the focus on the given element for key input - note this clicks the element - for focus without clicking, see SetFocus method of WebDriver/WebElement classes|
 |WebActionChain|ShiftKey|Sends a Shift-[Key] sequence to focused element|
 |WebActionChain|Wait|Pauses execution for time in milliseconds|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebAlert
 Automated interaction with alerts is facilitated by the WebAlert class, which has methods for accepting, dismissing, sending keys, and retrieving the alert message. The WebAlert object is instantiated via the SwitchToAlert method of the WebDriver class. The SwitchToAlert method waits a user-specified maximum amount of time via the maxWaitTimeMS argument (default 10 secs) for an expected alert to show, and then returns a WebAlert object for subsequent interaction. Example usage:
@@ -73,6 +77,8 @@ driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept
 |WebAlert|Dismiss|Dismisses the active alert|
 |WebAlert|GetAlertText|Returns the text prompt of the active alert|
 |WebAlert|SendKeys|Sends the specified text to the active prompt-type alert - Selenium special keys not recognized for alerts|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebCapabilities
 This class is used to manage/set Selenium optional Capabilities. A WebCapabilities object must be instantiated using WebDriver's CreateCapabilities method, after "starting" the WebDriver. The modified WebCapabilities object is passed to the WebDriver's OpenBrowser method. Example usage: 
@@ -114,6 +120,8 @@ driver.OpenBrowser caps
 |WebCapabilities|SetUnhandledPromptBehavior|Sets the unhandledPromptBehavior capability - defaults to dismiss and notify|
 |WebCapabilities|SetUserAgent|Sets the user agent string|
 |WebCapabilities|ToJson|Returns Json string for qc|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebCookie
 This class is used to manage/modify a cookie object. Use in conjunction with the WebDriver object's GetCookie, SetCookie, DeleteCookie methods. 
@@ -130,6 +138,8 @@ This class is used to manage/modify a cookie object. Use in conjunction with the
 |WebCookie|Secure|Indicates whether the cookie can only be sent to the server over a secure HTTPS connection. The default value is false|
 |WebCookie|ToDictionary|Returns the cookie as a Dictionary object|
 |WebCookie|Value|Gets or sets the value of the cookie|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebCookies
 This class is used to manage a collection of cookie objects. It must be instantiated using WebDriver's CreateCookies method. Use this class in conjunction with the WebDriver object's SetCookies and DeleteAllCookies methods. Example usage: 
@@ -149,6 +159,8 @@ Set cookies = driver.CreateCookies
 |WebCookies|Remove|Removes a cookie corresponding to the given index or cookie object|
 |WebCookies|SaveToFile|Saves the cookie collection to a file path|
 |WebCookies|Size|Returns the number of cookies in the collection|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebDriver
 This class provides the main mechanism to control/automate a browser application. SeleniumVBA supports Chrome, MS Edge, Firefox, and IE emmulation mode. Example usage: 
@@ -325,6 +337,8 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
 |WebDriver|WaitUntilReady|Waits until element is interactable (displayed)|
 |WebDriver|Windows|Returns the WebWindows object for managing the collection of all open WebWindow objects|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebDriverManager
 This class is used to maintain Selenium driver/browser version alignment. For SeleniumVBA to function, the Selenium WebDriver must be installed on the local drive, and be version-compatible with the installed browser. With SeleniumVBA, the version alignment is handled automatically, in the background. When the user starts the SeleniumVBA WebDriver, if the Selenium driver does not exist, or is out-of-date, SeleniumVBA will detect this automatically and download the appropriate driver to a desired location (currently defaults to user's download folder but that is easily configurable).  However, the user can also programmatically invoke driver updates via this WebDriverManager class, if desired or needed.
@@ -345,6 +359,8 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 |WebDriverManager|GetLatestDriverVersion|Returns the latest Driver version|
 |WebDriverManager|GetSeleniumBasicFolderPath|Returns the folder path to Florent Breheret's SeleniumBasic application in local AppData, assuming that it is installed|
 |WebDriverManager|GetUserTempFolderPath|Returns the folder path to the Temp folder in local AppData|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebElement
 This class provides a mechanism to represent webpage HTML elements as objects and perform various actions on the related elements. Example usage: 
@@ -427,6 +443,8 @@ elem.Click()
 |WebElement|UnHighlight|Unhighlights this element|
 |WebElement|UploadFile|Uploads the contents of a file to this element|
 |WebElement|WaitUntilReady|Waits until this element is interactable (displayed)|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebElements
 This class is used for managing a collection of WebElement objects.
@@ -441,6 +459,8 @@ This class is used for managing a collection of WebElement objects.
 |WebElements|Remove|Removes an element corresponding to the given index or element object|
 |WebElements|Size|Returns the number of elements in the collection|
 |WebElements|UnHighlight|Unhighlights this element collection|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebKeyboard
 This class is used to automate keyboard actions. Use in conjunction with the WebDriver object's SendKeys method, and with the WebActionChain object's methods. Example usage: 
@@ -491,7 +511,7 @@ driver.FindElement(by.name, "q").SendKeys keySeq
 |WebKeyboard|LeftKey|Returns the Left (\uE012) key|
 |WebKeyboard|MetaKey|Returns the Meta (\uE03d) key|
 |WebKeyboard|MultiplyKey|Returns the Multiply (\uE024) key|
-|WebKeyboard|NullKey|Returns the Null (\uE000) key - triggers all previous modifiers used in the string to be released|
+|WebKeyboard|NullKey|Returns the Null (\uE000) key - triggers release of all previous modifiers used in the string|
 |WebKeyboard|Numpad0Key|Returns the Numpad 0 (\uE01a) key|
 |WebKeyboard|Numpad1Key|Returns the Numpad 1 (\uE01b) key|
 |WebKeyboard|Numpad2Key|Returns the Numpad 2 (\uE01c) key|
@@ -516,6 +536,8 @@ driver.FindElement(by.name, "q").SendKeys keySeq
 |WebKeyboard|TabKey|Returns the Tab (\uE004) key|
 |WebKeyboard|UpKey|Returns the Up (\uE013) key|
 |WebKeyboard|ZenkakuHankakuKey|Returns the Command (\uE040) key|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebPrintSettings
 This class is used to manage print settings for generating pdf files using PrintToPDF method of the WebDriver class.
@@ -535,6 +557,8 @@ This class is used to manage print settings for generating pdf files using Print
 |WebPrintSettings|PrintScale|Sets or gets the print scale (fractional)|
 |WebPrintSettings|ShrinkToFit|Sets or gets the shrink-to-fit property|
 |WebPrintSettings|Units|Sets or gets the measurement units in centimeters or inches|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebShadowRoot
 This class is used for exposing a shadow root DOM subtree that is rendered separately from a document's main DOM tree. Use the FindElement method to return the WebElement that hosts the target shadow root, and then use GetShadowRoot method to expose the shadow root's DOM subtree. Example usage:
@@ -546,6 +570,8 @@ Set element = driver.FindElement(By.ID, "shadow_host").GetShadowRoot.FindElement
 | ---------------- | ------------- | ------------- |
 |WebShadowRoot|FindElement|Finds the first element for a given selector and value|
 |WebShadowRoot|FindElements|Finds all elements that satisfy the specified selector and value|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebWindow
 This class is used to manage window properties. Can be instantiated using ActiveWindow of the WebDriver class, or through the WebWindows class.
@@ -565,6 +591,8 @@ This class is used to manage window properties. Can be instantiated using Active
 |WebWindow|SetPosition|Sets the position for this window in screen pixels|
 |WebWindow|SetSize|Sets the size for this window in screen pixels|
 |WebWindow|Title|Gets this window's browser title|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 ***
 ### WebWindows
 This class is used to manage a collection of WebWindow objects. It must be instantiated using WebDriver's Windows method.
@@ -580,3 +608,5 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 |WebWindows|SwitchToNew|Opens, activates, and returns a new window of the specified type|
 |WebWindows|SwitchToNext|Activates and returns the first window found after the active one in the open windows collection|
 |WebWindows|Titles|Returns the collection of open window titles|
+ 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
