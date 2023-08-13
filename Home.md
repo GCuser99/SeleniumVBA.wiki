@@ -78,7 +78,7 @@ The easiest method is to reference the Add-in or DLL externally from your VBA co
 
 The second method is to port the SeleniumVBA classes directly into your own code. To accomplish this, do not try to copy-paste the SeleniumVBA modules into your project because there are hidden attributes that are important to proper function of SeleniumVBA that copy-paste will ignore. Instead, from inside your code project, import each of the SeleniumVBA source files from the [GitHub src directory](https://github.com/GCuser99/SeleniumVBA/tree/main/src). Once all of the modules have been imported, then make sure to set the list of the needed references found [here](https://github.com/GCuser99/SeleniumVBA/blob/main/src/references.png). Consider that this method has the disadvantage that you will have to re-import the source files each time a new version of SeleniumVBA available, should you want to use the newer version.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Session Flow Basics - An example
@@ -114,7 +114,7 @@ Each basic flow step is briefly described below.
 
 **Step 6 - Driver Shutdown.** This terminates the driver and performs cleanup.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Object Instantiation
@@ -142,7 +142,7 @@ set cookies = driver.CreateCookies
 Set actions = driver.ActionChain
 ```
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Element Selection Methods
@@ -183,7 +183,7 @@ Also, be aware that the XPath locator cannot be used to locate elements belongin
 
 **Locating by PartialLinkText.** Use this locator when you know any portion of the link text used within an anchor tag. Note that this locator is case-sensitive.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Working with Capabilities
@@ -215,7 +215,7 @@ The OpenBrowser method of WebDriver class has optional input capabilities parame
 
 To automatically load a set of default capabilities each time the OpenBrowser method is called, see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Information Capture
@@ -291,7 +291,7 @@ set element = driver.FindElement(By.CssSelector, "img[alt='SeleniumVBA'")
 element.DownloadResource srcAttribute:="src", fileOrFolderPath:=".\"
 ```
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Working with Action Chains
@@ -316,7 +316,7 @@ driver.ActionChain.MoveToElement(elemEmail).Click.SendKeys("my@email.com").Perfo
 ```
 There are [over 20 WebActionChain methods](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webactionchain) that can be used for complex keyboard and mouse interaction sequences. Use the Keyboard class for advanced key press support.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Navigating Shadow Roots
@@ -352,7 +352,7 @@ driver.Shutdown
 ```
 One important limitation to be aware of is that the XPath selector is not supported by the ShadowRoot object. Use one of the other selectors (such as CSSselector) to find elements under a ShadowRoot.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Advanced Customization
@@ -580,7 +580,7 @@ Sub cdp_enhanced_screenshot()
 End Sub
 ```
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Explicit and Implicit Waits
@@ -611,7 +611,7 @@ In addition to the SetImplicitWait method, the SetScriptTimeout and SetPageLoadT
 
 In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that allow you to handle dynamic web pages effectively. By using the right type of wait in the right situation, you can make your code execution more robust and reliable.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Executing JavaScript Code
@@ -632,7 +632,7 @@ Note that any number of arguments can follow the script string argument. Seleniu
 
 In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ExecuteScript method, you can execute any JavaScript code directly from your SeleniumVBA automation code and interact with the web page in new and powerful ways.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### File/Folder Path Specification
@@ -676,7 +676,7 @@ Please note that the path of the active VBA project's host document location [Th
 
 **OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the associated local drive location, and not to the cloud location.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Managing JavaScript Alerts
@@ -716,7 +716,7 @@ Be aware that the only WebDriver commands that should be executed between the sh
 
 Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https://bugs.chromium.org/p/chromedriver/issues/detail?id=1120#c11) where sending text to a prompt alert via ```SwitchToAlert.SendKeys``` does not display in the text input field but otherwise DOES actually receive the key input. The bug has been classified as a "display-only issue". Firefox does not have this problem.
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Browser-Keyboard Interaction with SendKeys
@@ -790,7 +790,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
 ### Managing Windows
