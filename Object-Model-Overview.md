@@ -609,4 +609,4 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 |WebWindows|SwitchToNext|Activates and returns the first window found after the active one in the open windows collection|
 |WebWindows|Titles|Returns the collection of open window titles|
  
-[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
