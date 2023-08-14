@@ -118,17 +118,17 @@ Each basic flow step is briefly described below.
 ***
 
 ### Object Instantiation
-Object instantiation works differently depending on whether you reference SeleniumVBA externally from another code project, or you integrate the SeleniumVBA within your own code project. If using SeleniumVBA classes that reside within the same project, or using the SeleniumVBA DLL, then the usual rules for VBA object instantiation apply:
+Object instantiation works differently depending on whether you reference SeleniumVBA externally from another code project, or you integrate the SeleniumVBA source within your own code project. If using SeleniumVBA classes that reside within the same project, or using a reference to the SeleniumVBA DLL, then the usual rules for VBA object instantiation apply:
 ```vba
 Dim driver As WebDriver
 Set driver = New WebDriver
 ```
-However, if referencing SeleniumVBA externally, the following syntax must be used:
+However, if referencing the SeleniumVBA Add-in externally, the following syntax must be used:
 ```vba
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
 ```
-There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include WebCapabilities, WebCookies, and WebActionChain classes. These must be initialized after the WebDriver Start* method has been called as in the code below:
+There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include WebCapabilities, WebCookies, WebActionChain, WebAlert, WebWindow, and WebWindows classes. These must be initialized after the WebDriver Start* method has been called as in the code below:
 ```vba
 Dim caps as WebCapabilities
 Dim cookies as WebCookies
