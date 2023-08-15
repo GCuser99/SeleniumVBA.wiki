@@ -55,7 +55,7 @@ To let SeleniumVBA manage driver/browser version alignment automatically, open S
 
 If you wish to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
-Also, you can programmatically invoke WebDriver updates via the WebDriverManager class, as shown in the following code snippet.
+Also, you can programmatically invoke WebDriver updates via the ```WebDriverManager``` class, as shown in the following code snippet.
 ```vba
 Dim mngr As New WebDriverManager
 
@@ -146,7 +146,7 @@ Set actions = driver.ActionChain
 ***
 
 ### Element Selection Methods
-SeleniumVBA provides eight strategies to "find" or locate elements on a page for further interaction. Element location is performed via the FindElement, FindElements, and IsPresent methods of the WebDriver and WebElement classes.
+SeleniumVBA provides eight strategies to "find" or locate elements on a page for further interaction. Element location is performed via the ```FindElement```, ```FindElements```, and IsPresent methods of the ```WebDriver``` and ```WebElement``` classes.
 ```vba
 set elementFound = driver.FindElement(By.Name, "find me")
 set elementsFound = driver.FindElements(By.TagName, "div")
@@ -161,13 +161,13 @@ The locator object "By" has eight strategy properties. A brief description of ea
 
 **Locating by Name.** Use this locator when the name attribute of an element is known.
 
-**Locating by CssSelector.** Use this locator when you want to locate an element using the very powerful [CSS selector](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors) syntax. For example, this location strategy can be used to find an Element with a specific attribute value.
+**Locating by CssSelector.** Use this locator when you want to locate an element using the very powerful [CSS selector](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Selectors) syntax. For example, this location strategy can be used to find an element with a specific attribute value.
 
 **Locating by XPath.** XPath is used for locating elements in the HTML DOM tree path. XPath supports the methods of locating by id or name attributes and extends them by allowing, for example, the location of the second table relative to a parent element. One of the advantages for using XPath is when an element that you want to locate does not have a name or id attribute. You can use XPath to either locate the element in absolute terms, or relative to an element that does have an id or name attribute. XPath locators can also be used to specify elements via attributes other than id and name.
 
 Note that absolute XPaths specify the location of all elements from the HTML document root to the target element. If only a small change to a web page structure is made, then the absolute path will need to change. Therefore, using absolute paths is not a very robust location strategy. By finding a nearby element in the tree with an id or name attribute (ideally a parent element) you can locate your target element based on a path relative to the nearby element.
 
-If using the XPath selector in the context of searching for a WebElement(s) object starting from a specific WebElement node, be sure to use the "./" or ".//" syntax for an absolute or relative path respectively:
+If using the XPath selector in the context of searching for a ```WebElement(s)``` object starting from a specific ```WebElement``` node, be sure to use the "./" or ".//" syntax for an absolute or relative path respectively:
 ```
 Set elem = driver.FindElement(By.ID, "ascendant")
 
@@ -196,7 +196,7 @@ Edge: https://docs.microsoft.com/en-us/microsoft-edge/webdriver-chromium/capabil
 
 Firefox: https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions
 
-The WebCapabilities object should be instantiated using WebDriver.CreateCapabilities after the StartEdge, StartChrome, or StartFirefox methods, and then passed to OpenBrowser method, as in following example...
+The ```WebCapabilities``` object should be instantiated using ```WebDriver.CreateCapabilities``` after the ```StartEdge```, ```StartChrome```, or ```StartFirefox``` methods, and then passed to ```OpenBrowser``` method, as in following example...
 ```vba
 Dim caps as WebCapabilities, driver as new WebDriver
 
@@ -205,15 +205,15 @@ Set caps = driver.MakeCapabilities
 caps.RunInvisble
 driver.OpenBrowser caps
 ```
-The WebCapabilities class has general methods to set and manage capabilities, options, preferences, and arguments. In addition, it includes functionality for several common settings such as to specify download behaviors, running the browser in headless (invisible) mode, and running in private (incognito) mode. One special feature of the class is a method to load a set of capabilities from file (see LoadFromFile method), which allows for a high degree of browser session customization.
+The ```WebCapabilities``` class has general methods to set and manage capabilities, options, preferences, and arguments. In addition, it includes functionality for several common settings such as to specify download behaviors, running the browser in headless (invisible) mode, and running in private (incognito) mode. One special feature of the class is a method to load a set of capabilities from file (see ```LoadFromFile``` method), which allows for a high degree of browser session customization.
 
-The OpenBrowser method of WebDriver class has optional input capabilities parameters that can be used to avoid directly instantiating the Capabilities object for a few of the most common capabilities:
+The ```OpenBrowser``` method of ```WebDriver``` class has optional input capabilities parameters that can be used to avoid directly instantiating the ```WebCapabilities``` object for a few of the most common capabilities:
 
 - invisible: If set to True (default=False), adds the --headless argument to the default capabilities
 - incognito: If set to True (default=False), adds the --Incognito argument to the default capabilities
-- capabilitiesFilePath: If specified, initializes the default WebCapabilities object with a previously saved json file (see: SaveToFile method of the WebCapabilities class, and example in test_Capabilities module)
+- capabilitiesFilePath: If specified, initializes the default ```WebCapabilities``` object with a previously saved json file (see: ```SaveToFile``` method of the ```WebCapabilities``` class, and example in test_Capabilities module)
 
-To automatically load a set of default capabilities each time the OpenBrowser method is called, see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
+To automatically load a set of default capabilities each time the ```OpenBrowser``` method is called, see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
@@ -221,11 +221,11 @@ To automatically load a set of default capabilities each time the OpenBrowser me
 ### Information Capture
 SeleniumVBA has methods to facilitate information/data capture from web pages. Several of the most important methods are described below. 
 
-**The Get Methods.** The GetAttribute, GetText, GetInnerHTML, GetOuterHTML methods of the WebDriver class retrieve info from web page elements. An example using the GetText method to extract information from a table:
+**The Get Methods.** The ```GetAttribute```, ```GetText```, ```GetInnerHTML```, ```GetOuterHTML``` methods of the ```WebDriver``` class retrieve info from web page elements. An example using the ```GetText``` method to extract information from a table:
 ```vba
 Debug.Print driver.FindElement(By.XPath, "//table[@id='mytable']/tbody/tr[" & irow & "]/td[" & icol & "]").GetText
 ```
-**File Downloading.** Use the SetDownloadPrefs method of the WebCapabilities class to set the default file path for downloads. Additionally, the DeleteFiles method of the WebDriver class is useful for deleting legacy files prior to downloading, and the WaitForDownload method for insuring the download is complete before closing the browser. The following code illustrates using these methods to download a pdf file from this GitHub repository.
+**File Downloading.** Use the ```SetDownloadPrefs``` method of the ```WebCapabilities``` class to set the default file path for downloads. Additionally, the ```DeleteFiles``` method of the ```WebDriver``` class is useful for deleting legacy files prior to downloading, and the ```WaitForDownload``` method for ensuring the download is complete before closing the browser. The following code illustrates using these methods to download a pdf file from this GitHub repository.
 ```vba
 Dim driver As New WebDriver
 Dim caps As WebCapabilities
@@ -249,7 +249,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-**TableToArray Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. TableToArray also handles nested tables. Example usage:
+**The ```TableToArray``` Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
@@ -280,7 +280,7 @@ driver.PageToHTMLFile "source_sanitized.html", sanitize:=True
 driver.NavigateToFile "source_sanitized.html"
 driver.Wait 1000
 ```
-**DownloadResource Method.** This method can be used to download an element's attribute reference such as an image "src" attribute to a local file. You can either specify a file path to save the resource to, or specify a folder path and the resulting file will inherit the resource's file name.
+**The ```DownloadResource``` Method.** This method can be used to download an element's attribute reference such as an image "src" attribute to a local file. You can either specify a file path to save the resource to or specify a folder path and the resulting file will inherit the resource's file name.
 ```vba
 driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/wiki"
 driver.Wait 1000
