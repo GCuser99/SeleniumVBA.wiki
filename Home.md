@@ -249,7 +249,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-**The TableToArray Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
+**The TableToArray Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ```ignoreHeader``` (default=False), ```ignoreFooter``` (default=False), and ```createSpanData``` (default=True) input parameters to customize the result. The ```createSpanData``` will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
@@ -297,7 +297,7 @@ element.DownloadResource srcAttribute:="src", fileOrFolderPath:=".\"
 ### Working with Action Chains
 An Action Chain allows you to automate low-level interactions with a web page such as mouse movements, mouse button actions, keypress, and context menu interactions. This is useful for performing more complex actions like hover-over and drag-and-drop.
 
-Action Chains are implemented with the ```WebActionChain``` class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
+Action Chains are implemented with the ```WebActionChain``` class, which stores user-specified operations in a queue and then when the ```Perform``` method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
 
 Method 1 - Using the ```WebActionChain``` Object:
 ```vba
@@ -464,7 +464,7 @@ orientation=svbaPortrait
 print_scale=1.0
 shrink_to_fit=True
 ``` 
-**Pre-loading Capabilities.** Under each of the browser-specific sections in the settings file, there is an entry called preload_capabilities_file_path. If the entry points to an actual json file path, then it tells SeleniumVBA to load a set of capabilities from that file each time the OpenBrowser method is started, without you having to explicitly initialize and pass a WebCapabilities object. The json file(s) must conform to the Selenium capabilities format. One easy way to create the capabilities json file is to use the SaveToFile method of the WebCapabilities class as in the code snippet below:
+**Pre-loading Capabilities.** Under each of the browser-specific sections in the settings file, there is an entry called preload_capabilities_file_path. If the entry points to an actual json file path, then it tells SeleniumVBA to load a set of capabilities from that file each time the ```OpenBrowser ```method is started, without you having to explicitly initialize and pass a WebCapabilities object. The json file(s) must conform to the Selenium capabilities format. One easy way to create the capabilities json file is to use the ```SaveToFile``` method of the ```WebCapabilities``` class as in the code snippet below:
 ```vba
 Dim driver As WebDriver
 Dim caps As WebCapabilities
@@ -486,7 +486,7 @@ caps.SaveToFile "%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json"
 driver.Wait 1000
 driver.Shutdown
 ```
-Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the OpenBrowser method via the WebCapabilities object will be merged with the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the initializeFromSettingsFile parameter to False as in the following: 
+Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the ```OpenBrowser``` method via the ```WebCapabilities``` object will be merged with the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the ```initializeFromSettingsFile parameter``` to False as in the following: 
 ```vba
 'initializeFromSettingsFile:=False tells SeleniumVBA to not use
 'the preloaded capabilities from settings file (default=True)
@@ -528,7 +528,7 @@ Sub firefox_full_screenshot()
     driver.Shutdown
 End Sub
 ```
-**The ExecuteCDP Method.** This method of the WebDriver class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). To use the ```ExecuteCDP``` command, specify the command name (such as ```Page.captureScreenshot```) and if inputs arguments are required, a Dictionary object containing input parameter key names and values. The return payload is always a Dictionary with a root key of "value". The ```ExecuteCDP``` packages the input arguments into a CDP JSON object, sends the command to the Webdriver through two special Selenium http endpoints (one for Edge and one for Chrome), and then receives the payload from the WebDriver. The process is not unlike what is performed for executing a normal Webdriver command. Beyond that, it is the User's responsibility to research how to construct the CDP command name and input parameters, and how to parse the return payload. Below is an example of executing one such command to produce an enhanced version of the ```SaveScreenshot``` method, with more optionality.
+**The ExecuteCDP Method.** This method of the ```WebDriver``` class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). To use the ```ExecuteCDP``` command, specify the command name (such as ```Page.captureScreenshot```) and if inputs arguments are required, a ```Dictionary``` object containing input parameter key names and values. The return payload is always a ```Dictionary``` with a root key of "value". The ```ExecuteCDP``` packages the input arguments into a CDP JSON object, sends the command to the Webdriver through two special Selenium http endpoints (one for Edge and one for Chrome), and then receives the payload from the WebDriver. The process is not unlike what is performed for executing a normal Webdriver command. Beyond that, it is the User's responsibility to research how to construct the CDP command name and input parameters, and how to parse the return payload. Below is an example of executing one such command to produce an enhanced version of the ```SaveScreenshot``` method, with more optionality.
 ```vba
 Sub cdp_enhanced_screenshot()
     'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
@@ -656,7 +656,7 @@ For reference, here are some useful path-related Environ values and correspondin
 %LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
 %TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
 ```
-**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed or prescribed base path. The base path can be set using the ```DefaultIOFolder``` property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
+**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed or prescribed base path. The base path can be set using the ```DefaultIOFolder``` property of the ```WebDriver``` class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
 ```vba
 'driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
 
