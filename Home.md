@@ -108,11 +108,11 @@ Each basic flow step is briefly described below.
 
 **Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use an [explicit or implicit Wait method](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits) of the WebDriver class to make sure the web page has reached stasis before interacting with it.
 
-**Step 4 - Element Interaction.** There are many methods available in SeleniumVBA that can be used to interact with the elements on the page. The interaction will usually start with one of the element(s) "Find*" methods to locate the element(s), followed by actions such as with the Click, SendKeys, GetText, GetAttribute, or ToArray methods.
+**Step 4 - Element Interaction.** There are many methods available in SeleniumVBA that can be used to interact with the elements on the page. The interaction will usually start with one of the element(s) "Find*" methods to locate the element(s), followed by actions such as with the ```Click```, ```SendKeys```, ```GetText```, ```GetAttribute```, or ```TableToArray``` methods.
 
-**Step 5 - Close Browser Session.** This ends the browser session that was started with the OpenBrowser method. Note that the driver is still running, and OpenBrowser can be invoked again if needed.
+**Step 5 - Close Browser Session.** The ```CloseBrowser``` method of the ```WebDriver``` class ends the browser session that was started with the ```OpenBrowser``` method. Note that the driver is still running, and ```OpenBrowser``` can be invoked again if needed.
 
-**Step 6 - Driver Shutdown.** This terminates the driver and performs cleanup.
+**Step 6 - Driver Shutdown.** The ```Shutdown``` method of the ```WebDriver``` class terminates the driver and performs cleanup.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
@@ -249,7 +249,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-**The ```TableToArray``` Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
+**The TableToArray Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ignoreHeader (default=False), ignoreFooter (default=False), and createSpanData (default=True) input parameters to customize the result. The createSpanData will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
@@ -280,7 +280,7 @@ driver.PageToHTMLFile "source_sanitized.html", sanitize:=True
 driver.NavigateToFile "source_sanitized.html"
 driver.Wait 1000
 ```
-**The ```DownloadResource``` Method.** This method can be used to download an element's attribute reference such as an image "src" attribute to a local file. You can either specify a file path to save the resource to or specify a folder path and the resulting file will inherit the resource's file name.
+**The DownloadResource Method.** This method can be used to download an element's attribute reference such as an image "src" attribute to a local file. You can either specify a file path to save the resource to or specify a folder path and the resulting file will inherit the resource's file name.
 ```vba
 driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/wiki"
 driver.Wait 1000
@@ -297,9 +297,9 @@ element.DownloadResource srcAttribute:="src", fileOrFolderPath:=".\"
 ### Working with Action Chains
 An Action Chain allows you to automate low-level interactions with a web page such as mouse movements, mouse button actions, keypress, and context menu interactions. This is useful for performing more complex actions like hover-over and drag-and-drop.
 
-Action Chains are implemented with the WebActionChain class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
+Action Chains are implemented with the ```WebActionChain``` class, which stores user-specified operations in a queue and then when the Perform method is called, performs the queued operations. There are two ways to build and execute an Action Chain:
 
-Method 1 - Using the WebActionChain Object:
+Method 1 - Using the ```WebActionChain``` Object:
 ```vba
 Dim actions As WebActionChain
 Set elemEmail = driver.FindElement(by.Name, "email")
@@ -320,7 +320,7 @@ There are [over 20 WebActionChain methods](https://github.com/GCuser99/SeleniumV
 ***
 
 ### Navigating Shadow Roots
-A shadow root is a DOM subtree that is rendered separately from a document's main DOM tree. Unfortunately, the locator strategies above will not function in the usual way to "find" an element within one of these shadow root subtrees. To expose the shadow root's DOM subtree, use the FindElement method to return the WebElement that hosts the target shadow root, and then use GetShadowRoot method.
+A shadow root is a DOM subtree that is rendered separately from a document's main DOM tree. Unfortunately, the locator strategies above will not function in the usual way to "find" an element within one of these shadow root subtrees. To expose the shadow root's DOM subtree, use the ```FindElement``` method to return the ```WebElement``` that hosts the target shadow root, and then use ```GetShadowRoot``` method.
 
 To illustrate with an example, below we find the Chrome browser's version number on the Chrome Settings page. Examination of the full XPath to the div element that holds the version text reveals the shadow-root nodes indicated as "//" below, and the elements that host each of the shadow roots having the tag names "settings-ui", "settings-main", and "settings-about-page":
 ```vba
@@ -350,7 +350,7 @@ Debug.Print shadowHost4.GetText
 driver.CloseBrowser
 driver.Shutdown
 ```
-One important limitation to be aware of is that the XPath selector is not supported by the ShadowRoot object. Use one of the other selectors (such as CSSselector) to find elements under a ShadowRoot.
+One important limitation to be aware of is that the XPath selector is not supported by the ```WebShadowRoot``` object. Use one of the other selectors (such as CSSselector) to find elements under a ShadowRoot.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
@@ -358,9 +358,9 @@ One important limitation to be aware of is that the XPath selector is not suppor
 ### Advanced Customization
 Some program defaults in SeleniumVBA can be customized via a settings file and used by the program each time SeleniumVBA runs. These custom defaults include setting browser-specific capabilities, turning off the auto-check-and-update-driver feature, and changing the default location of the Selenium WebDrivers.
 
-In addition to managing program defaults, new WebDriver functionality can be created for as-yet unwrapped commands using the ExececuteCmd and/or ExecuteCDP methods of the WebDriver class. The ExecuteCDP exposes the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/), providing a low-level interface for interacting with the Chrome\Edge browsers.
+In addition to managing program defaults, new ```WebDriver``` functionality can be created for as-yet unwrapped commands using the ```ExececuteCmd``` and/or ```ExecuteCDP``` methods of the WebDriver class. The ExecuteCDP exposes the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/), providing a low-level interface for interacting with the Chrome\Edge browsers.
 
-**SeleniumVBA Ini file.** To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the ActiveX DLL). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the CreateSettingsFile method of the WebDriver class.
+**SeleniumVBA Ini file.** To customize these defaults, a file called SeleniumVBA.ini must be located in the same folder as the file that holds the SeleniumVBA code library (the Excel Add-in, the Access db, or the ActiveX DLL). An example ini file can be copied from the dist folder of the repository. Additionally, the ini file can be created programmatically using the ```CreateSettingsFile``` method of the ```WebDriver``` class.
 
 Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA will use system defaults. Also, if an entry in the file is commented out or missing, or if an entry value is missing, SeleniumVBA will ignore the entry and use the corresponding system default. All path-type entries below recognize the %[Environ]% syntax.
 
