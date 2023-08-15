@@ -51,7 +51,7 @@ As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each w
 
 **Auto-Check-and-Install**. The installation of the Selenium WebDriver(s) can be performed manually by downloading from their respective sources above, or more conveniently, you can let SeleniumVBA manage version alignment automatically, in the background, which is the default mode of operation out-of-the-box. 
 
-To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the StartChrome, StartEdge, StartFirefox, or StartIE methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently your Windows Download folder but that is easily configurable).
+To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the ```StartChrome```, ```StartEdge```, ```StartFirefox```, or ```StartIE``` methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently your Windows Download folder but that is easily configurable).
 
 If you wish to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
@@ -598,7 +598,7 @@ driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
 In the example above, the code pauses for 1 second (1000 ms) after navigating to the web page before finding and sending keystrokes to the searchInput element.
 
-On the other hand, implicit waits are set at the driver level, and they affect all subsequent calls to find elements. For example, if you set an implicit wait of 10 seconds, every subsequent call to find an element will wait for up to 10 seconds for the element to be found. Implicit waits are useful for ensuring that your code doesn't fail due to slow-loading pages. Here is a similar example to the one above, but more time efficient, because the code only waits for the amount of time needed for FindElement to find its target.
+On the other hand, implicit waits are set at the driver level, and they affect all subsequent calls to find elements. For example, if you set an implicit wait of 10 seconds, every subsequent call to find an element will wait for up to 10 seconds for the element to be found. Implicit waits are useful for ensuring that your code doesn't fail due to slow-loading pages. Here is a similar example to the one above, but more time efficient, because the code only waits for the amount of time needed for ```FindElement``` to find its target.
 ```vba
 driver.ImplicitWait = 10000 'wait up to 10 secs for subsequent calls to FindElement to find target element
 
@@ -607,7 +607,7 @@ driver.NavigateTo "https://www.wikipedia.org/"
 keySeq = "Leonardo da VinJci" & keys.Repeat(keys.LeftKey, 3) & keys.DeleteKey & keys.ReturnKey
 driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
-In addition to the SetImplicitWait method, the SetScriptTimeout and SetPageLoadTimeout methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
+In addition to the ```SetImplicitWait``` method, the ```SetScriptTimeout``` and ```SetPageLoadTimeout``` methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
 
 In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that allow you to handle dynamic web pages effectively. By using the right type of wait in the right situation, you can make your code execution more robust and reliable.
 
@@ -616,11 +616,11 @@ In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that 
 
 ### Executing JavaScript Code
 
-To execute JavaScript in SeleniumVBA, you need to call the ExecuteScript method of the WebDriver class. Here's an example:
+To execute JavaScript in SeleniumVBA, you need to call the ```ExecuteScript``` method of the WebDriver class. Here's an example:
 ```vba
 driver.ExecuteScript("window.scrollBy(0, 1000)")
 ```
-In the example above, the ExecuteScript method is used to scroll down the page by 1000 pixels. The first argument to the ExecuteScript method is a string that contains the JavaScript code to be executed. In this case, it's a simple script that scrolls the page.
+In the example above, the ```ExecuteScript``` method is used to scroll down the page by 1000 pixels. The first argument to the ```ExecuteScript``` method is a string that contains the JavaScript code to be executed. In this case, it's a simple script that scrolls the page.
 
 It's also possible to pass arguments to the JavaScript code being executed. Here's an example:
 ```vba
@@ -628,9 +628,9 @@ result = driver.ExecuteScript("return arguments[0] * arguments[1];", 5, 10)
 ```
 In this example, the ExecuteScript method is passed two arguments, 5 and 10, and the JavaScript code in the first argument multiplies these two numbers and returns the result. The result of the script execution is stored in the result variable. 
 
-Note that any number of arguments can follow the script string argument. SeleniumVBA object arguments of type WebElement, WebElements, and WebShadowRoot can also be passed to, and returned from the ExecuteScript method.
+Note that any number of arguments can follow the script string argument. SeleniumVBA object arguments of type ```WebElement```, ```WebElements```, and ```WebShadowRoot``` can also be passed to and returned from the ```ExecuteScript``` method.
 
-In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ExecuteScript method, you can execute any JavaScript code directly from your SeleniumVBA automation code and interact with the web page in new and powerful ways.
+In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ```ExecuteScript``` method, you can execute any JavaScript code directly from your SeleniumVBA automation code and interact with the web page in new and powerful ways.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
@@ -656,7 +656,7 @@ For reference, here are some useful path-related Environ values and correspondin
 %LOCALAPPDATA%=[Drive]:\Users\[user name]\AppData\Local
 %TEMP%=[Drive]:\Users\[user name]\AppData\Local\Temp
 ```
-**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed or prescribed base path. The base path can be set using the DefaultIOFolder property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
+**Relative Paths**. All SeleniumVBA method path arguments support specification of a path relative to an assumed or prescribed base path. The base path can be set using the ```DefaultIOFolder``` property of the WebDriver class, or if not explicitly assigned, will default to the path of the active VBA project's host document location. Below are examples of various means to specify a relative path:
 ```vba
 'driver.DefaultIOFolder = ThisWorkbook.Path 'this is the default base path location
 
