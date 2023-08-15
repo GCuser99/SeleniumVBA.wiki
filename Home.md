@@ -104,7 +104,7 @@ Each basic flow step is briefly described below.
 
 **Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods ```StartChrome```, ```StartEdge```, ```StartFirefox```, or ```StartIE``` depending on which browser will be automated.
 
-**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected ```Start*``` method. Only one browser session per initialized ```WebDriver``` is allowed. Multiple sessions can be actuated by instantiating multiple ```WebDrive```r objects. The ```OpenBrowser``` method optionally takes a ```WebCapabilities``` object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
+**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected ```Start*``` method. Only one browser session per initialized ```WebDriver``` is allowed. Multiple sessions can be actuated by instantiating multiple ```WebDriver``` objects. The ```OpenBrowser``` method optionally takes a ```WebCapabilities``` object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
 **Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The ```WebDriver``` will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use an [explicit or implicit Wait method](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits) of the ```WebDriver``` class to make sure the web page has reached stasis before interacting with it.
 
@@ -177,7 +177,7 @@ Debug.Print elem.IsPresent(By.XPath, ".//div[@id = 'descendant']"
 'without the period (.), this will start search from the document root, not the ascendant node!!
 Debug.Print elem.IsPresent(By.XPath, "//div[@id = 'descendant']"
 ```
-Also, be aware that the XPath locator cannot be used to locate elements belonging to a [WebShadowRoot object](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webshadowroot). To find elements of a ```WebShadowRoot```, use another locator strategy such as the cssSelector (for more info see [Navigating ShadowRoots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)).
+Also, be aware that the XPath locator cannot be used to locate elements belonging to a [WebShadowRoot object](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webshadowroot). To find elements of a ```WebShadowRoot```, use another locator strategy such as the cssSelector (for more info see [Navigating Shadow Roots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)).
 
 **Locating by LinkText.** Use this locator when you know the link text used within an anchor tag. Note that this locator is case-sensitive.
 
