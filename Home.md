@@ -177,7 +177,7 @@ Debug.Print elem.IsPresent(By.XPath, ".//div[@id = 'descendant']"
 'without the period (.), this will start search from the document root, not the ascendant node!!
 Debug.Print elem.IsPresent(By.XPath, "//div[@id = 'descendant']"
 ```
-Also, be aware that the XPath locator cannot be used to locate elements belonging to a [ShadowRoot object](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webshadowroot). To find elements of a ShadowRoot, use another locator strategy such as the cssSelector (for more info see [Navigating ShadowRoots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)).
+Also, be aware that the XPath locator cannot be used to locate elements belonging to a [WebShadowRoot object](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webshadowroot). To find elements of a ```WebShadowRoot```, use another locator strategy such as the cssSelector (for more info see [Navigating ShadowRoots](https://github.com/GCuser99/SeleniumVBA/wiki#navigating-shadow-roots)).
 
 **Locating by LinkText.** Use this locator when you know the link text used within an anchor tag. Note that this locator is case-sensitive.
 
