@@ -102,11 +102,11 @@ driver.Shutdown 'Step 6 - shuts the driver down
 ```
 Each basic flow step is briefly described below.
 
-**Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods StartChrome, StartEdge, StartFirefox, or StartIE depending on which browser will be automated.
+**Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods ```StartChrome```, ```StartEdge```, ```StartFirefox```, or ```StartIE``` depending on which browser will be automated.
 
-**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected Start* method. Only one browser session per initialized WebDriver is allowed. Multiple sessions can be actuated by instantiating multiple WebDriver objects. The OpenBrowser method optionally takes a WebCapabilities object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
+**Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected ```Start*``` method. Only one browser session per initialized ```WebDriver``` is allowed. Multiple sessions can be actuated by instantiating multiple ```WebDrive```r objects. The ```OpenBrowser``` method optionally takes a ```WebCapabilities``` object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
-**Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The WebDriver will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use an [explicit or implicit Wait method](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits) of the WebDriver class to make sure the web page has reached stasis before interacting with it.
+**Step 3 - Web Page Navigation.** Opens the given URL in your web browser. The ```WebDriver``` will wait until the page has loaded before returning control to your calling procedure. However, be aware that web page scripts and dynamic content may continue past the point that navigation has completed, so it is usually good practice to use an [explicit or implicit Wait method](https://github.com/GCuser99/SeleniumVBA/wiki#explicit-and-implicit-waits) of the ```WebDriver``` class to make sure the web page has reached stasis before interacting with it.
 
 **Step 4 - Element Interaction.** There are many methods available in SeleniumVBA that can be used to interact with the elements on the page. The interaction will usually start with one of the element(s) "Find*" methods to locate the element(s), followed by actions such as with the ```Click```, ```SendKeys```, ```GetText```, ```GetAttribute```, or ```TableToArray``` methods.
 
@@ -128,7 +128,7 @@ However, if referencing the SeleniumVBA Add-in externally, the following syntax 
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
 ```
-There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include WebCapabilities, WebCookies, WebActionChain, WebAlert, WebWindow, and WebWindows classes. These must be initialized after the WebDriver Start* method has been called as in the code below:
+There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called as in the code below:
 ```vba
 Dim caps as WebCapabilities
 Dim cookies as WebCookies
