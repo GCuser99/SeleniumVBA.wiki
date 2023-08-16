@@ -308,13 +308,13 @@ Set actions = driver.ActionChain 'this is the way to instantiate a WebActionChai
 actions.MoveToElement(elemEmail).Click
 actions.SendKeys("my@email.com").Perform 'the chain must end in Perform to be executed
 ```
-Method 2 - Using WebDriver Class's ActionChain Method:
+Method 2 - Using ```WebDriver``` Class's ```ActionChai```n Method:
 ```vba
 Set elemEmail = driver.FindElement(by.Name, "email")
 'Note that entire chain + perform must be on one line for this method to work
 driver.ActionChain.MoveToElement(elemEmail).Click.SendKeys("my@email.com").Perform
 ```
-There are [over 20 WebActionChain methods](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webactionchain) that can be used for complex keyboard and mouse interaction sequences. Use the Keyboard class for advanced key press support.
+There are [over 20 ```WebActionChain``` methods](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#webactionchain) that can be used for complex keyboard and mouse interaction sequences. Use the ```WebKeyboard``` class for advanced key press support.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
@@ -616,7 +616,7 @@ In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that 
 
 ### Executing JavaScript Code
 
-To execute JavaScript in SeleniumVBA, you need to call the ```ExecuteScript``` method of the WebDriver class. Here's an example:
+To execute JavaScript in SeleniumVBA, you need to call the ```ExecuteScript``` method of the ```WebDriver``` class. Here's an example:
 ```vba
 driver.ExecuteScript("window.scrollBy(0, 1000)")
 ```
@@ -670,9 +670,9 @@ driver.Wait 1000
 driver.PageToHTMLFile "source.html"     'saves to [ThisWorkbook.Path]\source.html
 driver.PageToHTMLFile ".\source.html"   'saves to [ThisWorkbook.Path]\source.html
 driver.PageToHTMLFile "..\source.html"  'saves to the parent folder of the folder where ThisWorkbook resides
-driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves to the htmlfiles folder located under the folder where ThisWorkbook resides
+driver.PageToHTMLFile ".\htmlfiles\source.html"  'saves to the htmlfiles folder located under the folder where ```ThisWorkbook``` resides
 ```
-Please note that the path of the active VBA project's host document location [ThisWorkbook.Path] is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
+Please note that the path of the active VBA project's host document location [```ThisWorkbook.Path```] is not necessarily the same as the path where the SeleniumVBA code library is located, which can be called externally.
 
 **OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the associated local drive location, and not to the cloud location.
 
