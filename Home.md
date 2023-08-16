@@ -249,7 +249,7 @@ driver.CloseBrowser
 driver.Shutdown
 ```
 
-**The TableToArray Method.** This method of the WebDriver class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ```ignoreHeader``` (default=False), ```ignoreFooter``` (default=False), and ```createSpanData``` (default=True) input parameters to customize the result. The ```createSpanData``` will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
+**The TableToArray Method.** This method of the ```WebDriver``` class efficiently parses a table or tbody element into 2-D variant array holding the cell text values. Use the optional ```ignoreHeader``` (default=False), ```ignoreFooter``` (default=False), and ```createSpanData``` (default=True) input parameters to customize the result. The ```createSpanData``` will fill in (replicate) missing spanner data resulting in an orderly 2-D data matrix. The ```TableToArray``` also handles nested tables. Example usage:
 ```vba
 tableArray = driver.FindElement(By.ID, "mytable").TableToArray()
 ```
@@ -308,7 +308,7 @@ Set actions = driver.ActionChain 'this is the way to instantiate a WebActionChai
 actions.MoveToElement(elemEmail).Click
 actions.SendKeys("my@email.com").Perform 'the chain must end in Perform to be executed
 ```
-Method 2 - Using ```WebDriver``` Class's ```ActionChai```n Method:
+Method 2 - Using ```WebDriver``` Class's ```ActionChain``` Method:
 ```vba
 Set elemEmail = driver.FindElement(by.Name, "email")
 'Note that entire chain + perform must be on one line for this method to work
@@ -486,7 +486,7 @@ caps.SaveToFile "%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json"
 driver.Wait 1000
 driver.Shutdown
 ```
-Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the ```OpenBrowser``` method via the ```WebCapabilities``` object will be merged with the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the ```initializeFromSettingsFile parameter``` to False as in the following: 
+Keep in mind that if you use this method to pre-load capabilities, any capabilities that you do explicitly pass to the ```OpenBrowser``` method via the ```WebCapabilities``` object will be merged with the capabilities that are preloaded by default. If you would like to ignore the pre-loaded capabilities, then you can set the ```initializeFromSettingsFile``` parameter to False as in the following: 
 ```vba
 'initializeFromSettingsFile:=False tells SeleniumVBA to not use
 'the preloaded capabilities from settings file (default=True)
@@ -626,7 +626,7 @@ It's also possible to pass arguments to the JavaScript code being executed. Here
 ```vba
 result = driver.ExecuteScript("return arguments[0] * arguments[1];", 5, 10)
 ```
-In this example, the ExecuteScript method is passed two arguments, 5 and 10, and the JavaScript code in the first argument multiplies these two numbers and returns the result. The result of the script execution is stored in the result variable. 
+In this example, the ```ExecuteScript``` method is passed two arguments, 5 and 10, and the JavaScript code in the first argument multiplies these two numbers and returns the result. The result of the script execution is stored in the result variable. 
 
 Note that any number of arguments can follow the script string argument. SeleniumVBA object arguments of type ```WebElement```, ```WebElements```, and ```WebShadowRoot``` can also be passed to and returned from the ```ExecuteScript``` method.
 
