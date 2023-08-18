@@ -98,10 +98,6 @@ driver.OpenBrowser caps
 |WebCapabilities|AddExtensions|Adds a list of option extensions|
 |WebCapabilities|AddWindowTypes|Adds a list of option windowTypes|
 |WebCapabilities|Dictionary|Returns a capabilities Dictionary object|
-|WebCapabilities|InitializeForChrome|Initializes capabilities object for Chrome browser|
-|WebCapabilities|InitializeForEdge|Initializes capabilities object for Edge browser|
-|WebCapabilities|InitializeForFirefox|Initializes capabilities object for Firefox browser|
-|WebCapabilities|InitializeForIE|Initializes capabilities object for Edge IE Mode browser|
 |WebCapabilities|LoadFromFile|Loads the capabilities from file path|
 |WebCapabilities|RemoveControlNotification|Removes control notification for Edge/Chrome|
 |WebCapabilities|RunIncognito|Runs incognito/private argument mode|
