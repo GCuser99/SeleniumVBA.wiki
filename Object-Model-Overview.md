@@ -347,6 +347,10 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 |WebDriverManager|AlignIEDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
 |WebDriverManager|CheckCompatibilityLevel|Returns the compatibility level between a pair of version strings|
 |WebDriverManager|DefaultDriverFolder|Sets the default driver folder path|
+|WebDriverManager|DeleteChromeDriver|Deletes the Chrome Driver from the specified path|
+|WebDriverManager|DeleteEdgeDriver|Deletes the Edge Driver from the specified path|
+|WebDriverManager|DeleteFirefoxDriver|Deletes the Firefox Driver from the specified path|
+|WebDriverManager|DeleteIEDriver|Deletes the IE Driver from the specified path|
 |WebDriverManager|DownloadAndInstallDriver|Downloads and installs the specified Driver version|
 |WebDriverManager|GetCompatibleDriverVersion|Returns the most recent compatible Driver version|
 |WebDriverManager|GetDownloadsFolderPath|Returns the folder path to the local Downloads folder|
@@ -363,7 +367,7 @@ This class provides a mechanism to represent webpage HTML elements as objects an
 ```vba
 Dim elem As  New WebElement
  
-Set elem  = driver.FindElement (by.Name, "Jose")
+Set elem  = driver.FindElement (By.Name, "Jose")
 elem.Click()
 ```
  
@@ -464,7 +468,7 @@ This class is used to automate keyboard actions. Use in conjunction with the Web
 Dim keys as New WebKeyboard
 ...
 keySeq = "This is COOKL!" & keys.LeftKey & keys.LeftKey & keys.LeftKey & keys.DeleteKey & keys.ReturnKey
-driver.FindElement(by.name, "q").SendKeys keySeq
+driver.FindElement(By.Name, "q").SendKeys keySeq
 ```
  
 | Class  | Method/Property |Description|
