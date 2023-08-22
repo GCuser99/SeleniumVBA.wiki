@@ -2,7 +2,7 @@ Below is an overview of the SeleniumVBA Object Model. See the [Wiki Home](https:
  
 ***
 ### ClassFactory
-This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the ActiveX DLL solution. Example usage:
+This class is used for object instantiation when referencing SeleniumVBA externally from another code project. It is not needed if referencing SeleniumVBA from within the same project or when using the [twinBASIC](https://twinbasic.com/) ActiveX DLL solution. Example usage:
 ```vba
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
@@ -535,7 +535,7 @@ driver.FindElement(By.Name, "q").SendKeys keySeq
 |WebKeyboard|SubtractKey|Returns the Subtract (\uE027) key|
 |WebKeyboard|TabKey|Returns the Tab (\uE004) key|
 |WebKeyboard|UpKey|Returns the Up (\uE013) key|
-|WebKeyboard|ZenkakuHankakuKey|Returns the Command (\uE040) key|
+|WebKeyboard|ZenkakuHankakuKey|Returns the Zenkaku to Hankaku (\uE040) key for Japanese keyboard)|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
