@@ -676,6 +676,11 @@ Please note that the path of the active VBA project's host document location [``
 
 **OneDrive/SharePoint Paths**. When using online cloud storage services such as OneDrive or SharePoint, SeleniumVBA will cast/convert any specified path to the associated local drive location, and not to the cloud location.
 
+**ResolvePath Method**. This method of the ```WebDriver``` class can be used to calculate and return an explicit absolute path, given a relative or symbolic path input. This may be useful for passing a full path to non-SeleniumVBA procedures and/or for testing. Here are several examples:
+```vba
+fullAbsolutePath = driver.ResolvePath(".\") 'returns [ThisWorkbook.Path]
+fullAbsolutePath = driver.ResolvePath("%USERPROFILE%\Documents") 'returns the full path to the Documents folder
+```
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
