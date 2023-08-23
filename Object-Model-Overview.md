@@ -352,7 +352,7 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 |WebDriverManager|DeleteFirefoxDriver|Deletes the Firefox Driver from the specified path|
 |WebDriverManager|DeleteIEDriver|Deletes the IE Driver from the specified path|
 |WebDriverManager|DownloadAndInstallDriver|Downloads and installs the specified Driver version|
-|WebDriverManager|GetCompatibleDriverVersion|Returns the most recent compatible Driver version|
+|WebDriverManager|GetCompatibleDriverVersion|Returns the most recent compatible Driver version given the Browser version|
 |WebDriverManager|GetDownloadsFolderPath|Returns the folder path to the local Downloads folder|
 |WebDriverManager|GetInstalledBrowserVersion|Returns the installed Browser version|
 |WebDriverManager|GetInstalledDriverVersion|Returns the installed Driver version|
