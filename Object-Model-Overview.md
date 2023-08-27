@@ -75,7 +75,7 @@ driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept
 | ---------------- | ------------- | ------------- |
 |WebAlert|Accept|Accepts the active alert|
 |WebAlert|Dismiss|Dismisses the active alert|
-|WebAlert|GetAlertText|Returns the text prompt of the active alert|
+|WebAlert|GetPromptText|Returns the prompt text of the active alert|
 |WebAlert|SendKeys|Sends the specified text to the active prompt-type alert - Selenium special keys not recognized for alerts|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
@@ -161,25 +161,23 @@ Set cookies = driver.CreateCookies
 ### WebDriver
 This class provides the main mechanism to control/automate a browser application. SeleniumVBA supports Chrome, MS Edge, Firefox, and IE emmulation mode. Example usage: 
 ```vba
-    Dim driver As  New WebDriver
-    driver.StartEdge 'starts a driver
-    driver.OpenBrowser 'opens a browser for navigation
-    driver.NavigateTo "https://www.wikipedia.org/"
-    driver.Wait 1000
-    'do some more things
-    driver.CloseBrowser 'close the browser
-    driver.Shutdown 'quit the driver
+Dim driver As  New WebDriver
+driver.StartEdge 'starts a driver
+driver.OpenBrowser 'opens a browser for navigation
+driver.NavigateTo "https://www.wikipedia.org/"
+driver.Wait 1000
+'do some more things
+driver.CloseBrowser 'close the browser
+driver.Shutdown 'quit the driver
 ```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|WebDriver|AcceptAlert|Accepts the active alert. Specify an optional input text if th alert is of the prompt type. DEPRECATED.|
 |WebDriver|ActionChain|Creates an initialized action chain object|
 |WebDriver|ActiveWindow|Returns the active WebWindow object|
 |WebDriver|Clear|Clears the text field of the element|
 |WebDriver|Click|Clicks the element. If element not specified, then clicks on the active element|
 |WebDriver|CloseBrowser|Closes browser without terminating driver instance|
-|WebDriver|CloseWindow|Closes the window of the specified index or handle string - if no window is specified, then the active window is closed - DEPRECATED|
 |WebDriver|CommandWindowStyle|Set the driver command window display mode - defaults to vbHide|
 |WebDriver|CreateCapabilities|Creates a capabilities object - must be performed after initializing the driver using one of the Start* methods|
 |WebDriver|CreateCookies|Creates a cookies object - must be performed after initializing the driver using one of the Start* methods|
@@ -193,7 +191,6 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|DeSelectByIndex|Deselects a dropdown option element with the specified index|
 |WebDriver|DeSelectByValue|Deselects the dropdown option element having the specified value attribute|
 |WebDriver|DeSelectByVisibleText|Deselects the dropdown option element having the specified visible text|
-|WebDriver|DismissAlert|Dismisses the active alert - DEPRECATED|
 |WebDriver|DownloadResource|Downloads a resource (such as an image) contained in an element attribute to a file or folder path - if a folder is specified, then the file will inherit the name of the source|
 |WebDriver|DragAndDrop|Drags and drops the element to the specified target element|
 |WebDriver|ExecuteCDP|Executes a CDP command and returns a dictionary response. Pass command parameters with either a JSON string or a Dictionary object.|
@@ -220,9 +217,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|FindElementsByTagName|Finds all elements that satisfy the specified tag name value|
 |WebDriver|FindElementsByXPath|Finds all elements that satisfy the specified xpath query value|
 |WebDriver|FindElementsFromShadowRoot|Finds all elements in the shadow root for a given selector and value|
-|WebDriver|FullScreenWindow|Sets the current window to full screen mode - DEPRECATED|
 |WebDriver|GetActiveElement|Returns the active element|
-|WebDriver|GetAlertText|Gets the text prompt of the active alert - DEPRECATED|
 |WebDriver|GetAllCookies|Returns the collection of cookies for the current webpage|
 |WebDriver|GetAllSelectedOptions|Returns all selected option elements for the specified dropdown element|
 |WebDriver|GetAriaLabel|Gets the Arial label of the element|
@@ -234,7 +229,6 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetCSSProperty|Gets the specified CSS property of the element|
 |WebDriver|GetCurrentFrameName|Returns the name of the active frame|
 |WebDriver|GetCurrentURL|Returns the current url string|
-|WebDriver|GetCurrentWindowHandle|Returns the active window's handle as a string - DEPRECATED|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
 |WebDriver|GetElementId|Returns the Id string of the specified element object - useful for testing purposes|
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
@@ -250,10 +244,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|GetShadowRoot|Gets the shadow root hosted by the element|
 |WebDriver|GetTagName|Gets the tag name of the element|
 |WebDriver|GetText|Gets the text of the element - set optional visibleOnly to False to return text whether hidden or not|
-|WebDriver|GetTitle|Gets the active browser window's title - DEPRECATED|
 |WebDriver|GetUserAgent|Returns the user agent string - must be called after OpenBrowser|
-|WebDriver|GetWindowHandles|Returns all windows' handles as a string array - DEPRECATED|
-|WebDriver|GetWindowRect|Returns a dictionary containing x, y, width, and height in screen pixels of the active window - DEPRECATED|
 |WebDriver|GoBack|Simulates clicking the back arrow on the browser window|
 |WebDriver|GoForward|Simulates clicking the forward arrow on the browser window|
 |WebDriver|HasAttribute|Returns a boolean indicating if the element has the specified attribute|
@@ -267,8 +258,6 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|IsPageFound|Checks if the current url is equal to the specified url|
 |WebDriver|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
-|WebDriver|MaximizeWindow|Maximize the active window - DEPRECATED|
-|WebDriver|MinimizeWindow|Minimize the active window - DEPRECATED|
 |WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
 |WebDriver|OpenBrowser|Opens browser instance with specified capabilities|
@@ -301,18 +290,13 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SelectByVisibleText|Selects a dropdown option element with the specified visible text|
 |WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys and chords|
 |WebDriver|SendKeysToOS|Sends a key sequence to the active or specified OS window - see WebKeyboard class for how to send special keys and chords. This method can optionally run on a delayed separate thread to interact with inline execution-blocking windows|
-|WebDriver|SetAlertText|Sends the specified text to the active prompt alert - DEPRECATED|
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
 |WebDriver|SetFocus|Sets the focus to the specified element|
-|WebDriver|SetFocusNoScroll|Sets the focus to the element without scrolling - DEPRECATED|
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
 |WebDriver|SetHightlightFoundElems|Highlights/unhighlights future found element(s) with color|
-|WebDriver|SetWindowPosition|Sets the position in screen pixels for the active window - DEPRECATED|
-|WebDriver|SetWindowRect|Sets the position and size in screen pixels for the active window - DEPRECATED|
-|WebDriver|SetWindowSize|Sets the size in screen pixels for the active window - DEPRECATED|
 |WebDriver|Shutdown|Shuts down all driver instances attached to this driver's port|
 |WebDriver|StartChrome|Start a Chrome driver|
 |WebDriver|StartEdge|Start an Edge driver|
@@ -323,9 +307,7 @@ This class provides the main mechanism to control/automate a browser application
 |WebDriver|SwitchToDefaultContent|Switches focus to the frame of the main document|
 |WebDriver|SwitchToFrame|Switches focus to the frame element|
 |WebDriver|SwitchToFrameByIndex|Switches focus to the frame indicated by the specified index|
-|WebDriver|SwitchToNewWindow|Opens and activates a new window of the specified type - DEPRECATED|
 |WebDriver|SwitchToParentFrame|Switches focus to the active frame's parent|
-|WebDriver|SwitchToWindow|Activates the window of the specified index or handle string - DEPRECATED|
 |WebDriver|TableToArray|Returns an array holding the text values from a table or tbody element|
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
@@ -366,7 +348,7 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 This class provides a mechanism to represent webpage HTML elements as objects and perform various actions on the related elements. Example usage: 
 ```vba
 Dim elem As  New WebElement
- 
+...
 Set elem  = driver.FindElement (By.Name, "Jose")
 elem.Click()
 ```
@@ -436,7 +418,6 @@ elem.Click()
 |WebElement|SendKeys|Sends a key sequence to this element|
 |WebElement|SetAttribute|Sets the attribute of this element|
 |WebElement|SetFocus|Scrolls and set the focus to this element|
-|WebElement|SetFocusNoScroll|Sets the focus to this element without scrolling - DEPRECATED|
 |WebElement|Submit|Submits a form element|
 |WebElement|SwitchToFrame|Switches to this frame element|
 |WebElement|TableToArray|Returns an array holding the text values from a table or tbody element|
@@ -481,7 +462,6 @@ driver.FindElement(By.Name, "q").SendKeys keySeq
 |WebKeyboard|Chord|Returns modifier key(s) down, keys to send, modifier key(s) up sequence|
 |WebKeyboard|ClearKey|Returns the Clear (\uE005) key|
 |WebKeyboard|CommandKey|Returns the Command (\uE03d) key|
-|WebKeyboard|ControlKey|Returns the Control (\uE009) key - DEPRECATED|
 |WebKeyboard|CtrlAltKeys|Returns the CtrlAlt (\uE009 + \uE00a) keys|
 |WebKeyboard|CtrlKey|Returns the Ctrl (\uE009) key|
 |WebKeyboard|CtrlShiftKeys|Returns the CtrlShift (\uE009 + \uE008) keys|
