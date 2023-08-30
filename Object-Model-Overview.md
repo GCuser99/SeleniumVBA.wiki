@@ -13,12 +13,10 @@ Set driver = SeleniumVBA.New_WebDriver
 |ClassFactory|New_WebCookie|Instantiates a WebCookie object|
 |ClassFactory|New_WebDriver|Instantiates a WebDriver object|
 |ClassFactory|New_WebDriverManager|Instantiates a WebDriverManager object|
-|ClassFactory|New_WebElement|Instantiates a WebElement object|
 |ClassFactory|New_WebElements|Instantiates a WebElements object|
 |ClassFactory|New_WebJsonConverter|Instantiates a WebJsonConverter object - this is optional as this object is predeclared|
 |ClassFactory|New_WebKeyboard|Instantiates a WebKeyboard object - this is optional as this object is predeclared|
 |ClassFactory|New_WebPrintSettings|Instantiates a WebPrintSettings object|
-|ClassFactory|New_WebShadowRoot|Instantiates a WebShadowRoot object|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
@@ -570,6 +568,7 @@ This class is used to manage window properties. Can be instantiated using Active
 |WebWindow|Minimize|Minimize this window|
 |WebWindow|SetPosition|Sets the position for this window in screen pixels|
 |WebWindow|SetSize|Sets the size for this window in screen pixels|
+|WebWindow|SwitchTo|Activates this window|
 |WebWindow|Title|Gets this window's browser title|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
