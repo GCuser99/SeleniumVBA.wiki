@@ -128,11 +128,15 @@ However, if referencing the SeleniumVBA Add-in externally, the following syntax 
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
 ```
-There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called as in the code below:
+There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebElement```, ```WebShadowRoot```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called as in the code below:
 ```vba
 Dim caps as WebCapabilities
 Dim cookies as WebCookies
 Dim actions as WebActionChain
+Dim window as WebWindow
+Dim windows as WebWindows
+Dim shadowRoot as WebShadowRoot
+Dim element as WebElement
 Dim driver as New WebDriver
 
 driver.StartChrome
@@ -140,6 +144,12 @@ driver.StartChrome
 set caps = driver.CreateCapabilities
 set cookies = driver.CreateCookies   
 Set actions = driver.ActionChain
+Set windows = driver.Windows
+Set window = driver.ActiveWindow
+Set window = driver.Windows.SwitchToByTitle("Google")
+Set window = windows(3)
+Set shadowRoot = driver.GetShadowRoot
+Set element = driver.FindElementById("list")
 ```
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
