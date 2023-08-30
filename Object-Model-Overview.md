@@ -75,7 +75,7 @@ driver.SwitchToAlert.SendKeys("hola mi nombre es Jose").Accept
 | ---------------- | ------------- | ------------- |
 |WebAlert|Accept|Accepts the active alert|
 |WebAlert|Dismiss|Dismisses the active alert|
-|WebAlert|GetPromptText|Returns the prompt text of the active alert|
+|WebAlert|GetText|Returns the prompt text of the active alert|
 |WebAlert|SendKeys|Sends the specified text to the active prompt-type alert - Selenium special keys not recognized for alerts|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
