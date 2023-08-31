@@ -141,7 +141,7 @@ The table below summarizes the means of instantiation for all SeleniumVBA classe
 |WebCookies|No|No|Dim cookies as WebCookies<br>Set cookies = driver.GetAllCookies|
 |WebDriver|Yes|No|Dim driver as New WebDriver|
 |WebDriverManager|Yes|No|Dim manager as New WebDriverManager|
-|WebElement|No|No|Dim element as WebElement<br>Set element = driver.FindElementByName("Jose")|
+|WebElement|No|No|Dim elem as WebElement<br>Set elem = driver.FindElementByName("Jose")|
 |WebElements|Yes|No|Dim element as New WebElements|
 |WebJsonConverter|Yes|Yes|WebJsonConverter.ConvertToJson(dictionary)|
 |WebKeyboard|Yes|Yes|WebKeyboard.CtrlKey|
