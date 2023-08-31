@@ -134,7 +134,7 @@ The table below summarizes the means of instantiation for all SeleniumVBA classe
 
 |Class|Creatable with New keyword?|Predeclared?|Example Instantiation|
 | ---------------- | ------------- | ------------- |------------- |
-|WebActionChain|Yes|No|Dim actions as WebActionChain: Set actions = driver.ActionChain|
+|WebActionChain|No|No|Dim actions as WebActionChain: Set actions = driver.ActionChain|
 |WebAlert|No|No|Dim alert as WebAlert: Set alert = driver.SwitchToAlert|
 |WebCapabilities|No|No|Dim caps as WebCapabilities: Set caps = driver.CreateCapabilities|
 |WebCookie|Yes|No|Dim cookie as New WebCookie|
