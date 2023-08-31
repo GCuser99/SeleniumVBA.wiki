@@ -132,7 +132,7 @@ There are several SeleniumVBA classes that cannot be instantiated in the ways sh
 
 The table below summarizes the means of instantiation for all SeleniumVBA classes:
 
-|Class|Creatable with New?|Predeclared?|Example Instantiation|
+|Class|Creatable with New keyword?|Predeclared?|Example Instantiation|
 | ---------------- | ------------- | ------------- |------------- |
 |WebActionChain|Yes|No|Dim actions as WebActionChain: Set actions = driver.ActionChain|
 |WebAlert|No|No|Dim alert as WebAlert: Set alert = driver.SwitchToAlert|
