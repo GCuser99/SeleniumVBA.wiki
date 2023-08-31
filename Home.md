@@ -128,7 +128,9 @@ However, if referencing the SeleniumVBA Add-in externally, the following syntax 
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
 ```
-There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebElement```, ```WebShadowRoot```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called. The table below summarizes the means of instantiation for all SeleniumVBA classes:
+There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebElement```, ```WebShadowRoot```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called. 
+
+The table below summarizes the means of instantiation for all SeleniumVBA classes:
 
 |Class|Creatable with New?|Predeclared?|Example Instantiation|
 | ---------------- | ------------- | ------------- |------------- |
