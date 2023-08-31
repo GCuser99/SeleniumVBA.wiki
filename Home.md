@@ -134,21 +134,21 @@ The table below summarizes the means of instantiation for all SeleniumVBA classe
 
 |Class|Creatable with New keyword?|Predeclared?|Example Instantiation|
 | ---------------- | ------------- | ------------- |------------- |
-|WebActionChain|No|No|Dim actions as WebActionChain: Set actions = driver.ActionChain|
-|WebAlert|No|No|Dim alert as WebAlert: Set alert = driver.SwitchToAlert|
-|WebCapabilities|No|No|Dim caps as WebCapabilities: Set caps = driver.CreateCapabilities|
+|WebActionChain|No|No|Dim actions as WebActionChain<br>Set actions = driver.ActionChain|
+|WebAlert|No|No|Dim alert as WebAlert<br>Set alert = driver.SwitchToAlert|
+|WebCapabilities|No|No|Dim caps as WebCapabilities<br>Set caps = driver.CreateCapabilities|
 |WebCookie|Yes|No|Dim cookie as New WebCookie|
-|WebCookies|No|No|Dim cookies as WebCookies: Set cookies = driver.GetAllCookies|
+|WebCookies|No|No|Dim cookies as WebCookies<br>Set cookies = driver.GetAllCookies|
 |WebDriver|Yes|No|Dim driver as New WebDriver|
 |WebDriverManager|Yes|No|Dim manager as New WebDriverManager|
-|WebElement|No|No|Dim element as WebElement: Set element = driver.FindElementByName("Jose")|
+|WebElement|No|No|Dim element as WebElement<br>Set element = driver.FindElementByName("Jose")|
 |WebElements|Yes|No|Dim element as New WebElements|
 |WebJsonConverter|Yes|Yes|WebJsonConverter.ConvertToJson(dictionary)|
 |WebKeyboard|Yes|Yes|WebKeyboard.CtrlKey|
 |WebPrintSettings|Yes|No|Dim settings as New WebPrintSettings|
-|WebShadowRoot|No|No|Dim shadowRoot as WebShadowRoot: Set shadowRoot = driver.GetShadowRoot|
-|WebWindow|No|No|Dim window as WebWindow: Set window = driver.ActiveWindow|
-|WebWindows|No|No|Dim windows as WebWindows: Set windows = driver.Windows|
+|WebShadowRoot|No|No|Dim shadowRoot as WebShadowRoot<br>Set shadowRoot = driver.GetShadowRoot|
+|WebWindow|No|No|Dim window as WebWindow<br>Set window = driver.ActiveWindow|
+|WebWindows|No|No|Dim windows as WebWindows<br>Set windows = driver.Windows|
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
