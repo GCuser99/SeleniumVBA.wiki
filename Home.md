@@ -128,29 +128,25 @@ However, if referencing the SeleniumVBA Add-in externally, the following syntax 
 Dim driver As SeleniumVBA.WebDriver
 Set driver = SeleniumVBA.New_WebDriver
 ```
-There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebElement```, ```WebShadowRoot```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called as in the code below:
-```vba
-Dim caps as WebCapabilities
-Dim cookies as WebCookies
-Dim actions as WebActionChain
-Dim window as WebWindow
-Dim windows as WebWindows
-Dim shadowRoot as WebShadowRoot
-Dim element as WebElement
-Dim driver as New WebDriver
+There are several SeleniumVBA classes that cannot be instantiated in the ways shown above because they require browser-specific initializations. They include ```WebCapabilities```, ```WebCookies```, ```WebActionChain```, ```WebAlert```, ```WebElement```, ```WebShadowRoot```, ```WebWindow```, and ```WebWindows``` classes. These must be initialized after the ```Start*``` method has been called. The table below summarizes the means of instantiation for all SeleniumVBA classes:
 
-driver.StartChrome
-
-set caps = driver.CreateCapabilities
-set cookies = driver.CreateCookies   
-Set actions = driver.ActionChain
-Set windows = driver.Windows
-Set window = driver.ActiveWindow
-Set window = driver.Windows.SwitchToByTitle("Google")
-Set window = windows(3)
-Set shadowRoot = driver.GetShadowRoot
-Set element = driver.FindElementById("list")
-```
+|Class|Creatable with New?|Predeclared?|Example Instantiation|
+| ---------------- | ------------- | ------------- |------------- |
+|WebActionChain|Yes|No|Dim actions as WebActionChain: Set actions = driver.ActionChain|
+|WebAlert|No|No|Dim alert as WebAlert: Set alert = driver.SwitchToAlert|
+|WebCapabilities|No|No|Dim caps as WebCapabilities: Set caps = driver.CreateCapabilities|
+|WebCookie|Yes|No|Dim cookie as New WebCookie|
+|WebCookies|No|No|Dim cookies as WebCookies: Set cookies = driver.GetAllCookies|
+|WebDriver|Yes|No|Dim driver as New WebDriver|
+|WebDriverManager|Yes|No|Dim manager as New WebDriverManager|
+|WebElement|No|No|Dim element as WebElement: Set element = driver.FindElementByName("Jose")|
+|WebElements|Yes|No|Dim element as New WebElements|
+|WebJsonConverter|Yes|Yes|WebJsonConverter.ConvertToJson(dictionary)|
+|WebKeyboard|Yes|Yes|WebKeyboard.CtrlKey|
+|WebPrintSettings|Yes|No|Dim settings as New WebPrintSettings|
+|WebShadowRoot|No|No|Dim shadowRoot as WebShadowRoot: Set shadowRoot = driver.GetShadowRoot|
+|WebWindow|No|No|Dim window as WebWindow: Set window = driver.ActiveWindow|
+|WebWindows|No|No|Dim windows as WebWindows: Set windows = driver.Windows|
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
