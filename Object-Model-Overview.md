@@ -442,7 +442,7 @@ This class is used for managing a collection of WebElement objects.
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
 ### WebKeyboard
-This class is used to automate keyboard actions. Use in conjunction with the WebDriver object's SendKeys method, and with the WebActionChain object's methods. Example usage: 
+This class is used to automate keyboard actions. Use in conjunction with the WebDriver object's SendKeys method, and with the WebActionChain object's methods. This class is predeclared. Example usage: 
 ```vba
 Dim keys as New WebKeyboard
 ...
