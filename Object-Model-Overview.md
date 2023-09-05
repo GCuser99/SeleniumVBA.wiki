@@ -396,7 +396,7 @@ elem.Click()
 |WebElement|GetTagName|Gets the Tag name of this element|
 |WebElement|GetText|Gets the text of this element - set optional visibleOnly to False to return text whether hidden or not|
 |WebElement|HasAttribute|Returns a boolean indicating if this element has the specified attribute|
-|WebElement|HasFocus|"Returns a boolean indicating if the element has the focus"|
+|WebElement|HasFocus|Returns a boolean indicating if the element has the focus|
 |WebElement|HasProperty|Returns a boolean indicating if this element has the specified property|
 |WebElement|Highlight|Highlights with color this element|
 |WebElement|IsDisplayed|Returns a boolean indicating if this element is displayed|
