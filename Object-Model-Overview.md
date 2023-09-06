@@ -151,6 +151,7 @@ Set cookies = driver.CreateCookies
 |WebCookies|Item|Returns the cookie of the provided name|
 |WebCookies|LoadFromFile|Loads the cookie collection from a file path|
 |WebCookies|Remove|Removes a cookie corresponding to the given index or cookie object|
+|WebCookies|RemoveAll|Removes all member cookie objects from the collection|
 |WebCookies|SaveToFile|Saves the cookie collection to a file path|
 |WebCookies|Size|Returns the number of cookies in the collection|
  
@@ -436,6 +437,7 @@ This class is used for managing a collection of WebElement objects.
 |WebElements|Highlight|Highlights this element collection with color|
 |WebElements|Item|Returns the element corresponding to the given index|
 |WebElements|Remove|Removes an element corresponding to the given index or element object|
+|WebElements|RemoveAll|Removes all member element objects from the collection|
 |WebElements|Size|Returns the number of elements in the collection|
 |WebElements|UnHighlight|Unhighlights this element collection|
  
