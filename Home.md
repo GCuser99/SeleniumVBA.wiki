@@ -328,7 +328,7 @@ There are [over 20 ```WebActionChain``` methods](https://github.com/GCuser99/Sel
 ***
 
 ### Navigating Shadow Roots
-A shadow root is a DOM subtree that is rendered separately from a document's main DOM tree. Unfortunately, the locator strategies above will not function in the usual way to "find" an element within one of these shadow root subtrees. To expose the shadow root's DOM subtree, use the ```FindElement``` method to return the ```WebElement``` that hosts the target shadow root, and then call the ```GetShadowRoot``` method from the host element to return the ```WebShadowRoot``` object. The ```WebShadowRoot``` class supports both ```FindElement``` and ```FindElements``` methods for locating elements within the shadow root.
+A shadow root is a DOM subtree that is rendered separately from a document's main DOM tree. Unfortunately, the locator strategies above will not function in the usual way to "find" an element within one of these shadow root subtrees. To expose the shadow root's DOM subtree, use the ```FindElement``` method to return the ```WebElement``` that hosts the target shadow root, and then call the ```GetShadowRoot``` method from the host element to return the ```WebShadowRoot``` object. The ```WebShadowRoot``` class supports the ```FindElement``` and ```FindElements``` methods for locating elements within the shadow root.
 
 To illustrate with an example, below we find the Chrome browser's version number on the Chrome Settings page. Examination of the full XPath to the div element that holds the version text reveals the shadow-root nodes indicated as "//" below, and the elements that host each of the shadow roots having the tag names "settings-ui", "settings-main", and "settings-about-page":
 ```vba
