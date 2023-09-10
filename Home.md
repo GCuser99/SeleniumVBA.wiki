@@ -340,20 +340,21 @@ Dim driver As New WebDriver
 Dim shadowHost1 As WebElement
 Dim shadowHost2 As WebElement
 Dim shadowHost3 As WebElement
-Dim shadowHost4 As WebElement
+Dim targetElement As WebElement
     
 driver.StartChrome
 driver.OpenBrowser
     
 driver.NavigateTo "chrome://settings/help"
 driver.Wait 1000
-    
+
+'below navigates through three shadow roots to find the target
 Set shadowHost1 = driver.FindElement(By.TagName, "settings-ui")
 Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.TagName, "settings-main")
 Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.TagName, "settings-about-page")
-Set shadowHost4 = shadowHost3.GetShadowRoot.FindElement(By.ClassName, "secondary")
+Set targetElement = shadowHost3.GetShadowRoot.FindElement(By.ClassName, "secondary")
 
-Debug.Print shadowHost4.GetText
+Debug.Print targetElement.GetText
     
 driver.CloseBrowser
 driver.Shutdown
