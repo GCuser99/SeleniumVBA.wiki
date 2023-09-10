@@ -348,7 +348,7 @@ driver.OpenBrowser
 driver.NavigateTo "chrome://settings/help"
 driver.Wait 1000
 
-'below navigates through three shadow roots to find the target
+'below navigates through three nested shadow roots to find the target
 Set shadowHost1 = driver.FindElement(By.TagName, "settings-ui")
 Set shadowHost2 = shadowHost1.GetShadowRoot.FindElement(By.TagName, "settings-main")
 Set shadowHost3 = shadowHost2.GetShadowRoot.FindElement(By.TagName, "settings-about-page")
