@@ -511,10 +511,8 @@ driver.OpenBrowser caps 'here is where caps is passed to driver
 Sub firefox_full_screenshot()
     'this test shows how to run a Selenium command (http end point) that is not currently wrapped in SeleniumVBA
     'the command below (Firefox only) takes a screenshot of the entire page (beyond the viewport)
-    Dim driver As WebDriver
+    Dim driver As New WebDriver
     Dim strB64 As String
-    
-    Set driver = New WebDriver
     
     'driver.DefaultIOFolder = ThisWorkbook.path '(this is the default)
     
@@ -541,14 +539,10 @@ End Sub
 ```vba
 Sub cdp_enhanced_screenshot()
     'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
-    Dim driver As SeleniumVBA
-    Dim jc As SeleniumVBA
+    Dim driver As New WebDriver
     Dim params As New Dictionary
     'Dim clipRect As New Dictionary
     Dim strB64 As String
-    
-    Set driver = New WebDriver
-    Set jc = New WebJsonConverter
     
     driver.StartEdge
     driver.OpenBrowser
@@ -574,7 +568,7 @@ Sub cdp_enhanced_screenshot()
     params.Add "optimizeForSpeed", False 'defaults to false
 
     'qc the inputs in JSON format
-    Debug.Print jc.ConvertToJson(params, 4)
+    Debug.Print WebJsonConverter.ConvertToJson(params, 4)
     
     'send the cdp command to the WebDriver and return "data" key of the response Dictionary
     strB64 = driver.ExecuteCDP("Page.captureScreenshot", params)("value")("data")
