@@ -892,7 +892,7 @@ If the open windows can be differentiated by using their titles, then the follow
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
-dim childWindow as WebWindow
+Dim childWindow as WebWindow
 
 driver.StartChrome
 driver.OpenBrowser
@@ -918,7 +918,7 @@ And lastly, if window titles are not unique, then the ```SwitchToNext``` method 
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
-dim childWindow as WebWindow
+Dim childWindow as WebWindow
 
 driver.StartChrome
 driver.OpenBrowser
@@ -974,7 +974,7 @@ driver.Shutdown
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
-dim childWindow as WebWindow
+Dim childWindow as WebWindow
 
 driver.StartChrome
 driver.OpenBrowser
