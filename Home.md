@@ -209,7 +209,7 @@ The ```WebCapabilities``` object should be instantiated using ```WebDriver.Creat
 Dim caps as WebCapabilities, driver as new WebDriver
 
 driver.StartEdge
-Set caps = driver.MakeCapabilities
+Set caps = driver.CreateCapabilities
 caps.RunInvisble
 driver.OpenBrowser caps
 ```
