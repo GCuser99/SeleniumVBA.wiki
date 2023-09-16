@@ -506,79 +506,75 @@ driver.OpenBrowser caps 'here is where caps is passed to driver
 ``` 
 **The ExecuteCmd Method.** This method of the WebDriver class can be used to test HTTP endpoint commands that have not been wrapped by SeleniumVBA. Each command consists of the command path (such as ```/session/$sessionId/moz/screenshot/full```) and an input parameter Dictionary object (if inputs are required). Input arguments in the actual command path (for example "sessionId") should be prefixed using the "$" in the path. The "sessionId" input parameter, in particular, needs not be included in the parameters dictionary, as it will be included automatically. The return package is always a Dictionary object with a root key of "value". Of course, it is your responsibility to research how to construct the command and input parameters (if any), and how to parse the return package.
 ```vba
-Sub firefox_full_screenshot()
-    'this test shows how to run a Selenium command (http end point) that is not currently wrapped in SeleniumVBA
-    'the command below (Firefox only) takes a screenshot of the entire page (beyond the viewport)
-    Dim driver As New WebDriver
-    Dim strB64 As String
+'this test shows how to run a Selenium command (http end point) that is not currently wrapped in SeleniumVBA
+'the command below (Firefox only) takes a screenshot of the entire page (beyond the viewport)
+Dim driver As New WebDriver
+Dim strB64 As String
     
-    'driver.DefaultIOFolder = ThisWorkbook.path '(this is the default)
+'driver.DefaultIOFolder = ThisWorkbook.path '(this is the default)
     
-    driver.StartFirefox
-    driver.OpenBrowser
+driver.StartFirefox
+driver.OpenBrowser
     
-    driver.NavigateTo "https://www.wikipedia.org/"
-    driver.Wait 1000
+driver.NavigateTo "https://www.wikipedia.org/"
+driver.Wait 1000
     
-    'all arguments in the command path string must be pefixed with "$", including sessionId
-    'command parameters (if required) can be passed as either a dictionary object or valid JSON string
-    strB64 = driver.ExecuteCmd("GET", "/session/$sessionId/moz/screenshot/full")("value")
+'all arguments in the command path string must be pefixed with "$", including sessionId
+'command parameters (if required) can be passed as either a dictionary object or valid JSON string
+strB64 = driver.ExecuteCmd("GET", "/session/$sessionId/moz/screenshot/full")("value")
     
-    'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
-    driver.SaveBase64StringToFile strB64, ".\screenshotfull.png"
+'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
+driver.SaveBase64StringToFile strB64, ".\screenshotfull.png"
 
-    driver.Wait 1000
+driver.Wait 1000
     
-    driver.CloseBrowser
-    driver.Shutdown
-End Sub
+driver.CloseBrowser
+driver.Shutdown
 ```
 **The ExecuteCDP Method.** This method of the ```WebDriver``` class provides a low-level interface to interact with the Chrome\Edge browsers using the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). To use the ```ExecuteCDP``` command, specify the command name (such as ```Page.captureScreenshot```) and if inputs arguments are required, a ```Dictionary``` object containing input parameter key names and values. The return payload is always a ```Dictionary``` with a root key of "value". The ```ExecuteCDP``` packages the input arguments into a CDP JSON object, sends the command to the Webdriver through two special Selenium http endpoints (one for Edge and one for Chrome), and then receives the payload from the WebDriver. The process is not unlike what is performed for executing a normal Webdriver command. Beyond that, it is the User's responsibility to research how to construct the CDP command name and input parameters, and how to parse the return payload. Below is an example of executing one such command to produce an enhanced version of the ```SaveScreenshot``` method, with more optionality.
 ```vba
-Sub cdp_enhanced_screenshot()
-    'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
-    Dim driver As New WebDriver
-    Dim params As New Dictionary
-    'Dim clipRect As New Dictionary
-    Dim strB64 As String
+'this demonstrates using the ExecuteCDP to perform a screenshot with enhanced user control
+Dim driver As New WebDriver
+Dim params As New Dictionary
+'Dim clipRect As New Dictionary
+Dim strB64 As String
     
-    driver.StartEdge
-    driver.OpenBrowser
+driver.StartEdge
+driver.OpenBrowser
     
-    driver.NavigateTo "https://www.wikipedia.org/"
-    driver.Wait 500
+driver.NavigateTo "https://www.wikipedia.org/"
+driver.Wait 500
     
-    'see https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot
-    'construct the input parameters Dictionary
-    params.Add "format", "jpeg" 'jpeg, png (default), webp
-    params.Add "quality", 80 '0 to 100 (jpeg only)
-    'clip parameter can be used to snapshot an element rectangle
-    '(see GetRect method of the WebDriver and WebElement classes)
-    'clipRect.Add "x", 200
-    'clipRect.Add "y", 200
-    'clipRect.Add "width", 400
-    'clipRect.Add "height", 400
-    'clipRect.Add "scale", 1
-    'params.Add "clip", clipRect
-    'the next 3 paramters are currently marked as experimental (as of 11 June, 2023)
-    params.Add "captureBeyondViewport", True 'full screenshot
-    params.Add "fromSurface", True 'defaults to true
-    params.Add "optimizeForSpeed", False 'defaults to false
+'see https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot
+'construct the input parameters Dictionary
+params.Add "format", "jpeg" 'jpeg, png (default), webp
+params.Add "quality", 80 '0 to 100 (jpeg only)
+'clip parameter can be used to snapshot an element rectangle
+'(see GetRect method of the WebDriver and WebElement classes)
+'clipRect.Add "x", 200
+'clipRect.Add "y", 200
+'clipRect.Add "width", 400
+'clipRect.Add "height", 400
+'clipRect.Add "scale", 1
+'params.Add "clip", clipRect
+'the next 3 paramters are currently marked as experimental (as of 11 June, 2023)
+params.Add "captureBeyondViewport", True 'full screenshot
+params.Add "fromSurface", True 'defaults to true
+params.Add "optimizeForSpeed", False 'defaults to false
 
-    'qc the inputs in JSON format
-    Debug.Print WebJsonConverter.ConvertToJson(params, 4)
+'qc the inputs in JSON format
+Debug.Print WebJsonConverter.ConvertToJson(params, 4)
     
-    'send the cdp command to the WebDriver and return "data" key of the response Dictionary
-    strB64 = driver.ExecuteCDP("Page.captureScreenshot", params)("value")("data")
+'send the cdp command to the WebDriver and return "data" key of the response Dictionary
+strB64 = driver.ExecuteCDP("Page.captureScreenshot", params)("value")("data")
     
-    'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
-    driver.SaveBase64StringToFile strB64, ".\screenshotfull.jpg"
+'results in a base 64 encoded string which must be decoded into a bytearray before saving to file
+ driver.SaveBase64StringToFile strB64, ".\screenshotfull.jpg"
     
-    driver.Wait 500
+driver.Wait 500
     
-    driver.CloseBrowser
-    driver.Shutdown
-End Sub
+driver.CloseBrowser
+driver.Shutdown
 ```
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
