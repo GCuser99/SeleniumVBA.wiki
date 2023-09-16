@@ -293,7 +293,7 @@ driver.Wait 1000
 driver.NavigateTo "https://github.com/GCuser99/SeleniumVBA/wiki"
 driver.Wait 1000
 
-set element = driver.FindElement(By.CssSelector, "img[alt='SeleniumVBA'")
+Set element = driver.FindElement(By.CssSelector, "img[alt='SeleniumVBA'")
 
 'if a folder path is specified for fileOrFolderPath, then the saved file inherits the name of the source
 element.DownloadResource srcAttribute:="src", fileOrFolderPath:=".\"
