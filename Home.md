@@ -156,8 +156,8 @@ The table below summarizes the means of instantiation for all SeleniumVBA classe
 ### Element Selection Methods
 SeleniumVBA provides eight strategies to "find" or locate elements on a page for further interaction. Element location is performed via the ```FindElement```, ```FindElements```, and IsPresent methods of the ```WebDriver``` and ```WebElement``` classes.
 ```vba
-set elementFound = driver.FindElement(By.Name, "find me")
-set elementsFound = driver.FindElements(By.TagName, "div")
+Set elementFound = driver.FindElement(By.Name, "find me")
+Set elementsFound = driver.FindElements(By.TagName, "div")
 ```
 The locator object "By" has eight strategy properties. A brief description of each follows.
 
