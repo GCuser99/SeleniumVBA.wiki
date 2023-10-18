@@ -606,8 +606,6 @@ driver.FindElement(By.ID, "searchInput").SendKeys keySeq
 ```
 In addition to the ```SetImplicitWait``` method, the ```SetScriptTimeout``` and ```SetPageLoadTimeout``` methods can be used to set how long to wait for a script to execute or a web page navigation respectively, before throwing a timeout error.
 
-In conclusion, implicit and explicit waits are useful tools in SeleniumVBA that allow you to handle dynamic web pages effectively. By using the right type of wait in the right situation, you can make your code execution more robust and reliable.
-
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
@@ -626,8 +624,6 @@ result = driver.ExecuteScript("return arguments[0] * arguments[1];", 5, 10)
 In this example, the ```ExecuteScript``` method is passed two arguments, 5 and 10, and the JavaScript code in the first argument multiplies these two numbers and returns the result. The result of the script execution is stored in the result variable. 
 
 Note that any number of arguments can follow the script string argument. SeleniumVBA object arguments of type ```WebElement```, ```WebElements```, and ```WebShadowRoot``` can also be passed to and returned from the ```ExecuteScript``` method.
-
-In summary, executing JavaScript in SeleniumVBA is straightforward and easy. By using the ```ExecuteScript``` method, you can execute any JavaScript code directly from your SeleniumVBA automation code and interact with the web page in new and powerful ways.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
