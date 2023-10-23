@@ -94,6 +94,7 @@ driver.OpenBrowser caps
 |WebCapabilities|AddArguments|Adds a list of option arguments|
 |WebCapabilities|AddExcludeSwitches|Adds a list of option excludeSwitches|
 |WebCapabilities|AddExtensions|Adds a list of option extensions|
+|WebCapabilities|AddLocalStateFlags|Adds a list of experimental browser flags (edge://flags, chrome://flags). Flags must end in @0 (default), @1 (enable), or @2 (disable)|
 |WebCapabilities|AddWindowTypes|Adds a list of option windowTypes|
 |WebCapabilities|Dictionary|Returns a capabilities Dictionary object|
 |WebCapabilities|LoadFromFile|Loads the capabilities from file path|
@@ -292,6 +293,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
+|WebDriver|SetDownloadFolder|Sets the default download folder path - for Edge and Chrome browsers only|
 |WebDriver|SetFocus|Sets the focus to the specified element|
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
@@ -515,7 +517,7 @@ driver.FindElement(By.Name, "q").SendKeys keySeq
 |WebKeyboard|SubtractKey|Returns the Subtract (\uE027) key|
 |WebKeyboard|TabKey|Returns the Tab (\uE004) key|
 |WebKeyboard|UpKey|Returns the Up (\uE013) key|
-|WebKeyboard|ZenkakuHankakuKey|Returns the Zenkaku to Hankaku (\uE040) key for Japanese keyboard)|
+|WebKeyboard|ZenkakuHankakuKey|Returns the Zenkaku to Hankaku (\uE040) key for Japanese keyboard|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
@@ -591,3 +593,4 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 |WebWindows|Titles|Returns the collection of open window titles|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
+
