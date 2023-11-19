@@ -745,7 +745,7 @@ Dim keys As New WebKeyboard
 element.SendKeys keys.Repeat(keys.TabKey, 3) & keys.EnterKey
 ```
 
-**WebActionChain's SendKeys Method**. This method functions similarly to the ```SendKeys``` method of the ```WebDriver/WebElement``` classes (in fact, when special keys are involved, is called by ```WebDriver/WebElement``` classes' ```Sendkeys``` method to do the work). See [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains) for more information.
+**WebActionChain's SendKeys Method**. This method functions similarly to the ```SendKeys``` method of the ```WebDriver/WebElement``` classes. See [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains) for more information.
 
 **WebDriver SendKeysToOS Method**. ```SendKeysToOS``` can be useful for sending keyboard input to non-browser OS windows, as well as when the standard ```SendKeys``` method does not function with the browser window of interest. If the target window title is known, then specify the (can be partial) title text via the ```windowTitle``` argument. For the case where the window title is not known, then the ```SendKeysToOS``` will send to the window that is active at the time the keyboard input is sent.
 
