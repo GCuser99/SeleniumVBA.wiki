@@ -250,13 +250,14 @@ driver.Shutdown 'quit the driver
 |WebDriver|HasAttribute|Returns a boolean indicating if the element has the specified attribute|
 |WebDriver|HasFocus|Returns a boolean indicating if the specified element has the focus|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
-|WebDriver|ImplicitWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
+|WebDriver|ImplicitMaxWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
+|WebDriver|ImplicitWait|DEPRECATED|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
 |WebDriver|IsMultiSelect|Returns a boolean indicating if the element is a multi-select dropdown|
 |WebDriver|IsPageFound|Checks if the current url is equal to the specified url|
-|WebDriver|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
+|WebDriver|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and obtain a reference to the found element.|
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
 |WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
@@ -282,7 +283,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|ScrollIntoView|Scrolls to the element specified|
 |WebDriver|ScrollTo|Scrolls to a x-y coordinate position in pixels relative to the current window viewport origin|
 |WebDriver|ScrollToBottom|Scrolls to the bottom of current window viewport|
-|WebDriver|ScrollToElement|Scrolls by an XY offset referenced to location of the element|
+|WebDriver|ScrollToElement|DEPRECATED|
 |WebDriver|ScrollToTop|Scrolls to the current window viewport origin|
 |WebDriver|SelectAll|Selects all multi-select dropdown option elements|
 |WebDriver|SelectByIndex|Selects a dropdown option element with the specified index|
@@ -405,13 +406,12 @@ elem.Click()
 |WebElement|IsDisplayed|Returns a boolean indicating if this element is displayed|
 |WebElement|IsEnabled|Returns a boolean indicating if this element is enabled|
 |WebElement|IsMultiSelect|Returns a boolean indicating if this element is a multi-select dropdown|
-|WebElement|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and get a reference to the found element.|
+|WebElement|IsPresent|Returns a boolean indicating if the element is present. User can optionally set an implicit wait, and obtain a reference to the found element.|
 |WebElement|IsSelected|Returns a boolean indicating if this dropdown option element is selected|
 |WebElement|QuerySelector|Finds the first element by the specified css selector value|
 |WebElement|QuerySelectorAll|Finds all elements that satisfy the specified css selector value|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
 |WebElement|ScrollIntoView|Scrolls to this element|
-|WebElement|ScrollToElement|Scrolls by an XY offset referenced to location of this element|
 |WebElement|SelectAll|Selects all multi-select dropdown option elements|
 |WebElement|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebElement|SelectByValue|Selects a dropdown option element with the specified value attribute|
@@ -593,4 +593,3 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 |WebWindows|Titles|Returns the collection of open window titles|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
-
