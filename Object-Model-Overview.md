@@ -251,7 +251,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|HasFocus|Returns a boolean indicating if the specified element has the focus|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitMaxWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
-|WebDriver|ImplicitWait|DEPRECATED|
+|WebDriver|ImplicitWait|DEPRECATED - use ImplicitMaxWait|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
@@ -594,4 +594,3 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 |WebWindows|Titles|Returns the collection of open window titles|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
-
