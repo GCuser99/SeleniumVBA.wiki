@@ -251,7 +251,6 @@ driver.Shutdown 'quit the driver
 |WebDriver|HasFocus|Returns a boolean indicating if the specified element has the focus|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitMaxWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
-|WebDriver|ImplicitWait|DEPRECATED - use ImplicitMaxWait|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
@@ -283,7 +282,6 @@ driver.Shutdown 'quit the driver
 |WebDriver|ScrollIntoView|Scrolls to the element specified|
 |WebDriver|ScrollTo|Scrolls to a x-y coordinate position in pixels relative to the current window viewport origin|
 |WebDriver|ScrollToBottom|Scrolls to the bottom of current window viewport|
-|WebDriver|ScrollToElement|DEPRECATED - Use ScrollIntoView|
 |WebDriver|ScrollToTop|Scrolls to the current window viewport origin|
 |WebDriver|SelectAll|Selects all multi-select dropdown option elements|
 |WebDriver|SelectByIndex|Selects a dropdown option element with the specified index|
@@ -412,7 +410,6 @@ elem.Click()
 |WebElement|QuerySelectorAll|Finds all elements that satisfy the specified css selector value|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
 |WebElement|ScrollIntoView|Scrolls to this element|
-|WebElement|ScrollToElement|DEPRECATED - Use ScrollIntoView|
 |WebElement|SelectAll|Selects all multi-select dropdown option elements|
 |WebElement|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebElement|SelectByValue|Selects a dropdown option element with the specified value attribute|
@@ -575,6 +572,7 @@ This class is used to manage window properties. Can be instantiated using Active
 |WebWindow|SetSize|Sets the size for this window in screen pixels|
 |WebWindow|SwitchTo|Activates this window|
 |WebWindow|Title|Gets this window's browser title|
+|WebWindow|Url|Gets this window's url|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
@@ -589,8 +587,10 @@ This class is used to manage a collection of WebWindow objects. It must be insta
 |WebWindows|Item|Returns the window associated with the provided index or handle|
 |WebWindows|Refresh|Refreshes the windows collection with all currently open windows|
 |WebWindows|SwitchToByTitle|Activates and returns the first window found after the active window with the specified (partial) window title text|
+|WebWindows|SwitchToByUrl|Activates and returns the first window found after the active window with the specified (partial) window url text|
 |WebWindows|SwitchToNew|Opens, activates, and returns a new window of the specified type|
 |WebWindows|SwitchToNext|Activates and returns the first window found after the active one in the open windows collection|
 |WebWindows|Titles|Returns the collection of open window titles|
+|WebWindows|Urls|Returns the collection of open window urls|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
