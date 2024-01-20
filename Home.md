@@ -872,7 +872,7 @@ Next window
 
 driver.Shutdown
 ```
-If the open windows can be differentiated by using their titles, then the following more direct approach using the ```SwitchToByTitle``` method can be employed:
+If the open windows can be differentiated by using their titles or urls, then the following more direct approach using either the ```SwitchToByTitle``` or the ```SwitchToByUrl``` method can be employed:
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
@@ -892,13 +892,14 @@ driver.FindElementByCssSelector("#content > div > a").Click
 'note here that main window is still the active one from Selenium's perspective!!
 Debug.Print driver.ActiveWindow.Title 'prints "The Internet"
 
+'Set childWindow = driver.Windows.SwitchToByUrl("https://the-internet.herokuapp.com/windows/new")
 Set childWindow = driver.Windows.SwitchToByTitle("New Window")
 Debug.Print driver.ActiveWindow.Title 'prints "New Window"
 Debug.Print childWindow.Title 'prints "New Window"
 
 driver.Shutdown
 ```
-And lastly, if window titles are not unique, then the ```SwitchToNext``` method will return the next window AFTER the active window. If the active window is the last window in the collection, then the method will "wrap" to activate to the first window in the collection:
+And lastly, if window titles/urls are not unique, then the ```SwitchToNext``` method will return the next window AFTER the active window. If the active window is the last window in the collection, then the method will "wrap" to activate to the first window in the collection:
 ```vba
 Dim driver As New WebDriver
 Dim mainWindow As WebWindow
