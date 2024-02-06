@@ -110,6 +110,7 @@ driver.OpenBrowser caps
 |WebCapabilities|SetDownloadPrefs|Sets auto-download preferences and directory path|
 |WebCapabilities|SetGeolocationAware|Sets whether or not to allow geolocation awareness|
 |WebCapabilities|SetOption|Sets an option key/value|
+|WebCapabilities|SetPageLoadStrategy|Sets the pageLoadStrategy capability - defaults to normal|
 |WebCapabilities|SetPreference|Sets an option preference key/value|
 |WebCapabilities|SetProfile|Sets a user-defined profile path|
 |WebCapabilities|SetUnhandledPromptBehavior|Sets the unhandledPromptBehavior capability - defaults to dismiss and notify|
@@ -312,8 +313,10 @@ driver.Shutdown 'quit the driver
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
 |WebDriver|WaitForDownload|Waits until file is finished downloading|
+|WebDriver|WaitUntilDisplayed|Waits until element is displayed (interactable)|
+|WebDriver|WaitUntilNotDisplayed|Waits until element is not displayed (not interactable)|
 |WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
-|WebDriver|WaitUntilReady|Waits until element is interactable (displayed)|
+|WebDriver|WaitUntilReady|Waits until element is interactable (displayed) - DEPRECATED|
 |WebDriver|Windows|Returns the WebWindows object for managing the collection of all open WebWindow objects|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
@@ -422,7 +425,9 @@ elem.Click()
 |WebElement|TableToArray|Returns an array holding the text values from a table or tbody element|
 |WebElement|UnHighlight|Unhighlights this element|
 |WebElement|UploadFile|Uploads the contents of a file to this element|
-|WebElement|WaitUntilReady|Waits until this element is interactable (displayed)|
+|WebElement|WaitUntilDisplayed|Waits until this element is displayed (interactable)|
+|WebElement|WaitUntilNotDisplayed|Waits until this element is not displayed (not interactable)|
+|WebElement|WaitUntilReady|Waits until this element is interactable (displayed) - DEPRECATED|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
