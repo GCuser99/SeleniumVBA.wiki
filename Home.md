@@ -484,7 +484,7 @@ Set caps = driver.CreateCapabilities
     
 'set capabilities that you want to load each time OpenBrowser is started
 caps.RunIncognito
-caps.SetDownloadPrefs
+caps.SetDownloadPrefs downloadFolderPath:=".\", promptForDownload:=False, disablePDFViewer:=True
 caps.SetAcceptInsecureCerts
 
 'save capabilities to a json file 
