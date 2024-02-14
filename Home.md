@@ -242,7 +242,7 @@ driver.StartChrome
     
 'set the directory path for saving download to
 Set caps = driver.CreateCapabilities
-caps.SetDownloadPrefs ".\"
+caps.SetDownloadPrefs downloadFolderPath:=".\", promptForDownload:=False, disablePDFViewer:=True
 driver.OpenBrowser caps
     
 'delete legacy copy if it exists
