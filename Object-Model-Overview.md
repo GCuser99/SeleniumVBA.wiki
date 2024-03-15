@@ -316,7 +316,6 @@ driver.Shutdown 'quit the driver
 |WebDriver|WaitUntilDisplayed|Waits until element is displayed (interactable)|
 |WebDriver|WaitUntilNotDisplayed|Waits until element is not displayed (not interactable)|
 |WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
-|WebDriver|WaitUntilReady|Waits until element is interactable (displayed) - DEPRECATED|
 |WebDriver|Windows|Returns the WebWindows object for managing the collection of all open WebWindow objects|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
@@ -427,7 +426,6 @@ elem.Click()
 |WebElement|UploadFile|Uploads the contents of a file to this element|
 |WebElement|WaitUntilDisplayed|Waits until this element is displayed (interactable)|
 |WebElement|WaitUntilNotDisplayed|Waits until this element is not displayed (not interactable)|
-|WebElement|WaitUntilReady|Waits until this element is interactable (displayed) - DEPRECATED|
  
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview#)
 ***
