@@ -229,7 +229,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|GetCookie|Returns a cookie having the specified name|
 |WebDriver|GetCSSProperty|Gets the specified CSS property of the element|
 |WebDriver|GetCurrentFrameName|Returns the name of the active frame|
-|WebDriver|GetCurrentURL|Returns the current url string|
+|WebDriver|GetCurrentUrl|Returns the current url string|
 |WebDriver|GetDriverStatus|Returns a dictionary holding various info about the driver|
 |WebDriver|GetElementId|Returns the Id string of the specified element object - useful for testing purposes|
 |WebDriver|GetGeolocation|Gets geolocation parameter values as a dictionay object|
@@ -252,6 +252,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|HasFocus|Returns a boolean indicating if the specified element has the focus|
 |WebDriver|HasProperty|Returns a boolean indicating if the current element has the specified property|
 |WebDriver|ImplicitMaxWait|Sets/Gets how long to wait for the element location strategy to complete when locating an element(s)|
+|WebDriver|InstallAddon|Installs a browser addon (extension) such as an an .xpi file - Firefox only|
 |WebDriver|IsAlertPresent|Returns a boolean indicating whether an active alert is present|
 |WebDriver|IsDisplayed|Returns a boolean indicating if the element is displayed|
 |WebDriver|IsEnabled|Returns a boolean indicating if the element is enabled|
