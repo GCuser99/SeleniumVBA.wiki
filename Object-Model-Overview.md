@@ -149,10 +149,9 @@ Set cookies = driver.CreateCookies
 | ---------------- | ------------- | ------------- |
 |WebCookies|Add|Adds a cookie to the collection|
 |WebCookies|Count|Returns the number of cookies in the collection|
-|WebCookies|Exists|Returns True if cookie object is already in the collection, False otherwise|
-|WebCookies|Item|Returns the cookie of the provided name|
+|WebCookies|Item|Returns the cookie of the provided index|
 |WebCookies|LoadFromFile|Loads the cookie collection from a file path|
-|WebCookies|Remove|Removes a cookie corresponding to the given index or cookie object|
+|WebCookies|Remove|Removes a cookie corresponding to the given index|
 |WebCookies|RemoveAll|Removes all member cookie objects from the collection|
 |WebCookies|SaveToFile|Saves the cookie collection to a file path|
 |WebCookies|Size|Returns the number of cookies in the collection|
