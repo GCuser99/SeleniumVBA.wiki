@@ -381,6 +381,8 @@ In addition to managing program defaults, new ```WebDriver``` functionality can 
 
 Using the SeleniumVBA.ini file is optional. If the file is missing SeleniumVBA will use system defaults. Also, if an entry in the file is commented out or missing, or if an entry value is missing, SeleniumVBA will ignore the entry and use the corresponding system default. All path-type entries below recognize the %[Environ]% syntax.
 
+**Please Note** One thing to keep in mind is that if your code running successfully depends on custom settings from the SeleniumVBA.ini file, and then you port that code to a different system, or share it with someone else, then you must also share the custom settings for the code to work. So there can be a portability downside with using the settings file.
+
 Below is an example SeleniumVBA.ini:
 ```ini
 # This settings file is completely optional. For it to have effect,
