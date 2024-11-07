@@ -237,8 +237,9 @@ driver.Shutdown 'quit the driver
 |WebDriver|GetPageSource|Returns the current webpage source as a string|
 |WebDriver|GetParentElement|Returns the parent of element|
 |WebDriver|GetProperty|Gets the property state of the element, such as the value of an input box - if the property does not exist, then it returns vbNullString|
-|WebDriver|GetRect|Returns a dictionary containing x, y, width, height of the element|
-|WebDriver|GetScrollHeight|Gets the heigth of the current window viewport|
+|WebDriver|GetRect|Returns a dictionary containing x, y, width, height, left, top, right, and bottom of the element's rectangle|
+|WebDriver|GetScrollHeight|Gets the height of the current scrollable window or element content|
+|WebDriver|GetScrollWidth|Gets the width of the current scrollable window or element content|
 |WebDriver|GetSelectedOption|Returns the first selected option element for the specified dropdown element|
 |WebDriver|GetSessionsInfo|Returns a dictionary holding various info about the session|
 |WebDriver|GetShadowRoot|Gets the shadow root hosted by the element|
@@ -279,11 +280,11 @@ driver.Shutdown 'quit the driver
 |WebDriver|SaveScreenshot|Saves a screenshot of the active browser window to a file|
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
 |WebDriver|ScriptTimeout|Sets/Gets how long to wait to interrupt a script that is being evaluated|
-|WebDriver|ScrollBy|Scrolls to a x-y offset in pixels relative to the current window position|
-|WebDriver|ScrollIntoView|Scrolls to the element specified|
-|WebDriver|ScrollTo|Scrolls to a x-y coordinate position in pixels relative to the current window viewport origin|
-|WebDriver|ScrollToBottom|Scrolls to the bottom of current window viewport|
-|WebDriver|ScrollToTop|Scrolls to the current window viewport origin|
+|WebDriver|ScrollBy|Scrolls by an x-y offset in pixels relative to the current scrollable window or element content position|
+|WebDriver|ScrollIntoView|Scrolls the element specified into the visible viewport|
+|WebDriver|ScrollTo|Scrolls to an x-y position in pixels relative to the current scrollable window or element content origin|
+|WebDriver|ScrollToBottom|Scrolls to the bottom of current scrollable window or element content|
+|WebDriver|ScrollToTop|Scrolls to the top of current scrollable window or element content|
 |WebDriver|SelectAll|Selects all multi-select dropdown option elements|
 |WebDriver|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebDriver|SelectByValue|Selects a dropdown option element with the specified value attribute|
@@ -309,7 +310,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|SwitchToFrame|Switches focus to the frame element|
 |WebDriver|SwitchToFrameByIndex|Switches focus to the frame indicated by the specified index|
 |WebDriver|SwitchToParentFrame|Switches focus to the active frame's parent|
-|WebDriver|TableToArray|Returns an array holding the text values from a table or tbody element|
+|WebDriver|TableToArray|Returns a 1-based array holding the text values from a table or tbody element|
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
 |WebDriver|WaitForDownload|Waits until file is finished downloading|
@@ -394,7 +395,9 @@ elem.Click()
 |WebElement|GetOuterHTML|Gets the outer HTML of this element|
 |WebElement|GetParentElement|Returns the parent of this element|
 |WebElement|GetProperty|Gets the property state of this element, such as the value of an input box - if the property does not exist, then it returns vbNullString|
-|WebElement|GetRect|Returns a dictionary containing x, y, width, height of this element|
+|WebElement|GetRect|Returns a dictionary containing x, y, width, height, left, top, right, and bottom of the element's rectangle|
+|WebElement|GetScrollHeight|Gets the height of this scrollable element's content|
+|WebElement|GetScrollWidth|Gets the width of of this scrollable element's content|
 |WebElement|GetSelectedOption|Returns the first selected dropdown option element|
 |WebElement|GetShadowRoot|Gets the shadow root hosted by this element|
 |WebElement|GetTagName|Gets the Tag name of this element|
@@ -411,7 +414,11 @@ elem.Click()
 |WebElement|QuerySelector|Finds the first element by the specified css selector value|
 |WebElement|QuerySelectorAll|Finds all elements that satisfy the specified css selector value|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
-|WebElement|ScrollIntoView|Scrolls to this element|
+|WebElement|ScrollBy|Scrolls by an x-y offset in pixels relative to this scrollable element's content position|
+|WebElement|ScrollIntoView|Scrolls this element into the visible viewport|
+|WebElement|ScrollTo|Scrolls to an x-y position in pixels relative to this scrollable element's content origin|
+|WebElement|ScrollToBottom|Scrolls to the bottom of this scrollable element's content|
+|WebElement|ScrollToTop|Scrolls to the top of this scrollable element's content|
 |WebElement|SelectAll|Selects all multi-select dropdown option elements|
 |WebElement|SelectByIndex|Selects a dropdown option element with the specified index|
 |WebElement|SelectByValue|Selects a dropdown option element with the specified value attribute|
@@ -421,7 +428,7 @@ elem.Click()
 |WebElement|SetFocus|Scrolls and set the focus to this element|
 |WebElement|Submit|Submits a form element|
 |WebElement|SwitchToFrame|Switches to this frame element|
-|WebElement|TableToArray|Returns an array holding the text values from a table or tbody element|
+|WebElement|TableToArray|Returns a 1-based array holding the text values from a table or tbody element|
 |WebElement|UnHighlight|Unhighlights this element|
 |WebElement|UploadFile|Uploads the contents of a file to this element|
 |WebElement|WaitUntilDisplayed|Waits until this element is displayed (interactable)|
