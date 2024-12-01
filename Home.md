@@ -45,7 +45,6 @@ As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each w
 - [Firefox Gecko Driver](https://github.com/mozilla/geckodriver/releases)
 - [Google Chrome Driver](https://chromedriver.chromium.org/downloads)
 - [MS Edge Driver](https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver)
-- [Selenium IE Driver](https://www.selenium.dev/downloads/)
 
 **WebDriver-Browser Version Alignment**. It is important that a compatible version of the WebDriver be installed for any given browser version using compatibility rules published by each WebDriver supplier. For Chrome and Edge browsers for example, at least the first part of the version number must match between WebDriver and browser. Since the installed browser version changes frequently, so must the installed WebDriver change to stay compatible with the browser for automation to work properly.
 
