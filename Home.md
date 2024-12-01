@@ -51,7 +51,7 @@ As such, SeleniumVBA requires that Selenium WebDriver(s) corresponding to each w
 
 **Auto-Check-and-Install**. The installation of the Selenium WebDriver(s) can be performed manually by downloading from their respective sources above, or more conveniently, you can let SeleniumVBA manage version alignment automatically, in the background, which is the default mode of operation out-of-the-box. 
 
-To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the ```StartChrome```, ```StartEdge```, ```StartFirefox```, or ```StartIE``` methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently your Windows Download folder but that is easily configurable).
+To let SeleniumVBA manage driver/browser version alignment automatically, open SeleniumVBA.xlam (or SeleniumVBA.accdb) and run some of the subroutines in the "test" Standard modules. When any one of the ```StartChrome```, ```StartEdge```, or ```StartFirefox``` methods are invoked, SeleniumVBA will detect if the Selenium WebDriver exists and is up-to-date, and if not, will automatically download the appropriate WebDriver to the default location (currently your Windows Download folder but that is easily configurable).
 
 If you wish to turn off the auto-check-and-align feature and manage browser/driver version alignment manually (not recommended) then see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
@@ -64,7 +64,6 @@ Dim mngr As New WebDriverManager
 Debug.Print mngr.AlignEdgeDriverWithBrowser()
 Debug.Print mngr.AlignChromeDriverWithBrowser()
 Debug.Print mngr.AlignFirefoxDriverWithBrowser()
-Debug.Print mngr.AlignIEDriverWithBrowser()
 ```
 **Integrating SeleniumVBA Into Your Projects**. SeleniumVBA can be integrated into your VBA code projects in two ways. 
 
@@ -78,14 +77,6 @@ The easiest method is to reference the Add-in or DLL externally from your VBA co
 
 The second method is to port the SeleniumVBA classes directly into your own code. To accomplish this, do not try to copy-paste the SeleniumVBA modules into your project because there are hidden attributes that are important to proper function of SeleniumVBA that copy-paste will ignore. Instead, from inside your code project, import each of the SeleniumVBA source files from the [GitHub src directory](https://github.com/GCuser99/SeleniumVBA/tree/main/src). Once all of the modules have been imported, then make sure to set the list of the needed references found [here](https://github.com/GCuser99/SeleniumVBA/blob/main/src/references.png). Consider that this method has the disadvantage that you will have to re-import the source files each time a new version of SeleniumVBA available, should you want to use the newer version.
 
-**Notes on using Edge IE Mode in Windows 11.** Edge IE Mode may not work in Windows 11 initially - navigation to Urls may freeze until the Pageload Timeout limit is reached. For a good discussion on how to setup your computer to use IE Mode, [see this reference](https://titusfortner.com/2022/09/28/edge-ie-mode.html), which reveals that the following registry key values need to be added and set to either ```REG_DWORD 0``` (enable protected mode) or ```REG_DWORD 3``` (disable protected mode) before IE Mode can be used:
-```vba
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\0\2500
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\1\2500
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\2\2500
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3\2500
-HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\4\2500
-```
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
 
@@ -110,7 +101,7 @@ driver.Shutdown 'Step 6 - shuts the driver down
 ```
 Each basic flow step is briefly described below.
 
-**Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods ```StartChrome```, ```StartEdge```, ```StartFirefox```, or ```StartIE``` depending on which browser will be automated.
+**Step 1 - Driver Initialization.** This required step starts one of the Selenium WebDrivers that will be used for automation. Use one of the methods ```StartChrome```, ```StartEdge```, or ```StartFirefox``` depending on which browser will be automated.
 
 **Step 2 - Open Browser Session.** This opens a browser session of the type indicated by the selected ```Start*``` method. Only one browser session per initialized ```WebDriver``` is allowed. Multiple sessions can be actuated by instantiating multiple ```WebDriver``` objects. The ```OpenBrowser``` method optionally takes a ```WebCapabilities``` object as input that can be used to for advanced settings for browser behaviors if desired, such as running in headless (invisible) mode. A blank browser web page is generated as a result of this command.
 
@@ -460,9 +451,7 @@ local_host_port=9516
  
 preload_capabilities_file_path=%USERPROFILE%\Documents\SeleniumVBA\capabilities\firefox.json
 local_host_port=4444
- 
-[INTERNET EXPLORER]
- 
+
 preload_capabilities_file_path=
 local_host_port=5555
  
