@@ -303,7 +303,6 @@ driver.Shutdown 'quit the driver
 |WebDriver|StartChrome|Start a Chrome driver|
 |WebDriver|StartEdge|Start an Edge driver|
 |WebDriver|StartFirefox|Start a Firefox driver|
-|WebDriver|StartIE|Start an IE mode driver|
 |WebDriver|Submit|Submits a form element. If element not specified, then clicks on the active form element|
 |WebDriver|SwitchToAlert|Waits for alert to show and then returns a WebAlert object for further handling|
 |WebDriver|SwitchToDefaultContent|Switches focus to the frame of the main document|
@@ -329,13 +328,11 @@ This class is used to maintain Selenium driver/browser version alignment. For Se
 |WebDriverManager|AlignChromeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then installs an updated driver if needed|
 |WebDriverManager|AlignEdgeDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then installs an updated driver if needed|
 |WebDriverManager|AlignFirefoxDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then installs an updated driver if needed|
-|WebDriverManager|AlignIEDriverWithBrowser|Checks if driver is installed, or if installed driver is compatibile with installed browser, and then if needed, installs an updated driver|
 |WebDriverManager|CheckCompatibilityLevel|Returns the compatibility level between a pair of version strings|
 |WebDriverManager|DefaultDriverFolder|Sets the default driver folder path|
 |WebDriverManager|DeleteChromeDriver|Deletes the Chrome Driver from the specified path|
 |WebDriverManager|DeleteEdgeDriver|Deletes the Edge Driver from the specified path|
 |WebDriverManager|DeleteFirefoxDriver|Deletes the Firefox Driver from the specified path|
-|WebDriverManager|DeleteIEDriver|Deletes the IE Driver from the specified path|
 |WebDriverManager|DownloadAndInstallDriver|Downloads and installs the specified Driver version|
 |WebDriverManager|GetCompatibleDriverVersion|Returns the most recent compatible Driver version given the installed Browser version|
 |WebDriverManager|GetDownloadsFolderPath|Returns the folder path to the local Downloads folder|
