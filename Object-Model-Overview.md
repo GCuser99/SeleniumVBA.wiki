@@ -262,6 +262,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|IsSelected|Returns a boolean indicating if the dropdown option element is selected|
 |WebDriver|NavigateTo|Navigates browser to a specified webpage and returns true if no timeout or other error|
 |WebDriver|NavigateToFile|Navigates browser to an html file of the specified file path|
+|WebDriver|NavigateToString|Navigates browser to page represented by the html document string provided|
 |WebDriver|OpenBrowser|Opens browser instance with specified capabilities|
 |WebDriver|PageLoadTimeout|Sets/Gets the timeout limit used to interrupt a navigation attempt|
 |WebDriver|PageToHTMLDoc|Converts webpage to an html document object - use sanitize to remove online dynamic content while leaving the dom tree intact|
