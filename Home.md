@@ -219,6 +219,13 @@ The ```OpenBrowser``` method of ```WebDriver``` class has optional input capabil
 - ```incognito```: If set to True (default=False), adds the ```--Incognito``` argument to the default capabilities
 - ```capabilitiesFilePath```: If specified, initializes the default ```WebCapabilities``` object with a previously saved json file (see: ```SaveToFile``` method of the ```WebCapabilities``` class, and example in test_Capabilities module)
 
+```vba
+Dim driver as new WebDriver
+
+driver.StartEdge
+driver.OpenBrowser invisible:=True, incognito:=True
+```
+
 To automatically load a set of default capabilities each time the ```OpenBrowser``` method is called, see the [Advanced Customization](https://github.com/GCuser99/SeleniumVBA/wiki#advanced-customization) topic in this Wiki.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
