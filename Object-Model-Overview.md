@@ -295,7 +295,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
-|WebDriver|SetDownloadFolder|Sets the default download folder path - for Edge and Chrome browsers only|
+|WebDriver|SetDownloadFolder|Sets the default download folder path - for Edge and Chrome browsers only. It must be invoked AFTER OpenBrowser command.|
 |WebDriver|SetFocus|Sets the focus to the specified element|
 |WebDriver|SetGeolocation|Sets geolocation parameter values|
 |WebDriver|SetHighlight|Highlights/unhighlights specified element(s) with color|
