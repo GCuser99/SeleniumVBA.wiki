@@ -1097,9 +1097,10 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
 'this will close the pre-existing browser window if required (thanks to @hanamichi7777)
 'driver.ExecuteCDP "Browser.close"
         
-driver.CloseBrowser
 driver.Shutdown
 ```
-**Limitations and Troubleshooting**
+**Limitations and Troubleshooting** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the WebCapabilities object. This is because...
+
+**Closing the Browser Automatically** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the ExecuteCDP command as shown in the example above.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
