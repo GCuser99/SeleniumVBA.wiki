@@ -1034,4 +1034,64 @@ driver.Shutdown
 ```
 ### Using Chrome Debugger Mode
 
+The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interactions and automation.
+
+** Manually Initiating a Browser Instance **
+** Connecting with Selenium WebDriver **
+** Example **
+```vba
+'This test demonstrates how to connect to an existing Edge\Chrome browser instance and automate tasks.
+'An example usage case - you need to manually login to a website first and then run some automation tasks.
+'
+'The pre-existing browser instance must be started on port 9222 for this to work.
+'
+'One way to launch the pre-existing browser is to create and run a shortcut on Desktop:
+'   "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
+'   "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
+'
+'Note that is you want to set the default download folder in debugger mode, then you must NOT set it using
+'the WebCapabilities object. Instead, use driver.SetDownloadFolder after the OpenBrowser command.
+'
+'For more info, see:
+'https://github.com/GCuser99/SeleniumVBA/discussions/155
+'https://github.com/GCuser99/SeleniumVBA/discussions/159
+'https://developer.chrome.com/blog/remote-debugging-port
+
+Dim driver As SeleniumVBA.WebDriver
+Dim caps As SeleniumVBA.WebCapabilities
+
+Set driver = SeleniumVBA.New_WebDriver
+
+'now we start automating the existing browser instance
+driver.StartChrome
+
+Set caps = driver.CreateCapabilities(initializeFromSettingsFile:=False)
+
+'set debugger address to same port as browser
+caps.SetDebuggerAddress "localhost:9222"
+
+driver.OpenBrowser caps
+
+'for Edge and Chrome only - can't set in capabilities when running in Debugger mode!
+driver.SetDownloadFolder "%USERPROFILE%\Downloads"
+
+driver.NavigateTo "https://www.selenium.dev/selenium/web/downloads/download.html"
+driver.Wait 500
+
+driver.DeleteFiles "%USERPROFILE%\Downloads\file_1.txt", "%USERPROFILE%\Downloads\file_2.jpg"
+
+driver.FindElementByCssSelector("#file-1").Click
+driver.WaitForDownload "%USERPROFILE%\Downloads\file_1.txt"
+
+driver.FindElementByCssSelector("#file-2").Click
+driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
+
+'this will close the pre-existing browser window if required (thanks to @hanamichi7777)
+'driver.ExecuteCDP "Browser.close"
+        
+driver.CloseBrowser
+driver.Shutdown
+```
+** Limitations **
+
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
