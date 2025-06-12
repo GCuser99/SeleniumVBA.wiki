@@ -1034,6 +1034,8 @@ driver.Shutdown
 ```
 ### Using Chrome Debugger Mode
 
+**UNDER CONSTRUCTION**
+
 The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interactions and automation.
 
 **Initiating a Preexisting Browser Instance**
