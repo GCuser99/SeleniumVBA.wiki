@@ -1043,11 +1043,12 @@ The Chrome Debugger mode enables connection with a preexisting Chrome or Edge br
 ```vba
 chrome.exe --remote-debugging-port=9222 --user-data-dir="C:\Path\To\Profile"
 ```
-On way to launch the browser is to create a Desktop shortcut  with properties such as:
+On way to launch the browser is to create a Desktop shortcut. Example shortcut property settings follow:
 ```vba
 "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 ```
+Please not that as of Chrome v136, you cannot use `--profile-directory=Default` but instead must use `--user-data-dir` to poijnt to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
 **Connecting with Selenium WebDriver**
 
@@ -1099,6 +1100,6 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
 driver.CloseBrowser
 driver.Shutdown
 ```
-**Limitations**
+**Limitations and Troubleshooting**
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
