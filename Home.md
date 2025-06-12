@@ -1037,8 +1037,11 @@ driver.Shutdown
 The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interactions and automation.
 
 **Manually Initiating a Browser Instance**
+
 **Connecting with Selenium WebDriver**
+
 **Example**
+
 ```vba
 'This test demonstrates how to connect to an existing Edge\Chrome browser instance and automate tasks.
 'An example usage case - you need to manually login to a website first and then run some automation tasks.
