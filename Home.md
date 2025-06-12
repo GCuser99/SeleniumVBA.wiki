@@ -20,7 +20,8 @@ Welcome to the SeleniumVBA Wiki! Suggestions and contributions are welcome in [t
 12. [File/Folder Path Specification](https://github.com/GCuser99/SeleniumVBA/wiki#filefolder-path-specification)
 13. [Managing JavaScript Alerts](https://github.com/GCuser99/SeleniumVBA/wiki#managing-javascript-alerts)
 14. [Browser-Keyboard Interaction with SendKeys](https://github.com/GCuser99/SeleniumVBA/wiki#browser-keyboard-interaction-with-sendkeys)
-14. [Managing Windows](https://github.com/GCuser99/SeleniumVBA/wiki#managing-windows)
+15. [Managing Windows](https://github.com/GCuser99/SeleniumVBA/wiki#managing-windows)
+16. [Using Chrome Debugger Mode](https://github.com/GCuser99/SeleniumVBA/wiki#using-chrome-debugger-mode)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -1031,5 +1032,6 @@ Debug.Print "modified window position/size", winBounds("x"), winBounds("y"), win
 
 driver.Shutdown
 ```
+### Using Chrome Debugger Mode
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
