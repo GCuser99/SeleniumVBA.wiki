@@ -1036,7 +1036,7 @@ driver.Shutdown
 
 **UNDER CONSTRUCTION**
 
-The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interactions and automation.
+The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interactions and automation. An example usage case - you need to manually login to a website first and then run some automation tasks.
 
 **Initiating a Preexisting Browser Instance**
 
@@ -1058,10 +1058,6 @@ On way to launch the browser is to create a Desktop shortcut  with properties su
 'An example usage case - you need to manually login to a website first and then run some automation tasks.
 '
 'The pre-existing browser instance must be started on port 9222 for this to work.
-'
-'One way to launch the pre-existing browser is to create and run a shortcut on Desktop:
-'   "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
-'   "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 '
 'Note that is you want to set the default download folder in debugger mode, then you must NOT set it using
 'the WebCapabilities object. Instead, use driver.SetDownloadFolder after the OpenBrowser command.
