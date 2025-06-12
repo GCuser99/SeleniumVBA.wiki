@@ -1036,7 +1036,16 @@ driver.Shutdown
 
 The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interactions and automation.
 
-**Manually Initiating a Browser Instance**
+**Initiating a Preexisting Browser Instance**
+
+```vba
+chrome.exe --remote-debugging-port=9222 --user-data-dir="C:\Path\To\Profile"
+```
+On way to launch the browser is to create a Desktop shortcut  with properties such as:
+```vba
+"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
+```
 
 **Connecting with Selenium WebDriver**
 
