@@ -1064,9 +1064,6 @@ On way to launch the browser is to create a Desktop shortcut  with properties su
 'Note that is you want to set the default download folder in debugger mode, then you must NOT set it using
 'the WebCapabilities object. Instead, use driver.SetDownloadFolder after the OpenBrowser command.
 '
-'For more info, see:
-'https://github.com/GCuser99/SeleniumVBA/discussions/155
-'https://github.com/GCuser99/SeleniumVBA/discussions/159
 'https://developer.chrome.com/blog/remote-debugging-port
 
 Dim driver As SeleniumVBA.WebDriver
