@@ -1081,7 +1081,7 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
 driver.Shutdown
 ```
 
-**Miscellaneous Notes.** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the `WebCapabilities` object. This is because preferences cannot be set after the browser has been instantiated. To get around this restriction, you can change the browser settings manually and save them to your non-standard profile.
+**Setting Browser Preferences.** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the `WebCapabilities` object. This is because preferences cannot be set after the browser has been instantiated. To get around this restriction, you can change the browser settings manually and save them to your non-standard profile.
 
 **Changing the Default Download Directory During Automation.** As shown in the example above, it is possible to redirect downloads to a preferred directory via the `SetDownloadFolder` command of the `WebDriver` class. This command must not be invoked until AFTER the `OpenBrowser` command.
 
