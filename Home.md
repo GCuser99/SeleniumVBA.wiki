@@ -1034,8 +1034,6 @@ driver.Shutdown
 ```
 ### Using Chrome Debugger Mode
 
-**UNDER CONSTRUCTION**
-
 The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interaction and automation. An example usage case - you need to manually login to a website first and then run some automation tasks.
 
 **Initiating a Preexisting Browser Instance.** To use Debugger mode, you must first launch a browser instance independently of SeleniumVBA, and assign it to the remote debugging port 9222. You can do this via script, command line prompt, or Desktop shortcut. To launch Chrome in debugger mode from the command line or a shortcut, execute the following command(s):
@@ -1045,7 +1043,7 @@ The Chrome Debugger mode enables connection with a preexisting Chrome or Edge br
 ```
 Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument, but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
-**Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the WebCapabilities object to connect to the browser. That is performed using the SetDebuggerAddress of the WebCapabilities object, as shown the example below: 
+**Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the `WebCapabilities` object to connect to the browser. That is performed using the `SetDebuggerAddress` of the `WebCapabilities` object, as shown the example below: 
 
 ```vba
 Dim driver As SeleniumVBA.WebDriver
@@ -1083,10 +1081,10 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
 driver.Shutdown
 ```
 
-**Limitations and Troubleshooting** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the WebCapabilities object. This is because...
+**Limitations and Troubleshooting.** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the `WebCapabilities` object. This is because... 
 
 Works only for Chrome and Edge, excluding Firefox.
 
-**Closing the Browser Automatically** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the ExecuteCDP command as shown in the example above.
+**Closing the Browser Automatically.** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the `ExecuteCDP` command as shown in the example above.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
