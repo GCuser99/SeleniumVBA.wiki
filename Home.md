@@ -1081,10 +1081,12 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
 driver.Shutdown
 ```
 
-**Limitations and Troubleshooting.** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the `WebCapabilities` object. This is because... 
+**Miscellaneous Notes.** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the `WebCapabilities` object. This is because preferences cannot be set after the browser has been instantiated. To get around this restriction, you can change the browser settings manually and save them to your non-standard profile.
 
-Works only for Chrome and Edge, excluding Firefox.
+**Changing the Default Download Directory During Automation.** As shown in the example above, it is possible to redirect downloads to a preferred directory via the `SetDownloadFolder` command of the `WebDriver` class. This command must not be invoked until AFTER the `OpenBrowser` command.
 
 **Closing the Browser Automatically.** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the `ExecuteCDP` command as shown in the example above.
+
+**Trouble Shooting.** In order to get Debugger mode working, you may have to kill all browser processes and child processes before launching the browser on port 9222. This can be accomplished via Task Manager or a PowerShell script.
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
