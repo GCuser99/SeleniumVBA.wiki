@@ -1038,21 +1038,14 @@ driver.Shutdown
 
 The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interaction and automation. An example usage case - you need to manually login to a website first and then run some automation tasks.
 
-**Initiating a Preexisting Browser Instance**
-To use Debugger mode, you must first lunch a browser instance independently of SeleniumVBA. 
-```vba
-chrome.exe --remote-debugging-port=9222 --user-data-dir="C:\Path\To\Profile"
-```
-One way to launch the browser is to create a Desktop shortcut. Example shortcut property settings follow:
+**Initiating a Preexisting Browser Instance.** To use Debugger mode, you must first launch a browser instance independently of SeleniumVBA, and assign it to the remote debugging port 9222. You can do this via script, command line prompt, or Desktop shortcut. To launch Chrome in debugger mode from the command line or a shortcut, execute the following command(s):
 ```vba
 "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 ```
-Please not that as of Chrome v136, you cannot use `--profile-directory=Default` but instead must use `--user-data-dir` to poijnt to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
+Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument, but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
-**Connecting with Selenium WebDriver**
-
-**Example**
+**Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the WebCapabilities object to connect to the browser. That is performed using the SetDebuggerAddress of the WebCapabilities object, as shown the example below: 
 
 ```vba
 'This test demonstrates how to connect to an existing Edge\Chrome browser instance and automate tasks.
@@ -1099,11 +1092,10 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
         
 driver.Shutdown
 ```
+
 **Limitations and Troubleshooting** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the WebCapabilities object. This is because...
 
 Works only for Chrome and Edge, excluding Firefox.
-
-
 
 **Closing the Browser Automatically** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the ExecuteCDP command as shown in the example above.
 
