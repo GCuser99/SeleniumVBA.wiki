@@ -1046,10 +1046,10 @@ Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Def
 **Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the `WebCapabilities` object to connect to the browser. That is performed using the `SetDebuggerAddress` of the `WebCapabilities` object, as shown the example below: 
 
 ```vba
-Dim driver As SeleniumVBA.WebDriver
-Dim caps As SeleniumVBA.WebCapabilities
+Dim driver As WebDriver
+Dim caps As WebCapabilities
 
-Set driver = SeleniumVBA.New_WebDriver
+Set driver = New WebDriver
 
 'now we start automating the existing browser instance
 driver.StartChrome
