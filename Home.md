@@ -1043,7 +1043,7 @@ The Chrome Debugger mode enables connection with a preexisting Chrome or Edge br
 ```
 Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument, but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
-**Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the `WebCapabilities` object to connect to the browser. That is performed using the `SetDebuggerAddress` of the `WebCapabilities` object, as shown the example below: 
+**Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the `WebCapabilities` object to connect to the browser. That is performed using the `SetDebuggerAddress` method of the `WebCapabilities` object, as shown the example below: 
 
 ```vba
 Dim driver As WebDriver
@@ -1081,9 +1081,9 @@ driver.WaitForDownload "%USERPROFILE%\Downloads\file_2.jpg"
 driver.Shutdown
 ```
 
-**Setting Browser Preferences.** When running in Debugger mode, keep in mind that it is not possible to set Browser preferences via the `WebCapabilities` object. This is because preferences cannot be set after the browser has been instantiated. To get around this restriction, you can change the browser settings manually and save them to your non-standard profile.
+**Setting Browser Preferences.** When running in Debugger mode, keep in mind that it is not possible to set browser preferences via the `WebCapabilities` object. This is because preferences cannot be set after the browser has been instantiated. To get around this restriction, you can change the browser settings manually and save them to your non-standard profile.
 
-**Changing the Default Download Directory During Automation.** As shown in the example above, it is possible to redirect downloads to a preferred directory via the `SetDownloadFolder` command of the `WebDriver` class. This command must not be invoked until AFTER the `OpenBrowser` command.
+**Changing the Default Download Directory during Automation.** As shown in the example above, it is possible to redirect downloads to a preferred directory via the `SetDownloadFolder` command of the `WebDriver` class. This command must not be invoked until AFTER the `OpenBrowser` command.
 
 **Closing the Browser Automatically.** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the `ExecuteCDP` command as shown in the example above.
 
