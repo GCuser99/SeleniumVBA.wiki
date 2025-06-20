@@ -1041,12 +1041,13 @@ The Chrome Debugger mode enables connection with a preexisting Chrome or Edge br
 "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 ```
+Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
+
 To launch the PowerShell script referred to above from a Desktop shortcut, enter one of the following into a shortcut properties:
 ```vba
 powershell.exe -ExecutionPolicy Bypass -File "path\to\launch_chrome_in_debugger_mode.ps1" -killBrowsersFirst
 powershell.exe -ExecutionPolicy Bypass -File "path\to\launch_edge_in_debugger_mode.ps1" -killBrowsersFirst
 ```
-Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
 **Connecting with Selenium WebDriver.** Once you have launched a preexisting browser instance, you must tell SeleniumVBA via the `WebCapabilities` object to connect to the browser. That is performed using the `SetDebuggerAddress` method of the `WebCapabilities` object, as shown the example below: 
 
