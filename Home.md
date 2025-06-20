@@ -1043,7 +1043,7 @@ The Chrome Debugger mode enables connection with a preexisting Chrome or Edge br
 ```
 Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
-To launch the PowerShell script referred to above from a Desktop shortcut, enter one of the following into a shortcut properties, with or without the `--killBrowsersFirst` argument:
+To launch the PowerShell script referred to above from a Desktop shortcut, enter one of the following into a shortcut properties, with or without the `-killBrowsersFirst` argument:
 ```vba
 powershell.exe -ExecutionPolicy Bypass -File "path\to\launch_chrome_in_debugger_mode.ps1" -killBrowsersFirst
 powershell.exe -ExecutionPolicy Bypass -File "path\to\launch_edge_in_debugger_mode.ps1" -killBrowsersFirst
