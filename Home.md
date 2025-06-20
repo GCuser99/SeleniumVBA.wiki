@@ -1093,6 +1093,6 @@ driver.Shutdown
 
 **Closing the Browser Automatically.** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the `ExecuteCDP` command as shown in the example above.
 
-**Trouble Shooting.** In order to get Debugger mode working, you may have to kill all browser processes and child processes before launching the browser on port 9222. This can be accomplished via Task Manager or a PowerShell script.
+**Trouble Shooting.** In order to get Debugger mode working, you may have to kill all browser processes and child processes before launching the browser on port 9222. This can be accomplished via Task Manager or a [PowerShell script](https://github.com/GCuser99/SeleniumVBA/tree/main/src/Utilities).
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
