@@ -1036,14 +1036,15 @@ driver.Shutdown
 
 The Chrome Debugger mode enables connection with a preexisting Chrome or Edge browser instance, allowing for a combination of manual browser interaction and automation. An example usage case - you need to manually login to a website first and then run some automation tasks.
 
-**Initiating a Preexisting Browser Instance.** To use Debugger mode, you must first launch a browser instance independently of SeleniumVBA, and assign it to the remote debugging port 9222. You can do this via the [PowerShell script included with SeleniumVBA](https://github.com/GCuser99/SeleniumVBA/tree/main/src/Utilities), command line prompt, or Desktop shortcut. To launch Chrome in debugger mode from the command line or a shortcut, execute the following command(s):
+**Initiating a Preexisting Browser Instance.** To use Debugger mode, you must first launch a browser instance independently of SeleniumVBA, and assign it to the remote debugging port 9222. You can do this via the [PowerShell script included with SeleniumVBA](https://github.com/GCuser99/SeleniumVBA/tree/main/src/Utilities), command line prompt, or Desktop shortcut. To launch Chrome in debugger mode from the command line or a shortcut, execute one of the following command(s):
 ```vba
 "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="path\to\my\temp\profile\directory"
 ```
-To launch the PowerShell script referred to above from a Desktop shortcut, enter the following into a shortcut proiperties:
+To launch the PowerShell script referred to above from a Desktop shortcut, enter one of the following into a shortcut properties:
 ```vba
 powershell.exe -ExecutionPolicy Bypass -File "path\to\launch_chrome_in_debugger_mode.ps1" -killBrowsersFirst
+powershell.exe -ExecutionPolicy Bypass -File "path\to\launch_edge_in_debugger_mode.ps1" -killBrowsersFirst
 ```
 Please note that as of Chrome/Edge v136, you cannot use `--profile-directory=Default` as a command line argument but instead must use `--user-data-dir` to point to a non-standard directory for security reasons. See [this link](https://developer.chrome.com/blog/remote-debugging-port) for more information.
 
