@@ -739,7 +739,7 @@ For a more structured approach to using modifier keys, consider the ```Chord``` 
 Dim keys As New WebKeyboard
 ...
 'send a Ctrl-a and delete key to clear the input field and then some text to the element
-element.SendKeys keys.Chord(keys.ControlKey, "a") & keys.DeleteKey & "my text"
+element.SendKeys keys.Chord(keys.CtrlKey, "a") & keys.DeleteKey & "my text"
 ```
 
 Additionally, the ```Repeat``` method of the ```WebKeyboard``` class is useful for concatenating a specified sub-string repeated a specified number of times.
