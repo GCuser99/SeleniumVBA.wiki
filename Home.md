@@ -1067,7 +1067,7 @@ caps.SetDebuggerAddress "localhost:9222"
 
 driver.OpenBrowser caps
 
-'for Edge and Chrome only - can't set in capabilities when running in Debugger mode!
+'The following for Edge and Chrome only. Can't set in capabilities when running in Debugger mode!
 driver.SetDownloadFolder "%USERPROFILE%\Downloads"
 
 driver.NavigateTo "https://www.selenium.dev/selenium/web/downloads/download.html"
@@ -1091,7 +1091,7 @@ driver.Shutdown
 
 **Changing the Default Download Directory during Automation.** As shown in the example above, it is possible to redirect downloads to a preferred directory via the `SetDownloadFolder` command of the `WebDriver` class. This command must not be invoked until AFTER the `OpenBrowser` command.
 
-**Closing the Browser Automatically.** The `CloseBrowser` will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the `ExecuteCDP` command as shown in the example above.
+**Closing the Browser Automatically.** The `CloseBrowser` method of the `WebDriver` class will not close a preexisting browser instance. Therefore, if you want to automate closing the browser, use the `ExecuteCDP` command as shown in the example above.
 
 **Trouble Shooting.** In order to get Debugger mode working, you may have to kill all browser processes and child processes before launching the browser on port 9222. This can be accomplished via Task Manager or a [PowerShell script](https://github.com/GCuser99/SeleniumVBA/tree/main/src/Utilities).
 
