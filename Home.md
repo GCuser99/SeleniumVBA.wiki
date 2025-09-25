@@ -725,7 +725,7 @@ Also, as of July 2023, Chrome and Edge have a [("WontFix") reported bug](https:/
 
 ### Browser-Keyboard Interaction with SendKeys
 
-**The WebKeyboard Class**. This class is a helper utility for automating keyboard-browser interactions. Use in conjunction with the ```WebDriver``` object's ```SendKeys``` and ```SendKeysToOS``` methods, and with the ```WebActionChain``` object's key-related methods. The class consists of methods for representing special keys such as “Enter”, “Shift”, and many more. It also contains several functions for easily generating a concatenated string of multiple key presses, which will be covered more below in the context of how to use them.
+**The WebKeyboard Class**. This class is a helper utility for automating keyboard-browser interactions. Use in conjunction with the ```WebDriver``` object's ```SendKeys``` method, and with the ```WebActionChain``` object's key-related methods. The class consists of methods for representing special keys such as “Enter”, “Shift”, and many more. It also contains several functions for easily generating a concatenated string of multiple key presses, which will be covered more below in the context of how to use them.
 
 **WebDriver/WebElement's SendKeys Method**. The ```SendKeys``` method sends a key sequence to the specified element. The key sequence is represented by a concatenated string of individual keyboard keys, which can include special keys on the keyboard.
 
@@ -752,47 +752,6 @@ element.SendKeys keys.Repeat(keys.TabKey, 3) & keys.EnterKey
 ```
 
 **WebActionChain's SendKeys Method**. This method functions similarly to the ```SendKeys``` method of the ```WebDriver/WebElement``` classes. See [Working with Action Chains](https://github.com/GCuser99/SeleniumVBA/wiki#working-with-action-chains) for more information.
-
-**WebDriver SendKeysToOS Method**. ```SendKeysToOS``` can be useful for sending keyboard input to non-browser OS windows, as well as when the standard ```SendKeys``` method does not function with the browser window of interest. If the target window title is known, then specify the (can be partial) title text via the ```windowTitle``` argument. For the case where the window title is not known, then the ```SendKeysToOS``` will send to the window that is active at the time the keyboard input is sent.
-
-For inline execution-blocking windows such as "Select Certificate" popup, ```SendKeysToOS``` can be launched to run on its own separate thread, with a delay, prior to the command that triggers the target window. This is achieved by setting the ```runOnSeparateThread``` argument to True.
-
-If running on a separate thread, there are two ways of delaying the ```SendKeys``` event until the target window is activated. If the window title is known and has been specified, then set ```waitForWindow``` to True, and specify the ```maxTimeToWaitMS``` to delay input until the window shows. Note that the arguments ```waitForWindow``` and ```maxTimeToWaitMS``` are relevant only in the case where the window title has been specified.
-
-If running on a separate thread and the window title is not known, then specify an explicit amount of time via the ```timeDelayMS```. Some experimentation may be necessary to get the timing correct for sending key input only after the non-titled window has been activated.
-
-The following code example shows how to handle an execution-blocking input box that has a known title. For an example of an execution-blocking window of unknown title, see the [Select Certificate discussion](https://github.com/GCuser99/SeleniumVBA/discussions/84).
-
-```vba
-Dim driver As New WebDriver
-Dim keys As New WebKeyboard
-
-driver.StartChrome
-driver.OpenBrowser
-
-'Sends input to the future InputBox via separate thread
-driver.SendKeysToOS _
-    keyString:="Here is my input to InputBox!" & keys.EnterKey, _
-    windowTitle:="InputBox Title", _
-    runOnSeparateThread:=True, _
-    waitForWindow:=True, _
-    maxTimeToWaitMS:=2000, _
-    timeDelayMS:=0
-    
-driver.NavigateTo "https://example.com/"
-driver.Wait 1000
-
-'this InputBox dialog will block execution flow until it receives input
-'so must send input keys from separate thread launched earlier
-ThisWorkbook.Activate
-'InputBox returns the user input keys
-Debug.Print InputBox("Please enter input keys:", "InputBox Title")
-
-driver.Wait 1000
-    
-driver.CloseBrowser
-driver.Shutdown
-```
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
 ***
