@@ -291,7 +291,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|SelectByValue|Selects a dropdown option element with the specified value attribute|
 |WebDriver|SelectByVisibleText|Selects a dropdown option element with the specified visible text|
 |WebDriver|SendKeys|Sends a key sequence to the specified element - see WebKeyboard class for how to send special keys and chords|
-|WebDriver|SendKeysToOS|Sends a key sequence to the active or specified OS window - see WebKeyboard class for how to send special keys and chords. This method can optionally run on a delayed separate thread to interact with inline execution-blocking windows|
+|WebDriver|SendKeysToOS|DEPRECATED - Sends a key sequence to the active or specified OS window - see WebKeyboard class for how to send special keys and chords. This method can optionally run on a delayed separate thread to interact with inline execution-blocking windows|
 |WebDriver|SetAttribute|Sets the attribute of the element|
 |WebDriver|SetCookie|Sets a cookie object|
 |WebDriver|SetCookies|Sets a cookies collection object|
