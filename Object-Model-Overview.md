@@ -97,8 +97,10 @@ driver.OpenBrowser caps
 |WebCapabilities|AddLocalStateFlags|Adds a list of experimental browser flags (edge://flags, chrome://flags). Flags must end in @0 (default), @1 (enable), or @2 (disable)|
 |WebCapabilities|AddWindowTypes|Adds a list of option windowTypes|
 |WebCapabilities|Dictionary|Returns a capabilities Dictionary object|
+|WebCapabilities|EnableBiDiMode|Enables BiDirectional WebDriver Protocol|
 |WebCapabilities|LoadFromFile|Loads the capabilities from file path|
 |WebCapabilities|RemoveControlNotification|Removes control notification for Edge/Chrome|
+|WebCapabilities|RunAsGuest|Runs guest argument mode|
 |WebCapabilities|RunIncognito|Runs incognito/private argument mode|
 |WebCapabilities|RunInvisible|Runs headless argument mode|
 |WebCapabilities|SaveToFile|Saves the capabilities to file path|
@@ -282,6 +284,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|SaveStringToFile|Saves a specified string to a file|
 |WebDriver|ScriptTimeout|Sets/Gets how long to wait to interrupt a script that is being evaluated|
 |WebDriver|ScrollBy|Scrolls by an x-y offset in pixels relative to the current scrollable window or element content position|
+|WebDriver|ScrollDownUntilExhausted|Scrolls to bottom of a lazy-loading page|
 |WebDriver|ScrollIntoView|Scrolls the element specified into the visible viewport|
 |WebDriver|ScrollTo|Scrolls to an x-y position in pixels relative to the current scrollable window or element content origin|
 |WebDriver|ScrollToBottom|Scrolls to the bottom of current scrollable window or element content|
@@ -313,6 +316,9 @@ driver.Shutdown 'quit the driver
 |WebDriver|UploadFile|Uploads the contents of a file to the element|
 |WebDriver|Wait|Pauses in-line execution for the specified number of milliseconds|
 |WebDriver|WaitForDownload|Waits until file is finished downloading|
+|WebDriver|WaitForIdleDOM|Waits until the DOM has stopped mutating, polling until the DOM container reaches a stable state or a timeout occurs. If container is omitted, then document is used.|
+|WebDriver|WaitForIdleJQuery|Waits until all active jQuery AJAX requests have completed, polling until the page reaches a jQuery-idle state or a timeout occurs|
+|WebDriver|WaitForIdleNetwork|Waits until all tracked network requests have completed, polling until the page reaches a network-idle state or a timeout occurs|
 |WebDriver|WaitUntilDisplayed|Waits until element is displayed (interactable)|
 |WebDriver|WaitUntilNotDisplayed|Waits until element is not displayed (not interactable)|
 |WebDriver|WaitUntilNotPresent|Waits until an element is not present anymore|
@@ -412,6 +418,7 @@ elem.Click()
 |WebElement|QuerySelectorAll|Finds all elements that satisfy the specified css selector value|
 |WebElement|SaveScreenshot|Saves a screenshot of this element|
 |WebElement|ScrollBy|Scrolls by an x-y offset in pixels relative to this scrollable element's content position|
+|WebElement|ScrollDownUntilExhausted|Scrolls to bottom of a lazy-loading scrollable element.|
 |WebElement|ScrollIntoView|Scrolls this element into the visible viewport|
 |WebElement|ScrollTo|Scrolls to an x-y position in pixels relative to this scrollable element's content origin|
 |WebElement|ScrollToBottom|Scrolls to the bottom of this scrollable element's content|
@@ -428,6 +435,7 @@ elem.Click()
 |WebElement|TableToArray|Returns a 1-based array holding the text values from a table or tbody element|
 |WebElement|UnHighlight|Unhighlights this element|
 |WebElement|UploadFile|Uploads the contents of a file to this element|
+|WebElement|WaitForIdleDOM|Waits until the DOM for this container has stopped mutating, polling until the DOM tree reaches a stable state or a timeout occurs|
 |WebElement|WaitUntilDisplayed|Waits until this element is displayed (interactable)|
 |WebElement|WaitUntilNotDisplayed|Waits until this element is not displayed (not interactable)|
  
@@ -532,6 +540,11 @@ This class is used to manage print settings for generating pdf files using Print
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
 |WebPrintSettings|Background|Sets or gets the background property|
+|WebPrintSettings|DisplayHeaderFooter|Sets or gets whether to display Footer and Header|
+|WebPrintSettings|FooterTemplate|Sets or gets the footer template in HTML format|
+|WebPrintSettings|GenerateDocumentOutline|Sets or gets whether to embed a document outline into the PDF|
+|WebPrintSettings|GenerateTaggedPDF|Sets or gets whether to generate a tagged PDF|
+|WebPrintSettings|HeaderTemplate|Sets or gets the header template in HTML format|
 |WebPrintSettings|MarginBottom|Sets or gets the bottom margin|
 |WebPrintSettings|MarginLeft|Sets or gets the left margin|
 |WebPrintSettings|MarginRight|Sets or gets the right margin|
