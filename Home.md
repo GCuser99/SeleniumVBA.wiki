@@ -22,7 +22,7 @@ Welcome to the SeleniumVBA Wiki! Suggestions and contributions are welcome in [t
 14. [Browser-Keyboard Interaction with SendKeys](https://github.com/GCuser99/SeleniumVBA/wiki#browser-keyboard-interaction-with-sendkeys)
 15. [Managing Windows](https://github.com/GCuser99/SeleniumVBA/wiki#managing-windows)
 16. [Using Chrome Debugger Mode](https://github.com/GCuser99/SeleniumVBA/wiki#using-chrome-debugger-mode)
-17. [Enabling WebDriver BiDi](https://github.com/GCuser99/SeleniumVBA/wiki#nnabling-webDriver-bidi)
+17. [Enabling WebDriver BiDi](https://github.com/GCuser99/SeleniumVBA/wiki#enabling-webdriver-bidi)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
