@@ -1062,5 +1062,36 @@ driver.Shutdown
 ### Enabling WebDriver BiDi
 
 UNDER CONSTRUCTION
+```vba
+Sub test_bidi()
+    'tests BiDi compatibility only
+    'this shows the mechanics of how to connect to BiDi
+    'for actually using BiDi, you must have code that provides
+    'a websocket connection and exposes a BiDi object model
+    'one such code can be found here:
+    'https://github.com/hanamichi77777/WebDriverBiDi-via-VBA-test
+    Dim driver As WebDriver
+    Dim caps As WebCapabilities
+
+    Set driver = New WebDriver
+    
+    driver.StartChrome
+    
+    Set caps = driver.CreateCapabilities()
+    
+    'enable BiDi
+    caps.EnableBiDiMode
+
+    driver.OpenBrowser caps
+    
+    'return the websocket url needed by BiDi for connection
+    Debug.Assert driver.GetWebSocketUrl Like "ws://localhost:*"
+    
+    driver.NavigateTo "https://www.wikipedia.org/"
+    
+    driver.CloseBrowser
+    driver.Shutdown
+End Sub
+```
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
