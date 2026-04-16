@@ -1056,8 +1056,11 @@ driver.Shutdown
 **Trouble Shooting.** In order to get Debugger mode working, you may have to kill all browser processes and child processes before launching the browser on port 9222. This can be accomplished via Task Manager or a [PowerShell script](https://github.com/GCuser99/SeleniumVBA/tree/main/src/Utilities).
 
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
+
 ***
 
 ### Enabling WebDriver BiDi
+
 UNDER CONSTRUCTION
+
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
