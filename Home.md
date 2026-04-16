@@ -22,6 +22,7 @@ Welcome to the SeleniumVBA Wiki! Suggestions and contributions are welcome in [t
 14. [Browser-Keyboard Interaction with SendKeys](https://github.com/GCuser99/SeleniumVBA/wiki#browser-keyboard-interaction-with-sendkeys)
 15. [Managing Windows](https://github.com/GCuser99/SeleniumVBA/wiki#managing-windows)
 16. [Using Chrome Debugger Mode](https://github.com/GCuser99/SeleniumVBA/wiki#using-chrome-debugger-mode)
+17. [Enabling WebDriver BiDi](https://github.com/GCuser99/SeleniumVBA/wiki#nnabling-webDriver-bidi)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SeleniumVBA/wiki/Object-Model-Overview)
 
@@ -1054,4 +1055,9 @@ driver.Shutdown
 
 **Trouble Shooting.** In order to get Debugger mode working, you may have to kill all browser processes and child processes before launching the browser on port 9222. This can be accomplished via Task Manager or a [PowerShell script](https://github.com/GCuser99/SeleniumVBA/tree/main/src/Utilities).
 
+[Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
+***
+
+### Enabling WebDriver BiDi
+UNDER CONSTRUCTION
 [Back to Top](https://github.com/GCuser99/SeleniumVBA/wiki#table-of-contents)
