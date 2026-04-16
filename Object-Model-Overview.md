@@ -93,7 +93,6 @@ driver.OpenBrowser caps
 | ---------------- | ------------- | ------------- |
 |WebCapabilities|AddArguments|Adds a list of option arguments|
 |WebCapabilities|AddExcludeSwitches|Adds a list of option excludeSwitches|
-|WebCapabilities|AddExtensions|Adds a list of option extensions|
 |WebCapabilities|AddLocalStateFlags|Adds a list of experimental browser flags (edge://flags, chrome://flags). Flags must end in @0 (default), @1 (enable), or @2 (disable)|
 |WebCapabilities|AddWindowTypes|Adds a list of option windowTypes|
 |WebCapabilities|Dictionary|Returns a capabilities Dictionary object|
@@ -177,6 +176,7 @@ driver.Shutdown 'quit the driver
 | ---------------- | ------------- | ------------- |
 |WebDriver|ActionChain|Creates an initialized action chain object|
 |WebDriver|ActiveWindow|Returns the active WebWindow object|
+|WebDriver|AutoDriverUpdate|Installs an updated driver if out-of-date with browser version. System default is True. If used, this property must be set before executing one of the StartXXXXX methods.|
 |WebDriver|Clear|Clears the text field of the element|
 |WebDriver|Click|Clicks the element. If element not specified, then clicks on the active element|
 |WebDriver|CloseBrowser|Closes browser without terminating driver instance|
@@ -248,6 +248,7 @@ driver.Shutdown 'quit the driver
 |WebDriver|GetTagName|Gets the tag name of the element|
 |WebDriver|GetText|Gets the text of the element - set optional visibleOnly to False to return text whether hidden or not|
 |WebDriver|GetUserAgent|Returns the user agent string - must be called after OpenBrowser|
+|WebDriver|GetWebSocketUrl|Access point for BiDi (WebDriver Bi-Directional) features.|
 |WebDriver|GoBack|Simulates clicking the back arrow on the browser window|
 |WebDriver|GoForward|Simulates clicking the forward arrow on the browser window|
 |WebDriver|HasAttribute|Returns a boolean indicating if the element has the specified attribute|
