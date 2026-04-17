@@ -764,9 +764,8 @@ A ```WebWindow``` object is useful for determining the window’s activation sta
 
 The ```Windows``` method of the ```WebDriver``` class returns the ```WebWindows``` object, which is a collection of open browser ```WebWindow``` objects. The ```WebWindows``` object is useful for enumerating the collection of ```WebWindow``` objects, opening a new window, switching to a window by its title or ordinal position in the collection, and returning the active ```WebWindow``` object.
 
-Aside from the non-object-oriented inconvenience of using handles to reference windows, the [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/) has several other short-comings with respect to windows management that SeleniumVBA seeks to address:
-- If a window is spawned by clicking an HTML link or executing JavaScript, the [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/) has no way of knowing which window the operating system considers active.
-- The window handles collection is not guaranteed to be in the order in which the associated windows were opened.
+Aside from the non-object-oriented inconvenience of using handles to reference windows, the [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) has several other short-comings with respect to windows management that SeleniumVBA seeks to address:
+- If a window is spawned by clicking an HTML link or executing JavaScript, the [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) has no way of knowing which window the operating system considers active.
 - When a window is closed, there is no window that is considered active without explicitly activating one.
 
 **Switching Windows or Tabs.** To get around the first two issues listed above, [Selenium recommends this handle-based work-around](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) demonstrated in the following:
