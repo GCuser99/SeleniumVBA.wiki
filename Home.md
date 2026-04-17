@@ -768,7 +768,7 @@ Aside from the non-object-oriented inconvenience of using handles to reference w
 - If a window is spawned by clicking an HTML link or executing JavaScript, the [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) has no way of knowing which window the operating system considers active.
 - When a window is closed, there is no window that is considered active without explicitly activating one.
 
-**Switching Windows or Tabs.** To get around the first two issues listed above, [Selenium recommends this handle-based work-around](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) demonstrated in the following:
+**Switching Windows or Tabs.** To get around the first issue listed above, [Selenium recommends this handle-based work-around](https://www.selenium.dev/documentation/webdriver/interactions/windows/#switching-windows-or-tabs) demonstrated in the following:
 ```vba
 Dim driver As New WebDriver
 Dim mainHandle As String
